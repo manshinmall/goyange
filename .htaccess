@@ -1,0 +1,7 @@
+#AddDefaultCharset euc-kr
+#php_value default_charset euc-kr
+
+RewriteEngine On
+RewriteBase /
+RewriteCond %{REQUEST_URI} /([a-z0-9_-]+)$
+RewriteRule (.*) /index.html?chu1000=$1 [R,L]

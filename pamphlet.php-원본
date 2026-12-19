@@ -1,0 +1,1312 @@
+<? include "header.php"; ?>
+<?
+  $leftwidth=150; // 좌측여백
+  $tablewidth=270; // 테이블 전체넓이
+  $width=80; // 테이블 좌측 넓이
+?>
+
+<!--------- 간편문의 스크립트 ---------->
+<script>
+  function kim() {
+	if (frm.hp.value == ""){ 
+	  alert ("핸드폰번호를 입력하세요.") ;
+	  frm.hp.focus () ;
+	  return false;
+  }
+	if (frm.email.value == ""){ 
+	  alert ("이메일을 입력하세요.") ;
+	  frm.email.focus () ;
+	  return false;
+  }
+	if (frm.memo.value == ""){ 
+	  alert ("문의내용을 입력하세요.") ;
+	  frm.memo.focus () ;
+	  return false;
+  }
+ }  
+</script>
+
+<script>
+// 광고문구 지우기
+ var DeleteFlag = true //true를 줘서 textarea박스안 클릭시 빈값으로 만들어주고 다시  DeleteFlag를 false로 설정
+ function textDelete() {
+  var str=frm.memo
+  if(DeleteFlag) {
+   str.value = ""; DeleteFlag = false;
+  }
+ }
+</script>
+
+
+
+<script language="JavaScript1.2">
+//Highlight form element- ⓒ Dynamic Drive (www.dynamicdrive.com)
+//For full source code, 100's more DHTML scripts, and TOS,
+//visit http://www.dynamicdrive.com
+
+var highlightcolor="white"
+
+var ns6=document.getElementById&&!document.all
+var previous=''
+var eventobj
+
+//Regular expression to highlight only form elements
+var intended=/INPUT|TEXTAREA|SELECT|OPTION/
+
+//Function to check whether element clicked is form element
+function checkel(which){
+if (which.style&&intended.test(which.tagName)){
+if (ns6&&eventobj.nodeType==3)
+eventobj=eventobj.parentNode.parentNode
+return true
+}
+else
+return false
+}
+
+//Function to highlight form element
+function highlight(e){
+eventobj=ns6? e.target : event.srcElement
+if (previous!=''){
+if (checkel(previous))
+previous.style.backgroundColor=''
+previous=eventobj
+if (checkel(eventobj))
+eventobj.style.backgroundColor=highlightcolor
+}
+else{
+if (checkel(eventobj))
+eventobj.style.backgroundColor=highlightcolor
+previous=eventobj
+}
+}
+</script>
+<!--------- 간편문의 스크립트 ---------->
+
+
+
+<SCRIPT language="javascript">
+<!--
+
+function ShowProgress()
+{
+
+// 가격콤마삭제
+  var nocomma = document.product_form.price.value.replace(/,/gi,''); // 불러온 값중에서 컴마를 제거 
+  var price = nocomma;
+  document.product_form.price.value=price;
+
+// 입력폼 체크 시작
+	if (product_form.size_code.value == "null")
+	{ 
+	  alert ("사이즈를 선택하세요.") ;
+	  product_form.size_code.focus () ;
+	  return false;
+	}
+	else if (product_form.qty_code.value == "0")
+	{
+	  alert ("수량을 선택하세요.") ;
+	  product_form.qty_code.focus () ;
+	  return false;
+	}
+	else if (product_form.price.value == 0)
+	{
+	  alert ("금액를 입력하세요.") ;
+	  product_form.price.focus () ;
+	  return false;
+	}
+	
+	/*else if (product_form.upfile.value == "")
+	{
+	  alert ("파일을 선택하세요.") ;
+	  product_form.upfile.focus () ;
+	  return false;
+	}*/
+
+	/*else if (product_form.upfile.value.length<5 || product_form.upfile.value.indexOf(".")<0)  // 첨부파일이름이 없으면....
+	{
+		alert("파일을 선택하세요.");
+		return false;
+	}*/
+
+	else { 
+
+
+// 주문폼 action처리 
+		var f = document.product_form;
+   		      f.action = "namecard_post.php";
+        		f.method = "POST";
+			return true;
+	}
+}
+
+//-->
+
+
+<!-- Textarea 입력제한
+function CheckStrLen(maxlen,field)
+ {
+   var temp; //들어오는 문자값...
+   var msglen;
+   msglen = maxlen*2;
+   var value= field.value;
+   
+   l =  field.value.length; 
+   tmpstr = "" ;
+
+   if (l == 0)
+   {
+    value = maxlen*2;
+   }
+   else 
+   {
+    for(k=0;k<l;k++)
+    {
+     temp =value.charAt(k);
+
+     if (escape(temp).length > 4)
+   msglen -= 2;
+     else
+   msglen--;
+    
+     if(msglen < 0) 
+     {
+   alert("총 영문 "+(maxlen*2)+"자 한글 " + maxlen + "자 까지 보내실수 있습니다.");
+    field.value= tmpstr;
+   break;
+     }
+     else 
+     {
+   tmpstr += temp;
+     }
+    }
+   }
+ }
+//-->
+</SCRIPT>
+
+
+           <Td align=center valign=top>
+
+<!--- 내용시작 ------->
+
+     <table border=0 width=655 valign=top cellpadding=0 cellspacing=0>
+       <TR><TD background="img/up.gif" width=655 height=36></TR>
+       <TR><TD background="img/mu_middle.gif" align=center>
+          <img src="img/phamplet.gif" name="img">
+       <TR><TD background="img/down.gif" width=655 height=14>
+       </TD></TR>
+     </table>
+
+<FORM id="product_form" name="product_form" method="post" enctype="multipart/form-data" style='margin:0px'>
+            <input type=hidden name=product_num value='1'>
+            <input type=hidden name=chu1000 value='<?=$chu1000?>'>
+
+  <TAble border=0 width=600 bordercolor=#fgfgfg cellspacing='0' cellpadding='0'>
+    <tr><td align=right colspan=4 height=30><img src="http://admon.co.kr/image/page_icon.gif"> <a href="main.htm">메인화면</a> >> <b>카다록(팜플렛)</b></td></tr>
+
+    <TR>
+      <TD width=<?=$leftwidth?>></TD>
+      <TD valign=top>  
+
+
+  <table border=1 width=<?=$tablewidth?> bordercolor=#fgfgfg cellspacing='0' cellpadding='0'>
+    <tr>
+       <td width=<?=$width?> height="30" bgcolor="FAFAFA" style="padding-left:10px"><li>제품분류
+       <td bgcolor="ffffff" style="padding-left:5px"><input type=hidden name=kind_code value='팜플렛'><b>팜플렛</b>
+      <tr>
+         <td width=<?=$width?> height="30" bgcolor="FAFAFA" style="padding-left:10px"><li>사이즈</td>
+         <td bgcolor="ffffff" style="padding-left:5px">
+							<select name="size_code" onChange="javascript:paper_waichange();paper_neichange();qty_change();CostChange();cm();">
+          		  <option value="null" selected>:::::선택하세요:::::</option>
+          			<option value="A4_8p">A4 8페이지</option>
+          			<option value="A4_12p">A4 12페이지</option>
+          			<option value="A4_16p">A4 16페이지</option>
+          			<option value="A4_20p">A4 20페이지</option>
+          			<option value="A4_24p">A4 24페이지</option>
+          			<option value="A4_28p">A4 28페이지</option>
+          			<option value="A4_32p">A4 32페이지</option>
+<!--          			<option value="A4_36p">A4 36페이지</option> --->
+<!--          			<option value="A4_40p">A4 40페이지</option> --->
+<!--          			<option value="A4_44p">A4 44페이지</option> --->
+          			<option value="16절_8p">16절 8페이지</option>
+          			<option value="16절_12p">16절 12페이지</option>
+          			<option value="16절_16p">16절 16페이지</option>
+          			<option value="16절_20p">16절 20페이지</option>
+          			<option value="16절_24p">16절 24페이지</option>
+          			<option value="16절_28p">16절 28페이지</option>
+          			<option value="16절_32p">16절 32페이지</option>
+<!--          			<option value="16절_36p">16절 36페이지</option> --->
+<!--          			<option value="16절_40p">16절 40페이지</option> --->
+<!--          			<option value="16절_44p">16절 44페이지</option> --->
+						  </select>
+      <tr>
+         <td width=<?=$width?> height="30" bgcolor="FAFAFA" style="padding-left:10px"><li>표지재질</td>
+         <td bgcolor="ffffff" style="padding-left:5px">
+							<select name="paper_wai" onChange="javascript:paper_neichange();qty_change();CostChange();cm();">
+							    <SCRIPT LANGUAGE="JavaScript">
+										  <!--
+										  function paper_waichange(){
+										   if(document.product_form.size_code.value == "A4_8p" || document.product_form.size_code.value == "A4_12p" ||
+										      document.product_form.size_code.value == "A4_16p" || document.product_form.size_code.value == "A4_20p" ||
+										      document.product_form.size_code.value == "A4_24p" || document.product_form.size_code.value == "A4_28p" ||
+										      document.product_form.size_code.value == "A4_32p" || document.product_form.size_code.value == "A4_36p" ||
+										      document.product_form.size_code.value == "A4_40p" || document.product_form.size_code.value == "A4_44p")
+										    {
+ 				  							  document.product_form.paper_wai.options[0].value = "150아트";		document.product_form.paper_wai.options[0].text  = "150아트지";
+ 				  							  document.product_form.paper_wai.options[1].value = "180아트";		document.product_form.paper_wai.options[1].text  = "180아트지";
+ 				  							  document.product_form.paper_wai.options[2].value = "200아트";		document.product_form.paper_wai.options[2].text  = "200아트지";
+												  document.product_form.paper_wai.value = "150아트"
+										   }
+
+										   else if(document.product_form.size_code.value == "16절_8p" || document.product_form.size_code.value == "16절_12p" ||
+										      document.product_form.size_code.value == "16절_16p" || document.product_form.size_code.value == "16절_20p" ||
+										      document.product_form.size_code.value == "16절_24p" || document.product_form.size_code.value == "16절_28p" ||
+										      document.product_form.size_code.value == "16절_32p" || document.product_form.size_code.value == "16절_36p" ||
+										      document.product_form.size_code.value == "16절_40p" || document.product_form.size_code.value == "16절_44p")
+										    {
+ 				  							  document.product_form.paper_wai.options[0].value = "150아트";		document.product_form.paper_wai.options[0].text  = "150아트지";
+ 				  							  document.product_form.paper_wai.options[1].value = "180아트";		document.product_form.paper_wai.options[1].text  = "180아트지";
+ 				  							  document.product_form.paper_wai.options[2].value = "200아트";		document.product_form.paper_wai.options[2].text  = "200아트지";
+												  document.product_form.paper_wai.value = "150아트"
+										   }
+
+									   } //
+										  //-->
+								  </SCRIPT>
+										  <option value="0">-------------</option>   <option value="0">-------------</option>    <option value="0">-------------</option>
+						  </select>
+
+      <tr>
+         <td width=<?=$width?> height="30" bgcolor="FAFAFA" style="padding-left:10px"><li>속지재질</td>
+         <td bgcolor="ffffff" style="padding-left:5px">
+							<select name="paper_nei" onChange="javascript:qty_change();CostChange();cm();">
+							    <SCRIPT LANGUAGE="JavaScript">
+										  <!--
+										  function paper_neichange(){
+										   if(document.product_form.paper_wai.value == "150아트" || document.product_form.paper_wai.value == "180아트" ||
+										      document.product_form.paper_wai.value == "200아트")
+										    {
+ 				  							  document.product_form.paper_nei.options[0].value = "150아트";		document.product_form.paper_nei.options[0].text  = "150아트지";
+												  document.product_form.paper_nei.value = "150아트"
+										    }
+									   } //
+										  //-->
+								  </SCRIPT>
+										  <option value="0">-------------</option>
+						  </select>
+
+         <tr> 
+           <td width=<?=$width?> height="30" bgcolor="FAFAFA" style="padding-left:10px"><li>제작수량 </td>
+           <td bgcolor="ffffff" style="padding-left:5px">
+							 <select name="qty_code" onChange="javascript:CostChange();cm();">
+													  <SCRIPT LANGUAGE="JavaScript">
+													  <!--
+													  function qty_change()
+													  {
+                               if (document.product_form.paper_wai.value == "150아트" ||
+            											 document.product_form.paper_wai.value == "180아트" || document.product_form.paper_wai.value == "200아트")
+            										{
+															  document.product_form.qty_code.options[0].value	= "100";			  document.product_form.qty_code.options[0].text	= "100";
+															  document.product_form.qty_code.options[1].value	= "200";			  document.product_form.qty_code.options[1].text	= "200";
+															  document.product_form.qty_code.options[2].value	= "300";			  document.product_form.qty_code.options[2].text	= "300";
+															  document.product_form.qty_code.options[3].value	= "400";			  document.product_form.qty_code.options[3].text	= "400";
+															  document.product_form.qty_code.options[4].value	= "500";			  document.product_form.qty_code.options[4].text	= "500";
+															  document.product_form.qty_code.options[5].value	= "600";			  document.product_form.qty_code.options[5].text	= "600";
+															  document.product_form.qty_code.options[6].value	= "700";			  document.product_form.qty_code.options[6].text	= "700";
+															  document.product_form.qty_code.options[7].value	= "800";			  document.product_form.qty_code.options[7].text	= "800";
+															  document.product_form.qty_code.options[8].value	= "900";			  document.product_form.qty_code.options[8].text	= "900";
+															  document.product_form.qty_code.options[9].value	= "1000";			  document.product_form.qty_code.options[9].text	= "1000";
+															  document.product_form.qty_code.options[10].value	= "1500";			document.product_form.qty_code.options[10].text	= "1500";
+															  document.product_form.qty_code.options[11].value	= "2000";			document.product_form.qty_code.options[11].text	= "2000";
+															  document.product_form.qty_code.options[12].value	= "3000";			document.product_form.qty_code.options[12].text	= "3000";
+															  document.product_form.qty_code.options[13].value	= "4000";			document.product_form.qty_code.options[13].text	= "4000";
+															  document.product_form.qty_code.value = "100"
+ 													    }
+
+													  } // function
+													  //-->
+													  </SCRIPT>
+														<option value="0">----</option>				<option value="0">----</option>				<option value="0">----</option>
+														<option value="0">----</option>				<option value="0">----</option>				<option value="0">----</option>
+														<option value="0">----</option>				<option value="0">----</option>				<option value="0">----</option>
+														<option value="0">----</option>				<option value="0">----</option>				<option value="0">----</option>
+														<option value="0">----</option>				<option value="0">----</option>
+													</select> 권
+
+
+<!---- 가격에 콤마넣기 ------------------------->
+<script>
+ //문자를 받아서 3자리마다 콤마를 찍어 반환한다.
+ String.prototype.comma=function(){
+  var str=new Array();
+  var v=this.replace(/,/gi,''); //콤마를 빈문자열로 대체
+  for(var i=0;i<=v.length;i++){ //문자열만큼 루프를 돈다.
+   str[str.length]=v.charAt(v.length-i); //스트링에 거꾸로 담음
+   if(i%3==0&&i!=0&&i!=v.length){ //첫부분이나, 끝부분에는 콤마가 안들어감
+    str[str.length]='.'; //세자리마다 점을 찍음 - 배열을 핸들링할때 쉼표가 들어가면 헛갈리므로
+   }
+  }
+  str=str.reverse().join('').replace(/\./gi,','); //배열을 거꾸로된 스트링으로 바꾼후에, 점을 콤마로 치환
+ return str;
+ }
+
+ function cm(){
+  var price = document.product_form.price.value;
+  var tmp=parseInt(price); //폼0과 폼1의값(콤마제거된)을 더한값을 폼2에 출력
+  var temp=Math.round(tmp/1000)*1000;
+  document.product_form.price.value=String(temp).comma();
+ }
+</script>
+<!----// 가격에 콤마넣기 ------------------------->
+
+        <tr> 
+           <td width=<?=$width?> height="30" bgcolor="FAFAFA" style="padding-left:10px"><li>가격
+           <td bgcolor="ffffff" style="padding-left:5px"> 
+               <input type="text" name="price" value="0" size='8' readonly class='box1' style="border:0; font-weight:bold; color:green; cursor:pointer;">원
+  </table>
+
+      </TD>
+      <TD width=50>&nbsp;&nbsp;</TD>
+      <TD valign=top>
+
+<!--------------------------------- 첨부 메모 테이블 시작 ------------------------------------>
+  <TABLE width="370" border="0" cellspacing="1" cellpadding="0" bgcolor="D3D3D3"> <!--- t06 --->
+     <tr> 
+        <td width=<?=$width?> height="70" bgcolor="FAFAFA" style="padding-left:10px"><li>파일첨부</td>
+        <td bgcolor="ffffff">&nbsp;
+	          <input type="file" name="upfile" size="25" maxlength='60' style="BORDER-BOTTOM: 1px solid; BORDER-LEFT: 1px solid; BORDER-RIGHT: 1px solid; BORDER-TOP: 1px solid;" ><br><br>
+		        &nbsp;<b><font color="#CC6600">용량이 큰 파일</font></b>인 경우는
+		                                       <br>&nbsp;<b><font color="#CC6600">smoney@paran.com</font></b>으로  보내주세요.
+		    </td>
+     </tr>
+<!--------------------------------- 메모시작 ------------------------------------>
+     <tr> 
+        <td width=<?=$width?> height=139 bgcolor="FAFAFA" style="padding-left:10px"><li>메모</td>
+        <td bgcolor="ffffff">&nbsp; 글자 제한은 100자입니다. ^^<BR>&nbsp;
+            <textarea name="memo" rows="5" cols="38"  onChange="CheckStrLen('100',this);" onKeyUp="CheckStrLen('100',this);"></textarea>
+        </td>
+  </TABLE> <!--- t06 --->
+<!--------------------------------- 첨부 메모 테이블끝 ------------------------------------>
+     
+      </TD>
+     </TR>
+   </TAble>
+<p align=center><input type="submit" value="주문하기" onClick="return ShowProgress();" style="width:120px;height:30px;"></p>
+
+</FORM>
+
+
+
+
+
+<!-------- 간편문의 내용 ----------->
+<br><br>
+<table width="650" style="border:5px solid #009900" cellspacing="1" cellpadding="1" onMouseOver="this.style.backgroundColor=''" onMouseOut="this.style.backgroundColor='#EEF6DD'">
+  <tr><td height="5"></td></tr>
+  <tr><td align="center"><INPUT TYPE="button" VALUE="간편 견적 문의" style="font-weight:bold; color:white; font-size:14px; width:190px;height:35px;border:4px solid #66CC33;background-color:#336600;"></td></tr>
+  <tr><td height="5"></td></tr>
+  <tr><td>
+
+<FORM name=frm action='estimate_post.php?cata=pamphlet' method='post' onsubmit="return kim();" onKeyUp="highlight(event)" onClick="highlight(event)">
+ <input type="hidden" name="name" value="카다록">
+
+<TABLE border=0 cellpadding=0 cellspacing=0 align="center" width="500" style="margin:0 0 0 0" >
+ <TR><TD>
+  <table border=0 cellpadding=0 cellspacing=0 align="center" width="500" style="margin:0 0 0 0" >
+   <tr height=28>
+      <td width=80 class='bluebold'><li>핸드폰
+      <td><input class="input_login" type=text name=hp size=15 style="height:20px; border:1px solid #c8c8c8;">
+      <td width=80 class='bluebold'><li>이메일
+      <td><input class="input_login" type=text name=email size=31 style="height:20px; border:1px solid #c8c8c8;">
+   <tr height=28>
+      <td width=80 class='bluebold'><li>문의내용
+      <td colspan="3"><textarea class="input_login" name=memo cols=63 rows=5 style="border:1px solid #c8c8c8;" onfocus="textDelete();">문의내용을 적어주시면 이메일(또는 핸드폰문자)로 빠른 답변드리겠습니다.</textarea>
+   </table>
+ </TD>
+ <TD>
+  <center><input type="submit" value='견적문의하기' onclick="return validate();" style="width:110px;height:80px;border:4px solid #5AB227;background-color:#ffffff;"></center>
+ </TD>
+ </TR>
+  </TABLE>
+</FORM>
+
+</td></tr>
+</table>
+<!---------// 간편문의 내용 ---------->
+
+
+
+
+
+<!---// 내용시작끝 ------->
+
+           </Td>
+         </tr>
+       </table>    
+    </TD>
+
+
+<!--------------------------------- 가격계산 ------------------------------------>
+
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+function CostChange()  // ★★★★ 가격계산 ★★★★
+{
+//  subtitle	= document.product_form.product_num.value;   // 건수
+  size_code	= document.product_form.size_code.value;
+  paper_wai	= document.product_form.paper_wai.value;
+  paper_nei	= document.product_form.paper_nei.value;
+  qty_code	= document.product_form.qty_code.value;
+//  $cut = 20000 ; // 디자인비공제액
+  $change = 0 ; // 가격변동
+
+
+
+  if(size_code == "16절_8p"){ 
+   if(paper_wai == "150아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 419000+$change}
+		   else if(qty_code == 200){document.product_form.price.value = 423000+$change}
+		   else if(qty_code == 300){document.product_form.price.value = 426000+$change}
+		   else if(qty_code == 400){document.product_form.price.value = 429000+$change}
+		   else if(qty_code == 500){document.product_form.price.value = 433000+$change}
+		   else if(qty_code == 600){document.product_form.price.value = 436000+$change}
+		   else if(qty_code == 700){document.product_form.price.value = 44000+$change0}
+		   else if(qty_code == 800){document.product_form.price.value = 443000+$change}
+		   else if(qty_code == 900){document.product_form.price.value = 447000+$change}
+		   else if(qty_code == 1000){document.product_form.price.value = 500000+$change}
+		   else if(qty_code == 1500){document.product_form.price.value = 528000+$change}
+		   else if(qty_code == 2000){document.product_form.price.value = 570000+$change}
+		   else if(qty_code == 3000){document.product_form.price.value = 659000+$change}
+		   else if(qty_code == 4000){document.product_form.price.value = 748000+$change}
+   } 
+  } // 150아트
+
+   if(paper_wai == "180아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 419000*1.23}
+		   else if(qty_code == 200){document.product_form.price.value = 423000*1.23}
+		   else if(qty_code == 300){document.product_form.price.value = 426000*1.23}
+		   else if(qty_code == 400){document.product_form.price.value = 429000*1.23}
+		   else if(qty_code == 500){document.product_form.price.value = 433000*1.23}
+		   else if(qty_code == 600){document.product_form.price.value = 436000*1.23}
+		   else if(qty_code == 700){document.product_form.price.value = 440000*1.23}
+		   else if(qty_code == 800){document.product_form.price.value = 443000*1.23}
+		   else if(qty_code == 900){document.product_form.price.value = 447000*1.23}
+		   else if(qty_code == 1000){document.product_form.price.value = 500000*1.23}
+		   else if(qty_code == 1500){document.product_form.price.value = 528000*1.23}
+		   else if(qty_code == 2000){document.product_form.price.value = 570000*1.23}
+		   else if(qty_code == 3000){document.product_form.price.value = 659000*1.23}
+		   else if(qty_code == 4000){document.product_form.price.value = 748000*1.23}
+   } 
+  } // 180아트
+
+   if(paper_wai == "200아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 419000*1.27}
+		   else if(qty_code == 200){document.product_form.price.value = 423000*1.27}
+		   else if(qty_code == 300){document.product_form.price.value = 426000*1.27}
+		   else if(qty_code == 400){document.product_form.price.value = 429000*1.27}
+		   else if(qty_code == 500){document.product_form.price.value = 433000*1.27}
+		   else if(qty_code == 600){document.product_form.price.value = 436000*1.27}
+		   else if(qty_code == 700){document.product_form.price.value = 440000*1.27}
+		   else if(qty_code == 800){document.product_form.price.value = 443000*1.27}
+		   else if(qty_code == 900){document.product_form.price.value = 447000*1.27}
+		   else if(qty_code == 1000){document.product_form.price.value = 500000*1.27}
+		   else if(qty_code == 1500){document.product_form.price.value = 528000*1.27}
+		   else if(qty_code == 2000){document.product_form.price.value = 570000*1.27}
+		   else if(qty_code == 3000){document.product_form.price.value = 659000*1.27}
+		   else if(qty_code == 4000){document.product_form.price.value = 748000*1.27}
+    } 
+   } // 200아트
+ } // 16절_8p
+
+
+  if(size_code == "16절_12p"){ 
+   if(paper_wai == "150아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 564000+$change}
+		   else if(qty_code == 200){document.product_form.price.value = 577000+$change}
+		   else if(qty_code == 300){document.product_form.price.value = 590000+$change}
+		   else if(qty_code == 400){document.product_form.price.value = 603000+$change}
+		   else if(qty_code == 500){document.product_form.price.value = 616000+$change}
+		   else if(qty_code == 600){document.product_form.price.value = 629000+$change}
+		   else if(qty_code == 700){document.product_form.price.value = 643000+$change}
+		   else if(qty_code == 800){document.product_form.price.value = 656000+$change}
+		   else if(qty_code == 900){document.product_form.price.value = 669000+$change}
+		   else if(qty_code == 1000){document.product_form.price.value = 682000+$change}
+		   else if(qty_code == 1500){document.product_form.price.value = 754000+$change}
+		   else if(qty_code == 2000){document.product_form.price.value = 790000+$change}
+		   else if(qty_code == 3000){document.product_form.price.value = 928000+$change}
+		   else if(qty_code == 4000){document.product_form.price.value = 989000+$change}
+   } 
+  } // 150아트
+
+   if(paper_wai == "180아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 564000*1.01}
+		   else if(qty_code == 200){document.product_form.price.value = 577000*1.02}
+		   else if(qty_code == 300){document.product_form.price.value = 590000*1.03}
+		   else if(qty_code == 400){document.product_form.price.value = 603000*1.04}
+		   else if(qty_code == 500){document.product_form.price.value = 616000*1.05}
+		   else if(qty_code == 600){document.product_form.price.value = 629000*1.06}
+		   else if(qty_code == 700){document.product_form.price.value = 643000*1.07}
+		   else if(qty_code == 800){document.product_form.price.value = 656000*1.08}
+		   else if(qty_code == 900){document.product_form.price.value = 669000*1.09}
+		   else if(qty_code == 1000){document.product_form.price.value = 682000*1.10}
+		   else if(qty_code == 1500){document.product_form.price.value = 754000*1.11}
+		   else if(qty_code == 2000){document.product_form.price.value = 790000*1.12}
+		   else if(qty_code == 3000){document.product_form.price.value = 928000*1.13}
+		   else if(qty_code == 4000){document.product_form.price.value = 989000*1.14}
+   } 
+  } // 180아트
+
+   if(paper_wai == "200아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 564000*1.02}
+		   else if(qty_code == 200){document.product_form.price.value = 577000*1.03}
+		   else if(qty_code == 300){document.product_form.price.value = 590000*1.04}
+		   else if(qty_code == 400){document.product_form.price.value = 603000*1.05}
+		   else if(qty_code == 500){document.product_form.price.value = 616000*1.06}
+		   else if(qty_code == 600){document.product_form.price.value = 629000*1.07}
+		   else if(qty_code == 700){document.product_form.price.value = 643000*1.08}
+		   else if(qty_code == 800){document.product_form.price.value = 656000*1.09}
+		   else if(qty_code == 900){document.product_form.price.value = 669000*1.10}
+		   else if(qty_code == 1000){document.product_form.price.value = 682000*1.11}
+		   else if(qty_code == 1500){document.product_form.price.value = 754000*1.12}
+		   else if(qty_code == 2000){document.product_form.price.value = 790000*1.13}
+		   else if(qty_code == 3000){document.product_form.price.value = 928000*1.14}
+		   else if(qty_code == 4000){document.product_form.price.value = 989000*1.15}
+    } 
+   } // 200아트
+ } // 16절_12p
+
+
+  if(size_code == "16절_16p"){ 
+   if(paper_wai == "150아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 638000+$change}
+		   else if(qty_code == 200){document.product_form.price.value = 650000+$change}
+		   else if(qty_code == 300){document.product_form.price.value = 662000+$change}
+		   else if(qty_code == 400){document.product_form.price.value = 674000+$change}
+		   else if(qty_code == 500){document.product_form.price.value = 686000+$change}
+		   else if(qty_code == 600){document.product_form.price.value = 698000+$change}
+		   else if(qty_code == 700){document.product_form.price.value = 709000+$change}
+		   else if(qty_code == 800){document.product_form.price.value = 721000+$change}
+		   else if(qty_code == 900){document.product_form.price.value = 733000+$change}
+		   else if(qty_code == 1000){document.product_form.price.value = 745000+$change}
+		   else if(qty_code == 1500){document.product_form.price.value = 791000+$change}
+		   else if(qty_code == 2000){document.product_form.price.value = 830000+$change}
+		   else if(qty_code == 3000){document.product_form.price.value = 940000+$change}
+		   else if(qty_code == 4000){document.product_form.price.value = 1030000+$change}
+   } 
+  } // 150아트
+
+   if(paper_wai == "180아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 638000*1.15+$change}
+		   else if(qty_code == 200){document.product_form.price.value = 650000*1.15+$change}
+		   else if(qty_code == 300){document.product_form.price.value = 662000*1.15+$change}
+		   else if(qty_code == 400){document.product_form.price.value = 674000*1.15+$change}
+		   else if(qty_code == 500){document.product_form.price.value = 686000*1.15+$change}
+		   else if(qty_code == 600){document.product_form.price.value = 698000*1.15+$change}
+		   else if(qty_code == 700){document.product_form.price.value = 709000*1.15+$change}
+		   else if(qty_code == 800){document.product_form.price.value = 721000*1.15+$change}
+		   else if(qty_code == 900){document.product_form.price.value = 733000*1.15+$change}
+		   else if(qty_code == 1000){document.product_form.price.value = 745000*1.14+$change}
+		   else if(qty_code == 1500){document.product_form.price.value = 791000*1.20+$change}
+		   else if(qty_code == 2000){document.product_form.price.value = 830000*1.20+$change}
+		   else if(qty_code == 3000){document.product_form.price.value = 940000*1.24+$change}
+		   else if(qty_code == 4000){document.product_form.price.value = 1030000*1.21+$change}
+   } 
+  } // 180아트
+
+   if(paper_wai == "200아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 638000*1.17+$change}
+		   else if(qty_code == 200){document.product_form.price.value = 650000*1.17+$change}
+		   else if(qty_code == 300){document.product_form.price.value = 662000*1.17+$change}
+		   else if(qty_code == 400){document.product_form.price.value = 674000*1.17+$change}
+		   else if(qty_code == 500){document.product_form.price.value = 686000*1.17+$change}
+		   else if(qty_code == 600){document.product_form.price.value = 698000*1.17+$change}
+		   else if(qty_code == 700){document.product_form.price.value = 709000*1.17+$change}
+		   else if(qty_code == 800){document.product_form.price.value = 721000*1.17+$change}
+		   else if(qty_code == 900){document.product_form.price.value = 733000*1.17+$change}
+		   else if(qty_code == 1000){document.product_form.price.value = 745000*1.16+$change}
+		   else if(qty_code == 1500){document.product_form.price.value = 791000*1.22+$change}
+		   else if(qty_code == 2000){document.product_form.price.value = 830000*1.22+$change}
+		   else if(qty_code == 3000){document.product_form.price.value = 940000*1.26+$change}
+		   else if(qty_code == 4000){document.product_form.price.value = 1030000*1.23+$change}
+    } 
+   } // 200아트
+ } // 16절_16p
+
+
+  if(size_code == "16절_20p"){ 
+   if(paper_wai == "150아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 703000+$change}
+		   else if(qty_code == 200){document.product_form.price.value = 712000+$change}
+		   else if(qty_code == 300){document.product_form.price.value = 720000+$change}
+		   else if(qty_code == 400){document.product_form.price.value = 729000+$change}
+		   else if(qty_code == 500){document.product_form.price.value = 737000+$change}
+		   else if(qty_code == 600){document.product_form.price.value = 746000+$change}
+		   else if(qty_code == 700){document.product_form.price.value = 754000+$change}
+		   else if(qty_code == 800){document.product_form.price.value = 763000+$change}
+		   else if(qty_code == 900){document.product_form.price.value = 771000+$change}
+		   else if(qty_code == 1000){document.product_form.price.value = 780000+$change}
+		   else if(qty_code == 1500){document.product_form.price.value = 907000+$change}
+		   else if(qty_code == 2000){document.product_form.price.value = 9750000+$change}
+		   else if(qty_code == 3000){document.product_form.price.value = 11550000+$change}
+		   else if(qty_code == 4000){document.product_form.price.value = 1315000+$change}
+   } 
+  } // 150아트
+
+   if(paper_wai == "180아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 704000+$change}
+		   else if(qty_code == 200){document.product_form.price.value = 713000+$change}
+		   else if(qty_code == 300){document.product_form.price.value = 722000+$change}
+		   else if(qty_code == 400){document.product_form.price.value = 731000+$change}
+		   else if(qty_code == 500){document.product_form.price.value = 740000+$change}
+		   else if(qty_code == 600){document.product_form.price.value = 749000+$change}
+		   else if(qty_code == 700){document.product_form.price.value = 757000+$change}
+		   else if(qty_code == 800){document.product_form.price.value = 766000+$change}
+		   else if(qty_code == 900){document.product_form.price.value = 775000+$change}
+		   else if(qty_code == 1000){document.product_form.price.value = 784000+$change}
+		   else if(qty_code == 1500){document.product_form.price.value = 914000+$change}
+		   else if(qty_code == 2000){document.product_form.price.value = 983000+$change}
+		   else if(qty_code == 3000){document.product_form.price.value = 1167000+$change}
+		   else if(qty_code == 4000){document.product_form.price.value = 1331000+$change}
+   } 
+  } // 180아트
+
+   if(paper_wai == "200아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 705000+$change}
+		   else if(qty_code == 200){document.product_form.price.value = 714000+$change}
+		   else if(qty_code == 300){document.product_form.price.value = 723000+$change}
+		   else if(qty_code == 400){document.product_form.price.value = 733000+$change}
+		   else if(qty_code == 500){document.product_form.price.value = 742000+$change}
+		   else if(qty_code == 600){document.product_form.price.value = 752000+$change}
+		   else if(qty_code == 700){document.product_form.price.value = 760000+$change}
+		   else if(qty_code == 800){document.product_form.price.value = 769000+$change}
+		   else if(qty_code == 900){document.product_form.price.value = 779000+$change}
+		   else if(qty_code == 1000){document.product_form.price.value = 788000+$change}
+		   else if(qty_code == 1500){document.product_form.price.value = 920000+$change}
+		   else if(qty_code == 2000){document.product_form.price.value = 991000+$change}
+		   else if(qty_code == 3000){document.product_form.price.value = 1179000+$change}
+		   else if(qty_code == 4000){document.product_form.price.value = 1347000+$change}
+    } 
+   } // 200아트
+ } // 16절_20p
+
+
+  if(size_code == "16절_24p"){ 
+   if(paper_wai == "150아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 758000+$change}
+		   else if(qty_code == 200){document.product_form.price.value = 768000+$change}
+		   else if(qty_code == 300){document.product_form.price.value = 778000+$change}
+		   else if(qty_code == 400){document.product_form.price.value = 788000+$change}
+		   else if(qty_code == 500){document.product_form.price.value = 799000+$change}
+		   else if(qty_code == 600){document.product_form.price.value = 809000+$change}
+		   else if(qty_code == 700){document.product_form.price.value = 819000+$change}
+		   else if(qty_code == 800){document.product_form.price.value = 829000+$change}
+		   else if(qty_code == 900){document.product_form.price.value = 840000+$change}
+		   else if(qty_code == 1000){document.product_form.price.value = 850000+$change}
+		   else if(qty_code == 1500){document.product_form.price.value = 1004000+$change}
+		   else if(qty_code == 2000){document.product_form.price.value = 1085000+$change}
+		   else if(qty_code == 3000){document.product_form.price.value = 1330000+$change}
+		   else if(qty_code == 4000){document.product_form.price.value = 1650000+$change}
+   } 
+  } // 150아트
+
+   if(paper_wai == "180아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 855000+$change}
+		   else if(qty_code == 200){document.product_form.price.value = 866000+$change}
+		   else if(qty_code == 300){document.product_form.price.value = 876000+$change}
+		   else if(qty_code == 400){document.product_form.price.value = 887000+$change}
+		   else if(qty_code == 500){document.product_form.price.value = 897000+$change}
+		   else if(qty_code == 600){document.product_form.price.value = 908000+$change}
+		   else if(qty_code == 700){document.product_form.price.value = 918000+$change}
+		   else if(qty_code == 800){document.product_form.price.value = 929000+$change}
+		   else if(qty_code == 900){document.product_form.price.value = 939000+$change}
+		   else if(qty_code == 1000){document.product_form.price.value = 950000+$change}
+		   else if(qty_code == 1500){document.product_form.price.value = 1146000+$change}
+		   else if(qty_code == 2000){document.product_form.price.value = 1229000+$change}
+		   else if(qty_code == 3000){document.product_form.price.value = 1498000+$change}
+		   else if(qty_code == 4000){document.product_form.price.value = 1782000+$change}
+   } 
+  } // 180아트
+
+   if(paper_wai == "200아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 856000+$change}
+		   else if(qty_code == 200){document.product_form.price.value = 867000+$change}
+		   else if(qty_code == 300){document.product_form.price.value = 877000+$change}
+		   else if(qty_code == 400){document.product_form.price.value = 889000+$change}
+		   else if(qty_code == 500){document.product_form.price.value = 899000+$change}
+		   else if(qty_code == 600){document.product_form.price.value = 911000+$change}
+		   else if(qty_code == 700){document.product_form.price.value = 921000+$change}
+		   else if(qty_code == 800){document.product_form.price.value = 932000+$change}
+		   else if(qty_code == 900){document.product_form.price.value = 943000+$change}
+		   else if(qty_code == 1000){document.product_form.price.value = 954000+$change}
+		   else if(qty_code == 1500){document.product_form.price.value = 1152000+$change}
+		   else if(qty_code == 2000){document.product_form.price.value = 1237000+$change}
+		   else if(qty_code == 3000){document.product_form.price.value = 1510000+$change}
+		   else if(qty_code == 4000){document.product_form.price.value = 1798000+$change}
+    } 
+   } // 200아트
+ } // 16절_24p
+
+
+  if(size_code == "16절_28p"){ 
+   if(paper_wai == "150아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 932000+$change}
+		   else if(qty_code == 200){document.product_form.price.value = 944000+$change}
+		   else if(qty_code == 300){document.product_form.price.value = 956000+$change}
+		   else if(qty_code == 400){document.product_form.price.value = 968000+$change}
+		   else if(qty_code == 500){document.product_form.price.value = 980000+$change}
+		   else if(qty_code == 600){document.product_form.price.value = 992000+$change}
+		   else if(qty_code == 700){document.product_form.price.value = 1004000+$change}
+		   else if(qty_code == 800){document.product_form.price.value = 1016000+$change}
+		   else if(qty_code == 900){document.product_form.price.value = 1028000+$change}
+		   else if(qty_code == 1000){document.product_form.price.value = 1040000+$change}
+		   else if(qty_code == 1500){document.product_form.price.value = 1248000+$change}
+		   else if(qty_code == 2000){document.product_form.price.value = 1338000+$change}
+		   else if(qty_code == 3000){document.product_form.price.value = 1612000+$change}
+		   else if(qty_code == 4000){document.product_form.price.value = 1806000+$change}
+   } 
+  } // 150아트
+
+   if(paper_wai == "180아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 938000+$change}
+		   else if(qty_code == 200){document.product_form.price.value = 950000+$change}
+		   else if(qty_code == 300){document.product_form.price.value = 962000+$change}
+		   else if(qty_code == 400){document.product_form.price.value = 974000+$change}
+		   else if(qty_code == 500){document.product_form.price.value = 987000+$change}
+		   else if(qty_code == 600){document.product_form.price.value = 999000+$change}
+		   else if(qty_code == 700){document.product_form.price.value = 1011000+$change}
+		   else if(qty_code == 800){document.product_form.price.value = 1023000+$change}
+		   else if(qty_code == 900){document.product_form.price.value = 1036000+$change}
+		   else if(qty_code == 1000){document.product_form.price.value = 1048000+$change}
+		   else if(qty_code == 1500){document.product_form.price.value = 1263000+$change}
+		   else if(qty_code == 2000){document.product_form.price.value = 1354000+$change}
+		   else if(qty_code == 3000){document.product_form.price.value = 1636000+$change}
+		   else if(qty_code == 4000){document.product_form.price.value = 1838000+$change}
+   } 
+  } // 180아트
+
+   if(paper_wai == "200아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 940000+$change}
+		   else if(qty_code == 200){document.product_form.price.value = 952000+$change}
+		   else if(qty_code == 300){document.product_form.price.value = 964000+$change}
+		   else if(qty_code == 400){document.product_form.price.value = 977000+$change}
+		   else if(qty_code == 500){document.product_form.price.value = 990000+$change}
+		   else if(qty_code == 600){document.product_form.price.value = 1003000+$change}
+		   else if(qty_code == 700){document.product_form.price.value = 1015000+$change}
+		   else if(qty_code == 800){document.product_form.price.value = 1027000+$change}
+		   else if(qty_code == 900){document.product_form.price.value = 1041000+$change}
+		   else if(qty_code == 1000){document.product_form.price.value = 1053000+$change}
+		   else if(qty_code == 1500){document.product_form.price.value = 1271000+$change}
+		   else if(qty_code == 2000){document.product_form.price.value = 1364000+$change}
+		   else if(qty_code == 3000){document.product_form.price.value = 1651000+$change}
+		   else if(qty_code == 4000){document.product_form.price.value = 1858000+$change}
+    } 
+   } // 200아트
+ } // 16절_28p
+
+
+  if(size_code == "16절_32p"){ 
+   if(paper_wai == "150아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 907000+$change}
+		   else if(qty_code == 200){document.product_form.price.value = 920000+$change}
+		   else if(qty_code == 300){document.product_form.price.value = 934000+$change}
+		   else if(qty_code == 400){document.product_form.price.value = 948000+$change}
+		   else if(qty_code == 500){document.product_form.price.value = 962000+$change}
+		   else if(qty_code == 600){document.product_form.price.value = 975000+$change}
+		   else if(qty_code == 700){document.product_form.price.value = 989000+$change}
+		   else if(qty_code == 800){document.product_form.price.value = 1003000+$change}
+		   else if(qty_code == 900){document.product_form.price.value = 1016000+$change}
+		   else if(qty_code == 1000){document.product_form.price.value = 1030000+$change}
+		   else if(qty_code == 1500){document.product_form.price.value = 1232000+$change}
+		   else if(qty_code == 2000){document.product_form.price.value = 1330000+$change}
+		   else if(qty_code == 3000){document.product_form.price.value = 1630000+$change}
+		   else if(qty_code == 4000){document.product_form.price.value = 1930000+$change}
+   } 
+  } // 150아트
+
+   if(paper_wai == "180아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value =  1028000+$change}
+		   else if(qty_code == 200){document.product_form.price.value = 1042000+$change}
+		   else if(qty_code == 300){document.product_form.price.value = 1056000+$change}
+		   else if(qty_code == 400){document.product_form.price.value = 1070000+$change}
+		   else if(qty_code == 500){document.product_form.price.value = 1084000+$change}
+		   else if(qty_code == 600){document.product_form.price.value = 1098000+$change}
+		   else if(qty_code == 700){document.product_form.price.value = 1112000+$change}
+		   else if(qty_code == 800){document.product_form.price.value = 1126000+$change}
+		   else if(qty_code == 900){document.product_form.price.value = 1140000+$change}
+		   else if(qty_code == 1000){document.product_form.price.value = 1154000+$change}
+		   else if(qty_code == 1500){document.product_form.price.value = 1422000+$change}
+		   else if(qty_code == 2000){document.product_form.price.value = 1522000+$change}
+		   else if(qty_code == 3000){document.product_form.price.value = 1870000+$change}
+		   else if(qty_code == 4000){document.product_form.price.value = 2138000+$change}
+   } 
+  } // 180아트
+
+   if(paper_wai == "200아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value =  1030000+$change}
+		   else if(qty_code == 200){document.product_form.price.value = 1044000+$change}
+		   else if(qty_code == 300){document.product_form.price.value = 1058000+$change}
+		   else if(qty_code == 400){document.product_form.price.value = 1073000+$change}
+		   else if(qty_code == 500){document.product_form.price.value = 1087000+$change}
+		   else if(qty_code == 600){document.product_form.price.value = 1102000+$change}
+		   else if(qty_code == 700){document.product_form.price.value = 1116000+$change}
+		   else if(qty_code == 800){document.product_form.price.value = 1130000+$change}
+		   else if(qty_code == 900){document.product_form.price.value = 1145000+$change}
+		   else if(qty_code == 1000){document.product_form.price.value = 1159000+$change}
+		   else if(qty_code == 1500){document.product_form.price.value = 1430000+$change}
+		   else if(qty_code == 2000){document.product_form.price.value = 1532000+$change}
+		   else if(qty_code == 3000){document.product_form.price.value = 1885000+$change}
+		   else if(qty_code == 4000){document.product_form.price.value = 2158000+$change}
+    } 
+   } // 200아트
+ } // 16절_32p
+
+
+  if(size_code == "A4_8p"){ 
+   if(paper_wai == "150아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 429000+$change}
+		   else if(qty_code == 200){document.product_form.price.value = 434000+$change}
+		   else if(qty_code == 300){document.product_form.price.value = 438000+$change}
+		   else if(qty_code == 400){document.product_form.price.value = 443000+$change}
+		   else if(qty_code == 500){document.product_form.price.value = 448000+$change}
+		   else if(qty_code == 600){document.product_form.price.value = 453000+$change}
+		   else if(qty_code == 700){document.product_form.price.value = 458000+$change}
+		   else if(qty_code == 800){document.product_form.price.value = 462000+$change}
+		   else if(qty_code == 900){document.product_form.price.value = 467000+$change}
+		   else if(qty_code == 1000){document.product_form.price.value = 522000+$change}
+		   else if(qty_code == 1500){document.product_form.price.value = 621000+$change}
+		   else if(qty_code == 2000){document.product_form.price.value = 670000+$change}
+		   else if(qty_code == 3000){document.product_form.price.value = 760000+$change}
+		   else if(qty_code == 4000){document.product_form.price.value = 844000+$change}
+   } 
+  } // 150아트
+
+   if(paper_wai == "180아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 530000+$change}
+		   else if(qty_code == 200){document.product_form.price.value = 536000+$change}
+		   else if(qty_code == 300){document.product_form.price.value = 541000+$change}
+		   else if(qty_code == 400){document.product_form.price.value = 547000+$change}
+		   else if(qty_code == 500){document.product_form.price.value = 552000+$change}
+		   else if(qty_code == 600){document.product_form.price.value = 557000+$change}
+		   else if(qty_code == 700){document.product_form.price.value = 562000+$change}
+		   else if(qty_code == 800){document.product_form.price.value = 567000+$change}
+		   else if(qty_code == 900){document.product_form.price.value = 573000+$change}
+		   else if(qty_code == 1000){document.product_form.price.value = 628000+$change}
+		   else if(qty_code == 1500){document.product_form.price.value = 751000+$change}
+		   else if(qty_code == 2000){document.product_form.price.value = 802000+$change}
+		   else if(qty_code == 3000){document.product_form.price.value = 986000+$change}
+		   else if(qty_code == 4000){document.product_form.price.value = 1056000+$change}
+   } 
+  } // 180아트
+
+   if(paper_wai == "200아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 530000+$change}
+		   else if(qty_code == 200){document.product_form.price.value = 536000+$change}
+		   else if(qty_code == 300){document.product_form.price.value = 542000+$change}
+		   else if(qty_code == 400){document.product_form.price.value = 548000+$change}
+		   else if(qty_code == 500){document.product_form.price.value = 553000+$change}
+		   else if(qty_code == 600){document.product_form.price.value = 559000+$change}
+		   else if(qty_code == 700){document.product_form.price.value = 565000+$change}
+		   else if(qty_code == 800){document.product_form.price.value = 570000+$change}
+		   else if(qty_code == 900){document.product_form.price.value = 577000+$change}
+		   else if(qty_code == 1000){document.product_form.price.value = 632000+$change}
+		   else if(qty_code == 1500){document.product_form.price.value = 762000+$change}
+		   else if(qty_code == 2000){document.product_form.price.value = 810000+$change}
+		   else if(qty_code == 3000){document.product_form.price.value = 998000+$change}
+		   else if(qty_code == 4000){document.product_form.price.value = 1072000+$change}
+    } 
+   } // 200아트
+ } // A4_8p
+
+
+  if(size_code == "A4_12p"){ 
+   if(paper_wai == "150아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 605000+$change}
+		   else if(qty_code == 200){document.product_form.price.value = 620000+$change}
+		   else if(qty_code == 300){document.product_form.price.value = 636000+$change}
+		   else if(qty_code == 400){document.product_form.price.value = 651000+$change}
+		   else if(qty_code == 500){document.product_form.price.value = 666000+$change}
+		   else if(qty_code == 600){document.product_form.price.value = 681000+$change}
+		   else if(qty_code == 700){document.product_form.price.value = 696000+$change}
+		   else if(qty_code == 800){document.product_form.price.value = 712000+$change}
+		   else if(qty_code == 900){document.product_form.price.value = 727000+$change}
+		   else if(qty_code == 1000){document.product_form.price.value = 742000+$change}
+		   else if(qty_code == 1500){document.product_form.price.value = 844000+$change}
+		   else if(qty_code == 2000){document.product_form.price.value = 890000+$change}
+		   else if(qty_code == 3000){document.product_form.price.value = 1100000+$change}
+		   else if(qty_code == 4000){document.product_form.price.value = 1179000+$change}
+   } 
+  } // 150아트
+
+   if(paper_wai == "180아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 607000+$change}
+		   else if(qty_code == 200){document.product_form.price.value = 623000+$change}
+		   else if(qty_code == 300){document.product_form.price.value = 638000+$change}
+		   else if(qty_code == 400){document.product_form.price.value = 654000+$change}
+		   else if(qty_code == 500){document.product_form.price.value = 670000+$change}
+		   else if(qty_code == 600){document.product_form.price.value = 686000+$change}
+		   else if(qty_code == 700){document.product_form.price.value = 701000+$change}
+		   else if(qty_code == 800){document.product_form.price.value = 716000+$change}
+		   else if(qty_code == 900){document.product_form.price.value = 732000+$change}
+		   else if(qty_code == 1000){document.product_form.price.value = 748000+$change}
+		   else if(qty_code == 1500){document.product_form.price.value = 854000+$change}
+		   else if(qty_code == 2000){document.product_form.price.value = 902000+$change}
+		   else if(qty_code == 3000){document.product_form.price.value = 1118000+$change}
+		   else if(qty_code == 4000){document.product_form.price.value = 1203000+$change}
+   } 
+  } // 180아트
+
+   if(paper_wai == "200아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 607000+$change}
+		   else if(qty_code == 200){document.product_form.price.value = 623000+$change}
+		   else if(qty_code == 300){document.product_form.price.value = 639000+$change}
+		   else if(qty_code == 400){document.product_form.price.value = 655000+$change}
+		   else if(qty_code == 500){document.product_form.price.value = 671000+$change}
+		   else if(qty_code == 600){document.product_form.price.value = 688000+$change}
+		   else if(qty_code == 700){document.product_form.price.value = 704000+$change}
+		   else if(qty_code == 800){document.product_form.price.value = 719000+$change}
+		   else if(qty_code == 900){document.product_form.price.value = 736000+$change}
+		   else if(qty_code == 1000){document.product_form.price.value = 752000+$change}
+		   else if(qty_code == 1500){document.product_form.price.value = 859000+$change}
+		   else if(qty_code == 2000){document.product_form.price.value = 910000+$change}
+		   else if(qty_code == 3000){document.product_form.price.value = 1130000+$change}
+		   else if(qty_code == 4000){document.product_form.price.value = 1219000+$change}
+    } 
+   } // 200아트
+ } // A4_12p
+
+
+
+  if(size_code == "A4_16p"){ 
+   if(paper_wai == "150아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 644000+$change}
+		   else if(qty_code == 200){document.product_form.price.value = 661000+$change}
+		   else if(qty_code == 300){document.product_form.price.value = 679000+$change}
+		   else if(qty_code == 400){document.product_form.price.value = 696000+$change}
+		   else if(qty_code == 500){document.product_form.price.value = 714000+$change}
+		   else if(qty_code == 600){document.product_form.price.value = 732000+$change}
+		   else if(qty_code == 700){document.product_form.price.value = 749000+$change}
+		   else if(qty_code == 800){document.product_form.price.value = 767000+$change}
+		   else if(qty_code == 900){document.product_form.price.value = 784000+$change}
+		   else if(qty_code == 1000){document.product_form.price.value = 802000+$change}
+		   else if(qty_code == 1500){document.product_form.price.value = 982000+$change}
+		   else if(qty_code == 2000){document.product_form.price.value = 1040000+$change}
+		   else if(qty_code == 3000){document.product_form.price.value = 1210000+$change}
+		   else if(qty_code == 4000){document.product_form.price.value = 1370000+$change}
+   } 
+  } // 150아트
+
+   if(paper_wai == "180아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 745000+$change}
+		   else if(qty_code == 200){document.product_form.price.value = 763000+$change}
+		   else if(qty_code == 300){document.product_form.price.value = 782000+$change}
+		   else if(qty_code == 400){document.product_form.price.value = 800000+$change}
+		   else if(qty_code == 500){document.product_form.price.value = 818000+$change}
+		   else if(qty_code == 600){document.product_form.price.value = 836000+$change}
+		   else if(qty_code == 700){document.product_form.price.value = 853000+$change}
+		   else if(qty_code == 800){document.product_form.price.value = 872000+$change}
+		   else if(qty_code == 900){document.product_form.price.value = 890000+$change}
+		   else if(qty_code == 1000){document.product_form.price.value = 908000+$change}
+		   else if(qty_code == 1500){document.product_form.price.value = 1152000+$change}
+		   else if(qty_code == 2000){document.product_form.price.value = 1212000+$change}
+		   else if(qty_code == 3000){document.product_form.price.value = 1496000+$change}
+		   else if(qty_code == 4000){document.product_form.price.value = 1642000+$change}
+   } 
+  } // 180아트
+
+   if(paper_wai == "200아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 745000+$change}
+		   else if(qty_code == 200){document.product_form.price.value = 763000+$change}
+		   else if(qty_code == 300){document.product_form.price.value = 783000+$change}
+		   else if(qty_code == 400){document.product_form.price.value = 801000+$change}
+		   else if(qty_code == 500){document.product_form.price.value = 819000+$change}
+		   else if(qty_code == 600){document.product_form.price.value = 838000+$change}
+		   else if(qty_code == 700){document.product_form.price.value = 856000+$change}
+		   else if(qty_code == 800){document.product_form.price.value = 875000+$change}
+		   else if(qty_code == 900){document.product_form.price.value = 894000+$change}
+		   else if(qty_code == 1000){document.product_form.price.value = 912000+$change}
+		   else if(qty_code == 1500){document.product_form.price.value = 1157000+$change}
+		   else if(qty_code == 2000){document.product_form.price.value = 1220000+$change}
+		   else if(qty_code == 3000){document.product_form.price.value = 1508000+$change}
+		   else if(qty_code == 4000){document.product_form.price.value = 1658000+$change}
+    } 
+   } // 200아트
+ } // A4_16p
+
+
+  if(size_code == "A4_20p"){ 
+   if(paper_wai == "150아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 812000+$change}
+		   else if(qty_code == 200){document.product_form.price.value = 824000+$change}
+		   else if(qty_code == 300){document.product_form.price.value = 836000+$change}
+		   else if(qty_code == 400){document.product_form.price.value = 848000+$change}
+		   else if(qty_code == 500){document.product_form.price.value = 860000+$change}
+		   else if(qty_code == 600){document.product_form.price.value = 872000+$change}
+		   else if(qty_code == 700){document.product_form.price.value = 884000+$change}
+		   else if(qty_code == 800){document.product_form.price.value = 896000+$change}
+		   else if(qty_code == 900){document.product_form.price.value = 908000+$change}
+		   else if(qty_code == 1000){document.product_form.price.value = 920000+$change}
+		   else if(qty_code == 1500){document.product_form.price.value = 1108000+$change}
+		   else if(qty_code == 2000){document.product_form.price.value = 1198000+$change}
+		   else if(qty_code == 3000){document.product_form.price.value = 1460000+$change}
+		   else if(qty_code == 4000){document.product_form.price.value = 1696000+$change}
+   } 
+  } // 150아트
+
+   if(paper_wai == "180아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 814000+$change}
+		   else if(qty_code == 200){document.product_form.price.value = 826000+$change}
+		   else if(qty_code == 300){document.product_form.price.value = 839000+$change}
+		   else if(qty_code == 400){document.product_form.price.value = 851000+$change}
+		   else if(qty_code == 500){document.product_form.price.value = 864000+$change}
+		   else if(qty_code == 600){document.product_form.price.value = 877000+$change}
+		   else if(qty_code == 700){document.product_form.price.value = 888000+$change}
+		   else if(qty_code == 800){document.product_form.price.value = 901000+$change}
+		   else if(qty_code == 900){document.product_form.price.value = 913000+$change}
+		   else if(qty_code == 1000){document.product_form.price.value = 926000+$change}
+		   else if(qty_code == 1500){document.product_form.price.value = 1118000+$change}
+		   else if(qty_code == 2000){document.product_form.price.value = 1210000+$change}
+		   else if(qty_code == 3000){document.product_form.price.value = 1478000+$change}
+		   else if(qty_code == 4000){document.product_form.price.value = 1720000+$change}
+   } 
+  } // 180아트
+
+   if(paper_wai == "200아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 814000+$change}
+		   else if(qty_code == 200){document.product_form.price.value = 826000+$change}
+		   else if(qty_code == 300){document.product_form.price.value = 840000+$change}
+		   else if(qty_code == 400){document.product_form.price.value = 852000+$change}
+		   else if(qty_code == 500){document.product_form.price.value = 865000+$change}
+		   else if(qty_code == 600){document.product_form.price.value = 879000+$change}
+		   else if(qty_code == 700){document.product_form.price.value = 891000+$change}
+		   else if(qty_code == 800){document.product_form.price.value = 904000+$change}
+		   else if(qty_code == 900){document.product_form.price.value = 917000+$change}
+		   else if(qty_code == 1000){document.product_form.price.value = 930000+$change}
+		   else if(qty_code == 1500){document.product_form.price.value = 1123000+$change}
+		   else if(qty_code == 2000){document.product_form.price.value = 1218000+$change}
+		   else if(qty_code == 3000){document.product_form.price.value = 1490000+$change}
+		   else if(qty_code == 4000){document.product_form.price.value = 1736000+$change}
+    } 
+   } // 200아트
+ } // A4_20p
+
+
+  if(size_code == "A4_24p"){ 
+   if(paper_wai == "150아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 930000+$change}
+		   else if(qty_code == 200){document.product_form.price.value = 945000+$change}
+		   else if(qty_code == 300){document.product_form.price.value = 959000+$change}
+		   else if(qty_code == 400){document.product_form.price.value = 974000+$change}
+		   else if(qty_code == 500){document.product_form.price.value = 988000+$change}
+		   else if(qty_code == 600){document.product_form.price.value = 1002000+$change}
+		   else if(qty_code == 700){document.product_form.price.value = 1017000+$change}
+		   else if(qty_code == 800){document.product_form.price.value = 1031000+$change}
+		   else if(qty_code == 900){document.product_form.price.value = 1046000+$change}
+		   else if(qty_code == 1000){document.product_form.price.value = 1060000+$change}
+		   else if(qty_code == 1500){document.product_form.price.value = 1291000+$change}
+		   else if(qty_code == 2000){document.product_form.price.value = 1383000+$change}
+		   else if(qty_code == 3000){document.product_form.price.value = 1662000+$change}
+		   else if(qty_code == 4000){document.product_form.price.value = 1986000+$change}
+   } 
+  } // 150아트
+
+   if(paper_wai == "180아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 1032000+$change}
+		   else if(qty_code == 200){document.product_form.price.value = 1047000+$change}
+		   else if(qty_code == 300){document.product_form.price.value = 1062000+$change}
+		   else if(qty_code == 400){document.product_form.price.value = 1077000+$change}
+		   else if(qty_code == 500){document.product_form.price.value = 1092000+$change}
+		   else if(qty_code == 600){document.product_form.price.value = 1107000+$change}
+		   else if(qty_code == 700){document.product_form.price.value = 1121000+$change}
+		   else if(qty_code == 800){document.product_form.price.value = 1136000+$change}
+		   else if(qty_code == 900){document.product_form.price.value = 1151000+$change}
+		   else if(qty_code == 1000){document.product_form.price.value = 1166000+$change}
+		   else if(qty_code == 1500){document.product_form.price.value = 1441000+$change}
+		   else if(qty_code == 2000){document.product_form.price.value = 1535000+$change}
+		   else if(qty_code == 3000){document.product_form.price.value = 1888000+$change}
+		   else if(qty_code == 4000){document.product_form.price.value = 2178000+$change}
+   } 
+  } // 180아트
+
+   if(paper_wai == "200아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 1032000+$change}
+		   else if(qty_code == 200){document.product_form.price.value = 1047000+$change}
+		   else if(qty_code == 300){document.product_form.price.value = 1063000+$change}
+		   else if(qty_code == 400){document.product_form.price.value = 1078000+$change}
+		   else if(qty_code == 500){document.product_form.price.value = 1093000+$change}
+		   else if(qty_code == 600){document.product_form.price.value = 1109000+$change}
+		   else if(qty_code == 700){document.product_form.price.value = 1124000+$change}
+		   else if(qty_code == 800){document.product_form.price.value = 1139000+$change}
+		   else if(qty_code == 900){document.product_form.price.value = 1155000+$change}
+		   else if(qty_code == 1000){document.product_form.price.value = 1170000+$change}
+		   else if(qty_code == 1500){document.product_form.price.value = 1446000+$change}
+		   else if(qty_code == 2000){document.product_form.price.value = 1543000+$change}
+		   else if(qty_code == 3000){document.product_form.price.value = 1900000+$change}
+		   else if(qty_code == 4000){document.product_form.price.value = 2194000+$change}
+    } 
+   } // 200아트
+ } // A4_24p
+
+
+  if(size_code == "A4_28p"){ 
+   if(paper_wai == "150아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 1084000+$change}
+		   else if(qty_code == 200){document.product_form.price.value = 1101000+$change}
+		   else if(qty_code == 300){document.product_form.price.value = 1117000+$change}
+		   else if(qty_code == 400){document.product_form.price.value = 1134000+$change}
+		   else if(qty_code == 500){document.product_form.price.value = 1151000+$change}
+		   else if(qty_code == 600){document.product_form.price.value = 1168000+$change}
+		   else if(qty_code == 700){document.product_form.price.value = 1185000+$change}
+		   else if(qty_code == 800){document.product_form.price.value = 1201000+$change}
+		   else if(qty_code == 900){document.product_form.price.value = 1218000+$change}
+		   else if(qty_code == 1000){document.product_form.price.value = 1235000+$change}
+		   else if(qty_code == 1500){document.product_form.price.value = 1515000+$change}
+		   else if(qty_code == 2000){document.product_form.price.value = 1624000+$change}
+		   else if(qty_code == 3000){document.product_form.price.value = 1941000+$change}
+		   else if(qty_code == 4000){document.product_form.price.value = 2298000+$change}
+   } 
+  } // 150아트
+
+   if(paper_wai == "180아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 1085000+$change}
+		   else if(qty_code == 200){document.product_form.price.value = 1103000+$change}
+		   else if(qty_code == 300){document.product_form.price.value = 1120000+$change}
+		   else if(qty_code == 400){document.product_form.price.value = 1138000+$change}
+		   else if(qty_code == 500){document.product_form.price.value = 1155000+$change}
+		   else if(qty_code == 600){document.product_form.price.value = 1172000+$change}
+		   else if(qty_code == 700){document.product_form.price.value = 1189000+$change}
+		   else if(qty_code == 800){document.product_form.price.value = 1206000+$change}
+		   else if(qty_code == 900){document.product_form.price.value = 1224000+$change}
+		   else if(qty_code == 1000){document.product_form.price.value = 1241000+$change}
+		   else if(qty_code == 1500){document.product_form.price.value = 1525000+$change}
+		   else if(qty_code == 2000){document.product_form.price.value = 1636000+$change}
+		   else if(qty_code == 3000){document.product_form.price.value = 1959000+$change}
+		   else if(qty_code == 4000){document.product_form.price.value = 2322000+$change}
+   } 
+  } // 180아트
+
+   if(paper_wai == "200아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 1086000+$change}
+		   else if(qty_code == 200){document.product_form.price.value = 1103000+$change}
+		   else if(qty_code == 300){document.product_form.price.value = 1121000+$change}
+		   else if(qty_code == 400){document.product_form.price.value = 1139000+$change}
+		   else if(qty_code == 500){document.product_form.price.value = 1156000+$change}
+		   else if(qty_code == 600){document.product_form.price.value = 1174000+$change}
+		   else if(qty_code == 700){document.product_form.price.value = 1192000+$change}
+		   else if(qty_code == 800){document.product_form.price.value = 1209000+$change}
+		   else if(qty_code == 900){document.product_form.price.value = 1228000+$change}
+		   else if(qty_code == 1000){document.product_form.price.value = 1245000+$change}
+		   else if(qty_code == 1500){document.product_form.price.value = 1530000+$change}
+		   else if(qty_code == 2000){document.product_form.price.value = 1644000+$change}
+		   else if(qty_code == 3000){document.product_form.price.value = 1971000+$change}
+		   else if(qty_code == 4000){document.product_form.price.value = 2338000+$change}
+    } 
+   } // 200아트
+ } // A4_28p
+
+
+
+  if(size_code == "A4_32p"){ 
+   if(paper_wai == "150아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 1187000+$change}
+		   else if(qty_code == 200){document.product_form.price.value = 1206000+$change}
+		   else if(qty_code == 300){document.product_form.price.value = 1226000+$change}
+		   else if(qty_code == 400){document.product_form.price.value = 1245000+$change}
+		   else if(qty_code == 500){document.product_form.price.value = 1264000+$change}
+		   else if(qty_code == 600){document.product_form.price.value = 1283000+$change}
+		   else if(qty_code == 700){document.product_form.price.value = 1302000+$change}
+		   else if(qty_code == 800){document.product_form.price.value = 1322000+$change}
+		   else if(qty_code == 900){document.product_form.price.value = 1341000+$change}
+		   else if(qty_code == 1000){document.product_form.price.value = 1360000+$change}
+		   else if(qty_code == 1500){document.product_form.price.value = 1663000+$change}
+		   else if(qty_code == 2000){document.product_form.price.value = 1784000+$change}
+		   else if(qty_code == 3000){document.product_form.price.value = 2176000+$change}
+		   else if(qty_code == 4000){document.product_form.price.value = 2498000+$change}
+   } 
+  } // 150아트
+
+   if(paper_wai == "180아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 1309000+$change}
+		   else if(qty_code == 200){document.product_form.price.value = 1329000+$change}
+		   else if(qty_code == 300){document.product_form.price.value = 1348000+$change}
+		   else if(qty_code == 400){document.product_form.price.value = 1368000+$change}
+		   else if(qty_code == 500){document.product_form.price.value = 1388000+$change}
+		   else if(qty_code == 600){document.product_form.price.value = 1408000+$change}
+		   else if(qty_code == 700){document.product_form.price.value = 1427000+$change}
+		   else if(qty_code == 800){document.product_form.price.value = 1446000+$change}
+		   else if(qty_code == 900){document.product_form.price.value = 1466000+$change}
+		   else if(qty_code == 1000){document.product_form.price.value = 1486000+$change}
+		   else if(qty_code == 1500){document.product_form.price.value = 1853000+$change}
+		   else if(qty_code == 2000){document.product_form.price.value = 1976000+$change}
+		   else if(qty_code == 3000){document.product_form.price.value = 2462000+$change}
+		   else if(qty_code == 4000){document.product_form.price.value = 2750000+$change}
+   } 
+  } // 180아트
+
+   if(paper_wai == "200아트"){
+     if(paper_nei == "150아트"){
+		   if(qty_code == 100){document.product_form.price.value = 1309000+$change}
+		   else if(qty_code == 200){document.product_form.price.value = 1329000+$change}
+		   else if(qty_code == 300){document.product_form.price.value = 1349000+$change}
+		   else if(qty_code == 400){document.product_form.price.value = 1369000+$change}
+		   else if(qty_code == 500){document.product_form.price.value = 1389000+$change}
+		   else if(qty_code == 600){document.product_form.price.value = 1410000+$change}
+		   else if(qty_code == 700){document.product_form.price.value = 1430000+$change}
+		   else if(qty_code == 800){document.product_form.price.value = 1449000+$change}
+		   else if(qty_code == 900){document.product_form.price.value = 1470000+$change}
+		   else if(qty_code == 1000){document.product_form.price.value = 1490000+$change}
+		   else if(qty_code == 1500){document.product_form.price.value = 1858000+$change}
+		   else if(qty_code == 2000){document.product_form.price.value = 1984000+$change}
+		   else if(qty_code == 3000){document.product_form.price.value = 2474000+$change}
+		   else if(qty_code == 4000){document.product_form.price.value = 2766000+$change}
+    } 
+   } // 200아트
+ } // A4_32p
+
+
+ } // end
+//-->
+</SCRIPT>
+
+<? include_once "footer.php";?>

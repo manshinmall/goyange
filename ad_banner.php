@@ -1,0 +1,1 @@
+<p align=center><img src="img/proa_ad_banner_001.gif" border=0></p>

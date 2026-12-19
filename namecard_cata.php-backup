@@ -1,0 +1,355 @@
+<? include_once "header.php"; ?>
+<?
+  $leftwidth=50; // 좌측여백
+  $tablewidth=300; // 테이블 전체넓이
+  $width=100; // 테이블 좌측 넓이
+?>
+
+<SCRIPT language="javascript">
+<!--
+function ShowProgress()
+{
+	
+// 입력폼 체크 시작
+	if (product_form.paper_code.value == "0"){ 
+	  alert ("제품분류를 선택하세요.") ;
+	  product_form.kind_code.focus () ;
+	  return false;
+	}
+	else if (product_form.color_code.value == "0"){
+	  alert ("크기/칼라도수를 선택하세요.") ;
+	  product_form.color_code.focus () ;
+	  return false;
+	}
+	if (product_form.size_code.value == "0"){
+	  alert ("사이즈를 선택하세요.") ;
+	  product_form.size_code.focus () ;
+	  return false;
+	}
+	else if (product_form.qty_code.value == "0")
+	{
+	  alert ("수량을 선택하세요.") ;
+	  product_form.qty_code.focus () ;
+	  return false;
+	}
+	else if (product_form.kind_code.value == "")
+	{
+	   alert ("종류를 선택하세요.") ;
+	   product_form.kind_code.focus () ;
+	   return false;
+	 }
+	else if (product_form.design.value == "00")
+	{
+	   alert ("디자인여부를 선택해주세요.") ;
+	   product_form.design.focus () ;
+	   return false;
+	 }
+	else if (product_form.price.value == 0)
+	{
+	  alert ("금액를 입력하세요.") ;
+	  product_form.price.focus () ;
+	  return false;
+	}
+	
+	/*else if (product_form.upfile.value == "")
+	{
+	  alert ("파일을 선택하세요.") ;
+	  product_form.upfile.focus () ;
+	  return false;
+	}*/
+
+	/*else if (product_form.upfile.value.length<5 || product_form.upfile.value.indexOf(".")<0)  // 첨부파일이름이 없으면....
+	{
+		alert("파일을 선택하세요.");
+		return false;
+	}*/
+
+	else { 
+
+
+// 주문폼 action처리 
+		var f = document.product_form;
+   		      f.action = "namecard_post.php";
+        		f.method = "POST";
+			return true;
+	}
+}
+
+//-->
+
+
+<!-- Textarea 입력제한
+function CheckStrLen(maxlen,field)
+ {
+   var temp; //들어오는 문자값...
+   var msglen;
+   msglen = maxlen*2;
+   var value= field.value;
+   
+   l =  field.value.length; 
+   tmpstr = "" ;
+
+   if (l == 0)
+   {
+    value = maxlen*2;
+   }
+   else 
+   {
+    for(k=0;k<l;k++)
+    {
+     temp =value.charAt(k);
+
+     if (escape(temp).length > 4)
+   msglen -= 2;
+     else
+   msglen--;
+    
+     if(msglen < 0) 
+     {
+   alert("총 영문 "+(maxlen*2)+"자 한글 " + maxlen + "자 까지 보내실수 있습니다.");
+    field.value= tmpstr;
+   break;
+     }
+     else 
+     {
+   tmpstr += temp;
+     }
+    }
+   }
+ }
+//-->
+</SCRIPT>
+
+       <table border=0 width=824 height=500 valign=top>
+         <tr>
+           <Td align=center valign=top>
+
+<!--- 내용시작 ------->
+
+<br><br>
+
+<? if ($cata = "일반명함") { ?>
+
+<FORM id="product_form" name="product_form" method="post" enctype="multipart/form-data">
+  <TAble border=0 width=600 bordercolor=#fgfgfg cellspacing='0' cellpadding='0'>
+    <TR>
+      <TD width=<?=$leftwidth?>></TD>
+      <TD>  
+  <table border=1 width=<?=$tablewidth?> bordercolor=#fgfgfg cellspacing='0' cellpadding='0'>
+    <tr>
+       <td width=<?=$width?> height="30" bgcolor="FAFAFA" style="padding-left:10px"><li>제품분류  
+       <td bgcolor="ffffff" style="padding-left:5px"><b><?=$cata?></b>
+      <tr>
+         <td width=<?=$width?> height="30" bgcolor="FAFAFA" style="padding-left:10px"><li>재질</td>
+         <td bgcolor="ffffff" style="padding-left:5px">
+							<select name="paper_code" onChange="javascript:yangdan_change();qty_change();design_change();CostChange();">
+          		  <option selected>:::::선택하세요:::::</option>
+          			<option value="코팅">코팅지</option>
+      	    		<option value="비코팅">비코팅지</option>
+						  </select>
+        <tr> 
+           <td width=<?=$width?> height="30" bgcolor="FAFAFA" style="padding-left:10px"><li>단/양면</td>
+           <td bgcolor="ffffff" style="padding-left:5px">
+							<select name="yangdan_code" onChange="javascript:qty_change();design_change();CostChange();">
+							    <SCRIPT LANGUAGE="JavaScript">
+													  <!--
+													  function yangdan_change(){													  
+														   if(document.product_form.paper_code.value == "코팅"){
+															  document.product_form.yangdan_code.options[0].value = "단면";		document.product_form.yangdan_code.options[0].text  = "단면";
+															  document.product_form.yangdan_code.options[1].value = "양면";		document.product_form.yangdan_code.options[1].text  = "양면";
+															  document.product_form.yangdan_code.value = "단면"
+														   }
+														   else if(document.product_form.paper_code.value == "비코팅"){
+															  document.product_form.yangdan_code.options[0].value = "단면";		document.product_form.yangdan_code.options[0].text  = "단면";
+															  document.product_form.yangdan_code.options[1].value = "양면";		document.product_form.yangdan_code.options[1].text  = "양면";
+															  document.product_form.yangdan_code.value = "단면"
+														   }
+													   }
+													  //-->
+													  </SCRIPT>
+													  <option value="0">-------------</option>	  <option value="0">-------------</option>
+													  </select>
+
+         <tr> 
+           <td width=<?=$width?> height="30" bgcolor="FAFAFA" style="padding-left:10px"><li>건수 </td>
+           <td bgcolor="ffffff" style="padding-left:5px">
+													<select name="product_num" onChange="javascript:design_change();CostChange();">
+													  <option value="1">1</option>						  <option value="2">2</option>
+													  <option value="3">3</option>						  <option value="4">4</option>
+													  <option value="5">5</option>						  <option value="6">6</option>
+													  <option value="7">7</option>						  <option value="8">8</option>
+													  <option value="9">9</option>						  <option value="10">10</option>
+													  <option value="11">11</option>					  <option value="12">12</option>
+													  <option value="13">13</option>					  <option value="14">14</option>
+													  <option value="15">15</option>					  <option value="16">16</option>
+													  <option value="17">17</option>					  <option value="18">18</option>
+													  <option value="19">19</option>					  <option value="20">20</option>
+													</select> 명분(인원수)
+
+         <tr> 
+           <td width=<?=$width?> height="30" bgcolor="FAFAFA" style="padding-left:10px"><li>건당 수량 </td>
+           <td bgcolor="ffffff" style="padding-left:5px">
+							 <select name="qty_code" onChange="javascript:design_change();CostChange();">
+													  <SCRIPT LANGUAGE="JavaScript">
+													  <!--
+													  function qty_change()
+													  {
+														if (document.product_form.paper_code.value == "코팅" || document.product_form.paper_code.value == "비코팅")
+														 {
+															  document.product_form.qty_code.options[0].value	= "200";			  document.product_form.qty_code.options[0].text	= "200";
+															  document.product_form.qty_code.options[1].value	= "500";			  document.product_form.qty_code.options[1].text	= "500";
+															  document.product_form.qty_code.options[2].value	= "1000";			  document.product_form.qty_code.options[2].text	= "1000";
+															  document.product_form.qty_code.options[3].value	= "1500";			  document.product_form.qty_code.options[3].text	= "1500";
+															  document.product_form.qty_code.options[4].value	= "2000";			  document.product_form.qty_code.options[4].text	= "2000";
+															  document.product_form.qty_code.options[5].value	= "2500";			  document.product_form.qty_code.options[5].text	= "2500";
+															  document.product_form.qty_code.options[6].value	= "3000";			  document.product_form.qty_code.options[6].text	= "3000";
+															  document.product_form.qty_code.options[7].value = "3500";				document.product_form.qty_code.options[7].text  = "3500";
+															  document.product_form.qty_code.options[8].value = "4000";				document.product_form.qty_code.options[8].text  = "4000";
+															  document.product_form.qty_code.options[9].value = "5000";				document.product_form.qty_code.options[9].text  = "5000";
+															  document.product_form.qty_code.options[10].value = "10000";			document.product_form.qty_code.options[9].text  = "10000";
+															  document.product_form.qty_code.value = "200"
+ 													    }
+													   }
+													  //-->
+													  </SCRIPT>
+														<option value="0">----</option>				<option value="0">----</option>
+														<option value="0">----</option>				<option value="0">----</option>
+														<option value="0">----</option>				<option value="0">----</option>
+														<option value="0">----</option>				<option value="0">----</option>
+														<option value="0">----</option>				<option value="0">----</option>       <option value="0">----</option>
+													</select> 매
+
+                       <tr> 
+                           <td width=<?=$width?> height="30" bgcolor="FAFAFA" style="padding-left:10px"><li>디자인여부 </td>
+                           <td bgcolor="ffffff" style="padding-left:5px">
+													<select name="design" onChange="javascript:CostChange();">
+													  <SCRIPT LANGUAGE="JavaScript">
+													  <!--
+													  function design_change() {
+														if (document.product_form.yangdan_code.value == "단면")
+														 {
+															  document.product_form.design.options[0].value	= "원본파일접수";			document.product_form.design.options[0].text	= "원본파일접수";
+															  document.product_form.design.options[1].value	= "재주문";			      document.product_form.design.options[1].text	= "재주문";
+															  document.product_form.design.options[2].value	= "디자인의뢰";			  document.product_form.design.options[2].text	= "디자인의뢰";
+															  document.product_form.design.value = "원본파일접수"
+                             }
+														else if (document.product_form.yangdan_code.value == "양면")
+														 {
+															  document.product_form.design.options[0].value	= "원본파일접수";			document.product_form.design.options[0].text	= "원본파일접수";
+															  document.product_form.design.options[1].value	= "재주문";			      document.product_form.design.options[1].text	= "재주문";
+															  document.product_form.design.options[2].value	= "디자인의뢰";			  document.product_form.design.options[2].text	= "디자인의뢰";
+															  document.product_form.design.value = "원본파일접수"
+                             }
+                            } // end
+													  //-->
+													  </SCRIPT>
+													  <option value="0">-------------</option>	  <option value="0">-------------</option>
+													  <option value="0">-------------</option>
+													  </select>
+
+        <tr> 
+           <td width=<?=$width?> height="30" bgcolor="FAFAFA" style="padding-left:10px"><li>가격
+           <td bgcolor="ffffff" style="padding-left:5px"> 
+               <input type="text" name="price" value="0" size='9' readonly  class='box1'>원
+  </table>
+
+      </TD>
+      <TD width=50>&nbsp;&nbsp;</TD>
+      <TD valign=top>
+
+<!--------------------------------- 첨부 메모 테이블 시작 ------------------------------------>
+  <TABLE width="400" border="0" cellspacing="1" cellpadding="0" bgcolor="D3D3D3"> <!--- t06 --->
+     <tr> 
+        <td width=<?=$width?> height="70" bgcolor="FAFAFA" style="padding-left:10px"><li>파일첨부</td>
+        <td bgcolor="ffffff">&nbsp;
+	          <input type="file" name="upfile" size="29" maxlength='60' style="BORDER-BOTTOM: 1px solid; BORDER-LEFT: 1px solid; BORDER-RIGHT: 1px solid; BORDER-TOP: 1px solid;" ><br><br>
+		        &nbsp;<b><font color="#CC6600">용량이 큰 파일</font></b>인 경우는
+		                                       <br>&nbsp;<b><font color="#CC6600">smoney@paran.com</font></b>으로  보내주세요.
+		    </td>
+     </tr>
+<!--------------------------------- 메모시작 ------------------------------------>
+     <tr> 
+        <td width=<?=$width?> height=120 bgcolor="FAFAFA" style="padding-left:10px"><li>메모</td>
+        <td bgcolor="ffffff">&nbsp; 글자 제한은 100자입니다. ^^<BR>&nbsp;
+            <textarea name="memo" rows="5" cols="43"  onChange="CheckStrLen('100',this);" onKeyUp="CheckStrLen('100',this);"></textarea>
+        </td>
+    <TR>
+      <TD bgcolor="ffffff" align=center height=46 colspan=2><input type="submit" value="주문하기" onClick="return ShowProgress();">
+  </TABLE> <!--- t06 --->
+<!--------------------------------- 첨부 메모 테이블끝 ------------------------------------>
+     
+      </TD>
+     </TR>
+   </TAble>  
+</FORM>
+
+
+<!---// 내용시작끝 ------->
+
+           </Td>
+         </tr>
+       </table>    
+    </TD>
+
+    <TD valign=top>
+       <table border=1 width=200 height=100 valign=top>
+         <tr>
+           <td align=center>우측배너</td>
+         </tr>
+       </table>
+
+<!--------------------------------- 가격계산 ------------------------------------>
+
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+function CostChange()  // ★★★★ 가격계산 ★★★★
+{
+  subtitle	= document.product_form.product_num.value;   // 건수
+  paper_code	= document.product_form.paper_code.value;
+  yangdan_code	= document.product_form.yangdan_code.value;
+  qty_code	= document.product_form.qty_code.value;
+  design	= document.product_form.design.value;
+
+  if(paper_code == "코팅" || paper_code == "비코팅"){ 
+		if(yangdan_code == "단면"){
+      if(design == "원본파일접수" || design == "재주문"){
+		   if(qty_code == 200){document.product_form.price.value = 6500*subtitle}
+		   else if(qty_code == 500){document.product_form.price.value = 7000*subtitle}
+		   else if(qty_code == 1000){document.product_form.price.value = 14000*subtitle}
+		   else if(qty_code == 1500){document.product_form.price.value = 21000*subtitle}
+		   else if(qty_code == 2000){document.product_form.price.value = 28000*subtitle}
+		   else if(qty_code == 2500){document.product_form.price.value = 35000*subtitle}
+		   else if(qty_code == 3000){document.product_form.price.value = 42000*subtitle}
+		   else if(qty_code == 3500){document.product_form.price.value = 49000*subtitle}
+		   else if(qty_code == 4000){document.product_form.price.value = 56000*subtitle}
+		   else if(qty_code == 4500){document.product_form.price.value = 63000*subtitle}
+		   else if(qty_code == 5000){document.product_form.price.value = 70000*subtitle}
+		   else if(qty_code == 10000){document.product_form.price.value = 120000*subtitle}
+     } else if (design == "디자인의뢰"){
+		   if(qty_code == 200){document.product_form.price.value = 11500*subtitle}
+		   else if(qty_code == 500){document.product_form.price.value = 12000*subtitle}
+		   else if(qty_code == 1000){document.product_form.price.value = 14000*subtitle}
+		   else if(qty_code == 1500){document.product_form.price.value = 21000*subtitle}
+		   else if(qty_code == 2000){document.product_form.price.value = 28000*subtitle}
+		   else if(qty_code == 2500){document.product_form.price.value = 35000*subtitle}
+		   else if(qty_code == 3000){document.product_form.price.value = 42000*subtitle}
+		   else if(qty_code == 3500){document.product_form.price.value = 49000*subtitle}
+		   else if(qty_code == 4000){document.product_form.price.value = 56000*subtitle}
+		   else if(qty_code == 4500){document.product_form.price.value = 63000*subtitle}
+		   else if(qty_code == 5000){document.product_form.price.value = 70000*subtitle}
+		   else if(qty_code == 10000){document.product_form.price.value = 120000*subtitle}
+     }
+		} //
+		else if(yangdan_code == "양면"){
+		   if(qty_code == 200){document.product_form.price.value = 20000*subtitle}
+		   else if(qty_code == 500){document.product_form.price.value = 30000*subtitle}
+		   else if(qty_code == 1000){document.product_form.price.value = 30000*subtitle}
+		   else if(qty_code == 2000){document.product_form.price.value = 42000*subtitle}
+		   else if(qty_code == 5000){document.product_form.price.value = 66000*subtitle}		   
+		}
+  } //
+ } // end
+//-->
+</SCRIPT>
+
+<? } include_once "footer.php";?>

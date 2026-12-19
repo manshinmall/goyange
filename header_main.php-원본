@@ -1,0 +1,287 @@
+<? Header('P3P: CP="NOI CURa ADMa DEVa TAIa OUR DELa BUS IND PHY ONL UNI COM NAV INT DEM PRE"'); ?>
+<? 
+   session_start();
+   include "lib/func.php";
+   $connect = dbconn();
+
+ if($chu1000) {
+   session_register("chu1000");
+  }
+
+   $query = "select * from Go_member where member_id = '$member_id' "; 
+   $result = mysql_query($query, $connect); 
+   $data = mysql_fetch_array($result);
+?>
+
+<script>
+  function MM_preloadImages() { //v3.0
+    var d=document; if(d.images){ if(!d.MM_p) d.MM_p=new Array();
+    var i,j=d.MM_p.length,a=MM_preloadImages.arguments; for(i=0; i<a.length; i++)
+    if (a[i].indexOf("#")!=0){ d.MM_p[j]=new Image; d.MM_p[j++].src=a[i];}}
+  }
+</script>
+
+<? // include "test/popupbox.php" ; ?>
+
+<html>
+<head>
+ <title>고양이인쇄</title>
+ <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+ <link rel='stylesheet' type='text/css' href='css.css'>
+ <script language="JavaScript" src="flash.js"></script>
+ <script language="JavaScript" type="text/javascript" src="editor/wysiwyg.js"></script>
+
+<!-------------------- 흔들리는 이미지 ------------------>
+<style>
+.shakeimage{
+position:relative
+}
+</style>
+<script language="JavaScript1.2">
+
+/*
+Shake image script (onMouseover)- 
+ⓒ Dynamic Drive (www.dynamicdrive.com)
+For full source code, usage terms, and 100's more DHTML scripts, visit http://dynamicdrive.com
+*/
+
+//configure shake degree (where larger # equals greater shake)
+var rector=3
+
+///////DONE EDITTING///////////
+var stopit=0 
+var a=1
+
+function init(which){
+stopit=0
+shake=which
+shake.style.left=0
+shake.style.top=0
+}
+
+function rattleimage(){
+if ((!document.all&&!document.getElementById)||stopit==1)
+return
+if (a==1){
+shake.style.top=parseInt(shake.style.top)+rector
+}
+else if (a==2){
+shake.style.left=parseInt(shake.style.left)+rector
+}
+else if (a==3){
+shake.style.top=parseInt(shake.style.top)-rector
+}
+else{
+shake.style.left=parseInt(shake.style.left)-rector
+}
+if (a<4)
+a++
+else
+a=1
+setTimeout("rattleimage()",50)
+}
+
+function stoprattle(which){
+stopit=1
+which.style.left=0
+which.style.top=0
+}
+
+//아이디 입력창 비우기
+function clean_id(){
+	document.login.member_id.style.backgroundImage="";	
+}
+
+//비밀번호 입력창 비우기
+function clean_pass(){
+	document.login.pw1.style.backgroundImage="";	
+}
+
+</script>
+<!--------------------// 흔들리는 이미지 ------------------>
+
+</head>
+
+<body topmargin='0' leftmargin='0' bgcolor="#F9F9F9">
+
+
+<table border=0 width=1024 height=75 valign=top cellpadding='0' cellspacing='0'>
+
+ <tr> 
+   <td>
+
+<object classid="clsid:d27cdb6e-ae6d-11cf-96b8-444553540000" codebase="http://fpdownload.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=8,0,0,0" width=1021 height=100 id="main" align="middle">
+  <param name="allowScriptAccess" value="sameDomain">
+  <param name="movie" value="img/mainn.swf">
+  <param name="quality" value="high">
+  <param name="wmode" value="transparent">
+  <embed src="img/mainn.swf" quality="high" width=1021 height=100 name="main" align="middle" allowScriptAccess="sameDomain" type="application/x-shockwave-flash" pluginspage="http://www.macromedia.com/go/getflashplayer">
+</object>
+
+   </td>
+ </tr>
+</table>
+
+<table border=0 width=1024 valign=top bgcolor="#F9F9F9" style="margin:5px;">
+ <tr>
+    <TD>
+
+       <table border=0 width=824 height=500 valign=top cellpadding=0 cellspacing=0 style="leftmargin:0;topmargin:0;">
+         <tr>
+           <TD valign=top>
+              <table border=0 valign=top cellpadding=0 cellspacing=0 width=225>
+                 <tr>
+                     <td background="img/mm1.gif" width=225 height=37 valign=top align=center>
+                 </tr>
+                 <tr>
+                     <TD background="img/mm2.gif" width=225 valign=top align=center>
+
+
+<? if(!$_SESSION[member_id]){ ?> 
+   <table border=0 valign=top cellpadding=0 cellspacing=0 width=200>
+     <tr>
+       <td width=5>&nbsp;&nbsp;</td>
+       <td colspan=2><img src="http://www.moashot.com/image/login_title.gif"></td></tr>
+     <tr>
+  <form name=login action='login_post.php' method=post style='margin:0px'>
+   <td width=5>&nbsp;&nbsp;</td>
+   <td><input class="input_login" type=text name=member_id style="width:120; height:20; ime-mode:inactive; background-image:url(http://www.moashot.com/image/log_bg_id1.gif);" onfocus="clean_id();"><br>
+       <input class="input_login" type=password name=pw1 style="width:120; height:20; ime-mode:inactive; background-image:url(http://www.moashot.com/image/log_bg_pw1.gif);" onfocus="clean_pass();"></td>
+   <td><input type=image src='http://www.moashot.com/image/login_bt.gif'></td>
+     <tr>
+       <td width=5>&nbsp;&nbsp;</td>
+       <td colspan=2 class='id_text' style="margin:0px;"><img src="http://www.moashot.com/image/login_info_icon2.gif">
+         <a href='join.php?chu1000=<?=$_SESSION[chu1000]?>'><font color=#666 size=2 family='돋움'>회원가입</font></a>
+       </td>
+     <tr>
+       <td width=5>&nbsp;&nbsp;</td>
+       <td colspan=2 class='id_text'><img src="http://www.moashot.com/image/login_info_icon2.gif">
+         <a href='find_info.php'><font color=#666 size=2 family='돋움'>ID/비번찾기</font></a>
+       </td>
+  </form>
+     </tr>
+     <tr><td height=9></td></tr>
+   </table>
+
+<? } else { ?>
+
+<?
+   // 쪽지확인
+   $q5 = "select count(*) from Go_msg where to_id = '$_SESSION[member_id]' and count = '0' "; 
+   $r5 = mysql_query($q5, $connect); 
+   $d5 = mysql_fetch_array($r5);
+?>
+
+   <table border=0 valign=top cellpadding=0 cellspacing=0 width=200>
+     <tr>
+       <td width=5>&nbsp;&nbsp;</td>
+       <td valign=top>
+         <font color=#666><b><?=$data[name]?></b>님 로그인됨</font>
+     <tr> <td colspan=2 height=8>
+     <tr>
+       <td colspan=2 width=160 height=1 bgcolor=lightgrey>
+     <tr> <td colspan=2 height=9>
+     <tr>
+       <td width=5>&nbsp;&nbsp;</td>
+       <td height=20>
+         <img src="http://www.moashot.com/image/login_info_icon2.gif">&nbsp;
+            <font color=#666><b>포인트 <?=number_format($data[point])?></b>&nbsp;&nbsp;<a href='mypoint.php?member_id=<?=$data[member_id]?>'>[내역보기]</a></font>
+     </tr>
+     <tr>
+       <td width=5>&nbsp;&nbsp;</td>
+       <td height=20><img src="http://www.moashot.com/image/login_info_icon2.gif">
+             <? if($d5[0] == 0) { ?>
+             <a href='msg_list.php'><font color=#666>쪽지보관함</font></a>&nbsp;<img src="img/msg.gif" border=0>
+              <? } else { ?>
+             <a href='msg_list.php'><font color=#666>쪽지보관함(<?=$d5[0]?>) <img src="img/msg_new.gif" border=0></font></a>
+              <? } ?>
+       </td>
+     </tr>
+     <tr>
+       <td width=5>&nbsp;&nbsp;</td>
+       <td height=20>
+          <img src="http://www.moashot.com/image/login_info_icon2.gif">&nbsp;<a href='join_edit.php'><font color=#666>정보수정</font></a>
+          <? if($_SESSION[member_id] == "bimchi")  { ?>  <a href='admin/index.htm' target="_blank"><font color=#666>[관리자]</font></a>  <? } ?>
+       </td>
+     </tr>
+     <tr>
+       <td width=5>&nbsp;&nbsp;</td>
+       <td height=20><img src="http://www.moashot.com/image/login_info_icon2.gif">
+          <a href='myorderlist.php?member_id=<?=$data[member_id]?>'><font color=#666>주문내역</font></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          <a href='logout.php'><img src="http://www.moashot.com/image/logout_bt.gif" border=0></a>
+       </td>
+     </tr>
+   </table>
+   
+<? } ?>
+
+
+                     </TD>
+                 </tr>
+                 <tr>
+                     <td background="img/mm3.gif" width=225 height=29 valign=top align=center>
+                 </tr>
+              </table>
+
+              <table border=0 valign=top cellpadding=0 cellspacing=0 align=center>
+                 <tr>
+                     <td height=90><img src="img/mmt-01.gif"></td>
+                 </tr>
+              </table>
+
+              <table border=0 valign=top cellpadding=0 cellspacing=0 width=194 align=center>
+                 <tr><td background="img/mml-1.gif" width=194 height=52></td></tr>
+                     <tD background="img/mml-2.gif" width=194 valign=top align=center>
+
+              <table border=0 valign=top cellpadding=0 cellspacing=0 width=177>
+                 <tr><td height=5></td></tr>
+                 <tr height=22><td valign=middle>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/star.gif"> <a href="namecard.php?cata=namecard&chu1000=<?=$chu1000?>"><b>명함</b></a>&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/mmlt-spl.gif" valign=bottom></td></tr>
+                 <tr height=5><td align=center><img src="img/line-1.gif"></td></tr>
+                 <tr height=22><td valign=middle>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/star.gif"> <a href="namecard_chinese.php?chu1000=<?=$chu1000?>"><b>중국어명함</b></a></td></tr>
+                 <tr height=5><td align=center><img src="img/line-1.gif"></td></tr>
+                 <tr height=22><td valign=middle>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/star.gif"> <a href="jundan.php?cata=jundan&chu1000=<?=$chu1000?>"><b>전단지</b></a>&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/mmlt-spl.gif" valign=bottom></td></tr>
+                 <tr height=5><td align=center><img src="img/line-1.gif"></td></tr>
+                 <tr height=22><td valign=middle>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/star.gif"> <a href="bongtoo_small.php?chu1000=<?=$chu1000?>"><b>소봉투</b></a></td></tr>
+                 <tr height=5><td align=center><img src="img/line-1.gif"></td></tr>
+                 <tr height=22><td valign=middle>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/star.gif"> <a href="bongtoo_big.php?chu1000=<?=$chu1000?>"><b>대봉투</b></a></td></tr>
+                 <tr height=5><td align=center><img src="img/line-1.gif"></td></tr>
+                 <tr height=22><td valign=middle>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/star.gif"> <a href="sticker.php?cata=sticker&chu1000=<?=$chu1000?>"><b>스티커</b></a>&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/mmlt-spl.gif" valign=bottom></td></tr>
+                 <tr height=5><td align=center><img src="img/line-1.gif"></td></tr>
+                 <tr height=22><td valign=middle>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/star.gif"> <a href="ncr.php?chu1000=<?=$chu1000?>"><b>영수증(NCR)</b></a></td></tr>
+                 <tr height=5><td align=center><img src="img/line-1.gif"></td></tr>
+                 <tr height=22><td valign=middle>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/star.gif"> <a href="pamphlet.php?chu1000=<?=$chu1000?>"><b>카다록</b></a></td></tr>
+                 <tr height=5><td align=center><img src="img/line-1.gif"></td></tr>
+                 <tr height=22><td valign=middle>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/star.gif"> <a href="leaflet.php?chu1000=<?=$chu1000?>"><b>리플렛</b></a></td></tr>
+                 <tr height=5><td align=center><img src="img/line-1.gif"></td></tr>
+                 <tr height=22><td valign=middle>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/star.gif"> <a href="magnet.php?chu1000=<?=$chu1000?>"><b>자석스티커</b></a></td></tr>
+                 <tr height=5><td align=center><img src="img/line-1.gif"></td></tr>
+                 <tr height=22><td valign=middle>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/star.gif"> <a href="magic_sticker.php?chu1000=<?=$chu1000?>"><b>매직스티커</b></a></td></tr>
+                 <tr height=5><td align=center><img src="img/line-1.gif"></td></tr>
+                 <tr height=22><td valign=middle>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/star.gif"> <a href="hyunsoo.php?chu1000=<?=$chu1000?>"><b>현수막</b></a></td></tr>
+                 <tr height=5><td align=center><img src="img/line-1.gif"></td></tr>
+                 <tr height=22><td valign=middle>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/star.gif"> <a href="hyunsooji.php?chu1000=<?=$chu1000?>"><b>전봇대현수지</b></a></td></tr>
+              </table>
+
+                     </tD>
+                 </tr>
+                 <tr><td background="img/mml-3.gif" width=194 height=27></td></tr>
+              </table>
+
+              <table border=0 valign=top cellpadding=0 cellspacing=0 align=center>
+                 <tr><td height=6>
+                 <tr>
+                     <td><img src="img/mman.gif"></td>
+                 </tr>
+              </table>
+
+              <table border=0 valign=top cellpadding=0 cellspacing=0 align=center>
+                 <tr><td height=7>
+                 <tr>
+                     <td><a href="homepage.php"><img src="img/mmb-homepy.gif" border=0></a></td>
+                 </tr>
+                 <tr><td height=10>
+                 <tr><td align=center> <a href="cocc.php"><img src="img/mmdo.gif" border=0></a>
+                 <tr><td height=10>
+              </table>
+
+           </TD>

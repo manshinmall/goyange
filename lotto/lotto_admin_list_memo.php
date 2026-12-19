@@ -1,0 +1,33 @@
+<?
+   header("Content-Type: text/html; charset=utf-8");
+
+   include "lib/func.php";
+   $connect = dbconn();
+?>
+
+ <link rel='stylesheet' type='text/css' href='css.css'>
+
+<?
+   $q1 = "select * from Go_lotto where no = '$no' "; 
+   $r1 = mysql_query($q1, $connect); 
+   $d1 = mysql_fetch_array($r1);
+?>
+
+<table border=1 width=400 height=40 bordercolor=lightgrey cellpadding=3 cellspacing=3 align=center bgcolor=#f9f9f9>
+  <tr>
+    <td align=center><b>메모글 내용보기</b></td>
+  </tr>
+</table>
+<table border=0 width=400 bordercolor=lightgrey cellpadding=3 cellspacing=3 align=center>
+  <tr><td height=10></td></tr>
+  <tr>
+    <td height=25>
+       <? $d['memo'] = str_replace(" ", "&nbsp;", $d1['memo']); ?>
+       <?=nl2br($d['memo'])?>
+    </td>
+  </tr>
+</table>
+  
+<?
+   mysql_close($connect);  
+?>

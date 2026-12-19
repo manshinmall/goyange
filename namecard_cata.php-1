@@ -1,0 +1,831 @@
+<? include_once "header.php"; ?>
+<?
+  $leftwidth=50; // 좌측여백
+  $tablewidth=300; // 테이블 전체넓이
+  $width=100; // 테이블 좌측 넓이
+?>
+
+<SCRIPT language="javascript">
+<!--
+function ShowProgress()
+{
+	
+// 입력폼 체크 시작
+	if (product_form.paper_code.value == "0"){ 
+	  alert ("제품분류를 선택하세요.") ;
+	  product_form.kind_code.focus () ;
+	  return false;
+	}
+	else if (product_form.color_code.value == "0"){
+	  alert ("크기/칼라도수를 선택하세요.") ;
+	  product_form.color_code.focus () ;
+	  return false;
+	}
+	if (product_form.size_code.value == "0"){
+	  alert ("사이즈를 선택하세요.") ;
+	  product_form.size_code.focus () ;
+	  return false;
+	}
+	else if (product_form.qty_code.value == "0")
+	{
+	  alert ("수량을 선택하세요.") ;
+	  product_form.qty_code.focus () ;
+	  return false;
+	}
+	else if (product_form.kind_code.value == "")
+	{
+	   alert ("종류를 선택하세요.") ;
+	   product_form.kind_code.focus () ;
+	   return false;
+	 }
+	else if (product_form.design.value == "00")
+	{
+	   alert ("디자인여부를 선택해주세요.") ;
+	   product_form.design.focus () ;
+	   return false;
+	 }
+	else if (product_form.price.value == 0)
+	{
+	  alert ("금액를 입력하세요.") ;
+	  product_form.price.focus () ;
+	  return false;
+	}
+	
+	/*else if (product_form.upfile.value == "")
+	{
+	  alert ("파일을 선택하세요.") ;
+	  product_form.upfile.focus () ;
+	  return false;
+	}*/
+
+	/*else if (product_form.upfile.value.length<5 || product_form.upfile.value.indexOf(".")<0)  // 첨부파일이름이 없으면....
+	{
+		alert("파일을 선택하세요.");
+		return false;
+	}*/
+
+	else { 
+
+
+// 주문폼 action처리 
+		var f = document.product_form;
+   		      f.action = "namecard_post.php";
+        		f.method = "POST";
+			return true;
+	}
+}
+
+//-->
+
+
+<!-- Textarea 입력제한
+function CheckStrLen(maxlen,field)
+ {
+   var temp; //들어오는 문자값...
+   var msglen;
+   msglen = maxlen*2;
+   var value= field.value;
+   
+   l =  field.value.length; 
+   tmpstr = "" ;
+
+   if (l == 0)
+   {
+    value = maxlen*2;
+   }
+   else 
+   {
+    for(k=0;k<l;k++)
+    {
+     temp =value.charAt(k);
+
+     if (escape(temp).length > 4)
+   msglen -= 2;
+     else
+   msglen--;
+    
+     if(msglen < 0) 
+     {
+   alert("총 영문 "+(maxlen*2)+"자 한글 " + maxlen + "자 까지 보내실수 있습니다.");
+    field.value= tmpstr;
+   break;
+     }
+     else 
+     {
+   tmpstr += temp;
+     }
+    }
+   }
+ }
+//-->
+</SCRIPT>
+
+       <table border=0 width=824 height=500 valign=top>
+         <tr>
+           <Td align=center valign=top>
+
+<!--- 내용시작 ------->
+
+<br><br>
+
+<? if ($cata = "일반명함") { ?>
+
+<FORM id="product_form" name="product_form" method="post" enctype="multipart/form-data">
+  <TAble border=0 width=600 bordercolor=#fgfgfg cellspacing='0' cellpadding='0'>
+    <TR>
+      <TD width=<?=$leftwidth?>></TD>
+      <TD>  
+  <table border=1 width=<?=$tablewidth?> bordercolor=#fgfgfg cellspacing='0' cellpadding='0'>
+    <tr>
+       <td width=<?=$width?> height="30" bgcolor="FAFAFA" style="padding-left:10px"><li>제품분류  
+       <td bgcolor="ffffff" style="padding-left:5px">
+          <select name="kind_code" onChange="paper_change();color_change();size_change();qty_change();CostChange();">
+      		  <option selected>:::::선택하세요:::::</option>
+      			<option value="일반명함">일반명함</option>
+      			<option value="고품격명함">고품격명함</option>
+      			<option value="수입지명함">수입지명함</option>
+            <option value="카드명함">카드명함</option>
+      	  </select>
+      <tr>
+         <td width=<?=$width?> height="30" bgcolor="FAFAFA" style="padding-left:10px"><li>재질</td>
+         <td bgcolor="ffffff" style="padding-left:5px">
+							<select name="paper_code" onChange="javascript:color_change();size_change();qty_change();CostChange();">
+								<SCRIPT LANGUAGE="JavaScript">
+								 <!--
+														  function paper_change()
+														  {
+														   if(document.product_form.kind_code.value == "일반명함")
+														   {
+															  document.product_form.paper_code.options[0].value = "코팅SW";			  document.product_form.paper_code.options[0].text  = "코팅[스노우지]";
+															  document.product_form.paper_code.options[1].value = "비코팅SW";			document.product_form.paper_code.options[1].text  = "비코팅[스노우지]";
+															  document.product_form.paper_code.options[2].value = "0";						document.product_form.paper_code.options[2].text  = "-------------";
+															  document.product_form.paper_code.options[3].value = "0";						document.product_form.paper_code.options[3].text  = "-------------";
+															  document.product_form.paper_code.options[4].value = "0";						document.product_form.paper_code.options[4].text  = "-------------";
+															  document.product_form.paper_code.options[5].value = "0";						document.product_form.paper_code.options[5].text  = "-------------";
+															  document.product_form.paper_code.options[6].value = "0";						document.product_form.paper_code.options[6].text  = "-------------";
+															  document.product_form.paper_code.options[7].value = "0";						document.product_form.paper_code.options[7].text  = "-------------";
+															  document.product_form.paper_code.options[8].value = "0";						document.product_form.paper_code.options[8].text  = "-------------";
+															  document.product_form.paper_code.options[9].value = "0";						document.product_form.paper_code.options[9].text  = "-------------";
+															  document.product_form.paper_code.options[10].value= "0";						document.product_form.paper_code.options[10].text = "-------------";
+															  document.product_form.paper_code.options[11].value= "0";						document.product_form.paper_code.options[11].text = "-------------";
+															  document.product_form.paper_code.options[12].value= "0";						document.product_form.paper_code.options[12].text = "-------------";
+															  document.product_form.paper_code.options[13].value= "0";						document.product_form.paper_code.options[13].text = "-------------";
+															  document.product_form.paper_code.options[14].value= "0";						document.product_form.paper_code.options[14].text = "-------------";
+															  document.product_form.paper_code.options[15].value= "0";						document.product_form.paper_code.options[15].text = "-------------";
+															  document.product_form.paper_code.value = "코팅SW"
+														   }
+														   else if(document.product_form.kind_code.value == "고품격명함")
+														   {
+															  document.product_form.paper_code.options[0].value = "코팅SW";				document.product_form.paper_code.options[0].text  = "코팅[스노우지]";
+															  document.product_form.paper_code.options[1].value = "비코팅SW";			document.product_form.paper_code.options[1].text  = "비코팅[스노우지]";
+															  document.product_form.paper_code.options[2].value = "0";						document.product_form.paper_code.options[2].text  = "-------------";
+															  document.product_form.paper_code.options[3].value = "0";						document.product_form.paper_code.options[3].text  = "-------------";
+															  document.product_form.paper_code.options[4].value = "0";						document.product_form.paper_code.options[4].text  = "-------------";
+															  document.product_form.paper_code.options[5].value = "0";						document.product_form.paper_code.options[5].text  = "-------------";
+															  document.product_form.paper_code.options[6].value = "0";						document.product_form.paper_code.options[6].text  = "-------------";
+															  document.product_form.paper_code.options[7].value = "0";						document.product_form.paper_code.options[7].text  = "-------------";
+															  document.product_form.paper_code.options[8].value = "0";						document.product_form.paper_code.options[8].text  = "-------------";
+															  document.product_form.paper_code.options[9].value = "0";						document.product_form.paper_code.options[9].text  = "-------------";
+															  document.product_form.paper_code.options[10].value= "0";						document.product_form.paper_code.options[10].text = "-------------";
+															  document.product_form.paper_code.options[11].value= "0";						document.product_form.paper_code.options[11].text = "-------------";
+															  document.product_form.paper_code.options[12].value= "0";						document.product_form.paper_code.options[12].text = "-------------";
+															  document.product_form.paper_code.options[13].value= "0";						document.product_form.paper_code.options[13].text = "-------------";
+															  document.product_form.paper_code.options[14].value= "0";						document.product_form.paper_code.options[14].text = "-------------";
+															  document.product_form.paper_code.options[15].value= "0";						document.product_form.paper_code.options[15].text = "-------------";
+															  document.product_form.paper_code.value = "코팅SW"
+														   }
+														   else if(document.product_form.kind_code.value == "수입지명함")
+														   {
+															  document.product_form.paper_code.options[0].value	= "휘라레";			document.product_form.paper_code.options[0].text	= "휘라레지";
+															  document.product_form.paper_code.options[1].value	= "누보지";			document.product_form.paper_code.options[1].text	= "누브지";
+															  document.product_form.paper_code.options[2].value	= "빌리지";        		document.product_form.paper_code.options[2].text	= "빌리지";
+															  document.product_form.paper_code.options[3].value	= "머쉬멜로우";        	document.product_form.paper_code.options[3].text	= "머쉬멜로우";
+															  document.product_form.paper_code.options[4].value	= "스코틀랜드";        	document.product_form.paper_code.options[4].text	= "스코틀랜드";
+															  document.product_form.paper_code.options[5].value	= "유포지";        		document.product_form.paper_code.options[5].text	= "유포지";
+															  document.product_form.paper_code.options[6].value	= "스타드림(실버)";    document.product_form.paper_code.options[6].text	= "스타드림(실버)";
+															  document.product_form.paper_code.options[7].value= "스타드림(골드)";	document.product_form.paper_code.options[7].text  = "스타드림(골드)";
+															  document.product_form.paper_code.options[8].value	= "키칼라메탈릭";       document.product_form.paper_code.options[8].text	= "키칼라메탈릭";
+															  document.product_form.paper_code.options[9].value	= "그레이스";        	document.product_form.paper_code.options[9].text	= "그레이스";
+															  document.product_form.paper_code.options[10].value	= "팝셋화이트펄";       document.product_form.paper_code.options[10].text	= "팝셋화이트펄";
+															  document.product_form.paper_code.options[11].value= "컨셉";			document.product_form.paper_code.options[11].text  = "컨셉";
+															  document.product_form.paper_code.options[12].value= "카멜레온";		document.product_form.paper_code.options[12].text  = "카멜레온";
+															  document.product_form.paper_code.options[13].value= "키칼라골드";		document.product_form.paper_code.options[13].text  = "키칼라골드";
+															  document.product_form.paper_code.options[14].value= "0";				document.product_form.paper_code.options[14].text = "-------------";
+															  document.product_form.paper_code.options[15].value= "0";				document.product_form.paper_code.options[15].text = "-------------";
+															  document.product_form.paper_code.value = "휘라레"
+															  }
+														   else if(document.product_form.kind_code.value == "카드명함")
+														   {
+															  document.product_form.paper_code.options[0].value	= "111";			document.product_form.paper_code.options[0].text	= "111";
+															  document.product_form.paper_code.options[1].value	= "누보지";			document.product_form.paper_code.options[1].text	= "누브지";
+															  document.product_form.paper_code.options[2].value	= "빌리지";        		document.product_form.paper_code.options[2].text	= "빌리지";
+															  document.product_form.paper_code.options[3].value	= "머쉬멜로우";        	document.product_form.paper_code.options[3].text	= "머쉬멜로우";
+															  document.product_form.paper_code.options[4].value	= "스코틀랜드";        	document.product_form.paper_code.options[4].text	= "스코틀랜드";
+															  document.product_form.paper_code.options[5].value	= "유포지";        		document.product_form.paper_code.options[5].text	= "유포지";
+															  document.product_form.paper_code.options[6].value	= "스타드림(실버)";    document.product_form.paper_code.options[6].text	= "스타드림(실버)";
+															  document.product_form.paper_code.options[7].value= "스타드림(골드)";	document.product_form.paper_code.options[7].text  = "스타드림(골드)";
+															  document.product_form.paper_code.options[8].value	= "키칼라메탈릭";       document.product_form.paper_code.options[8].text	= "키칼라메탈릭";
+															  document.product_form.paper_code.options[9].value	= "그레이스";        	document.product_form.paper_code.options[9].text	= "그레이스";
+															  document.product_form.paper_code.options[10].value	= "팝셋화이트펄";       document.product_form.paper_code.options[10].text	= "팝셋화이트펄";
+															  document.product_form.paper_code.options[11].value= "컨셉";			document.product_form.paper_code.options[11].text  = "컨셉";
+															  document.product_form.paper_code.options[12].value= "카멜레온";		document.product_form.paper_code.options[12].text  = "카멜레온";
+															  document.product_form.paper_code.options[13].value= "키칼라골드";		document.product_form.paper_code.options[13].text  = "키칼라골드";
+															  document.product_form.paper_code.options[14].value= "0";				document.product_form.paper_code.options[14].text = "-------------";
+															  document.product_form.paper_code.options[15].value= "0";				document.product_form.paper_code.options[15].text = "-------------";
+															  document.product_form.paper_code.value = "111"
+															  }
+														   } // end
+														  //-->
+														  </SCRIPT>
+														  <option value="0">-------------</option>	  <option value="0">-------------</option>
+														  <option value="0">-------------</option>	  <option value="0">-------------</option>
+														  <option value="0">-------------</option>	  <option value="0">-------------</option>
+														  <option value="0">-------------</option>	  <option value="0">-------------</option>
+														  <option value="0">-------------</option>	  <option value="0">-------------</option>
+														  <option value="0">-------------</option>	  <option value="0">-------------</option>
+														  <option value="0">-------------</option>	  <option value="0">-------------</option>
+														  <option value="0">-------------</option>	  <option value="0">-------------</option>
+														  </select>
+
+        <tr> 
+         <td width=<?=$width?> height="30" bgcolor="FAFAFA" style="padding-left:10px"><li>도수(칼라)</td>
+         <td bgcolor="ffffff" style="padding-left:5px">
+							<select name="color_code" onChange="javascript:size_change();qty_change();CostChange();">
+  													<SCRIPT LANGUAGE="JavaScript">
+													  <!--
+													  function color_change()
+													  {
+													   if(document.product_form.kind_code.value == "일반명함")
+													   {
+														  document.product_form.color_code.options[0].value = "단면4도";		document.product_form.color_code.options[0].text  = "단면4도";
+														  document.product_form.color_code.options[1].value = "양면8도";		document.product_form.color_code.options[1].text  = "양면8도";
+														  document.product_form.color_code.options[2].value = "0";			    document.product_form.color_code.options[2].text  = "-------------";
+														  document.product_form.color_code.options[3].value = "0";			    document.product_form.color_code.options[3].text  = "-------------";
+														  document.product_form.color_code.options[4].value = "0";       		document.product_form.color_code.options[4].text  = "-------------";
+														  document.product_form.color_code.value = "단면4도"
+													   }
+														
+													   else if(document.product_form.kind_code.value == "카드명함")
+													   {
+														  document.product_form.color_code.options[0].value = "단면4도";		document.product_form.color_code.options[0].text  = "단면4도";
+														  document.product_form.color_code.options[1].value = "양면8도";		document.product_form.color_code.options[1].text  = "양면8도";
+														  document.product_form.color_code.options[2].value = "0";			document.product_form.color_code.options[2].text  = "-------------";
+														  document.product_form.color_code.options[3].value = "0";			document.product_form.color_code.options[3].text  = "-------------";
+														  document.product_form.color_code.options[4].value = "0";          document.product_form.color_code.options[4].text  = "-------------";
+														  document.product_form.color_code.value = "단면4도"
+													    }						 
+													   } 
+													  //-->
+													  </SCRIPT>
+													  <option value="0">-------------</option>	  <option value="0">-------------</option>
+													  <option value="0">-------------</option>	  <option value="0">-------------</option>
+													  <option value="0">-------------</option>	  <option value="0">-------------</option>
+													  </select>
+
+        <tr> 
+           <td width=<?=$width?> height="30" bgcolor="FAFAFA" style="padding-left:10px"><li>사이즈(mm)</td>
+           <td bgcolor="ffffff" style="padding-left:5px">
+													<select name="size_code" onChange="javascript:qty_change();CostChange();">
+													<SCRIPT LANGUAGE="JavaScript">
+													  <!--
+													  function size_change(){													  
+														   if(document.product_form.kind_code.value == "일반명함"){
+															  document.product_form.size_code.options[0].value = "86 x 52";		document.product_form.size_code.options[0].text  = "86*52";
+															  document.product_form.size_code.options[1].value = "0";		            document.product_form.size_code.options[1].text  = "-------------";
+															  document.product_form.size_code.options[2].value = "0";			document.product_form.size_code.options[2].text  = "-------------";
+															  document.product_form.size_code.options[3].value = "0";			document.product_form.size_code.options[3].text  = "-------------";
+															  document.product_form.size_code.options[4].value = "0";          		document.product_form.size_code.options[4].text  = "-------------";
+															  document.product_form.size_code.value = "86 x 52"
+														   }
+
+														   else if(document.product_form.kind_code.value == "고품격명함"){
+															  document.product_form.size_code.options[0].value = "90 x 50";		document.product_form.size_code.options[0].text  = "90*50";
+															  document.product_form.size_code.options[1].value = "0";			document.product_form.size_code.options[1].text  = "-------------";
+															  document.product_form.size_code.options[2].value = "0";			document.product_form.size_code.options[2].text  = "-------------";
+															  document.product_form.size_code.options[3].value = "0";			document.product_form.size_code.options[3].text  = "-------------";
+															  document.product_form.size_code.options[4].value = "0";          		document.product_form.size_code.options[4].text  = "-------------";
+															  document.product_form.size_code.value = "90 x 50"
+														   }
+
+														   else if(document.product_form.kind_code.value == "일반명함"||document.product_form.kind_code.value == "수입지명함"||document.product_form.kind_code.value == "급속명함"){
+															  document.product_form.size_code.options[0].value = "90 x 50";		document.product_form.size_code.options[0].text  = "90*50";
+															  document.product_form.size_code.options[1].value = "0";			document.product_form.size_code.options[1].text  = "-------------";
+															  document.product_form.size_code.options[2].value = "0";			document.product_form.size_code.options[2].text  = "-------------";
+															  document.product_form.size_code.options[3].value = "0";			document.product_form.size_code.options[3].text  = "-------------";
+															  document.product_form.size_code.options[4].value = "0";           document.product_form.size_code.options[4].text  = "-------------";
+															  document.product_form.size_code.value = "90 x 50"
+														   }
+
+														   else if(document.product_form.kind_code.value == "카드명함"||document.product_form.kind_code.value == "nc_digicard"){
+															  document.product_form.size_code.options[0].value = "90 x 58";		document.product_form.size_code.options[0].text  = "90*58";
+															  document.product_form.size_code.options[1].value = "0";			document.product_form.size_code.options[1].text  = "-------------";
+															  document.product_form.size_code.options[2].value = "0";			document.product_form.size_code.options[2].text  = "-------------";
+															  document.product_form.size_code.options[3].value = "0";			document.product_form.size_code.options[3].text  = "-------------";
+															  document.product_form.size_code.options[4].value = "0";			document.product_form.size_code.options[4].text  = "-------------";
+															  document.product_form.size_code.value = "90 x 58"
+														   }
+													   }
+													  //-->
+													  </SCRIPT>
+													  <option value="0">-------------</option>	  <option value="0">-------------</option>
+													  <option value="0">-------------</option>	  <option value="0">-------------</option>
+													  <option value="0">-------------</option>
+													  </select> mm
+
+         <tr> 
+           <td width=<?=$width?> height="30" bgcolor="FAFAFA" style="padding-left:10px"><li>건수 </td>
+           <td bgcolor="ffffff" style="padding-left:5px">
+													<select name="product_num" onChange="javascript:CostChange();change_sample();">
+													  <option value="1">1</option>						  <option value="2">2</option>
+													  <option value="3">3</option>						  <option value="4">4</option>
+													  <option value="5">5</option>						  <option value="6">6</option>
+													  <option value="7">7</option>						  <option value="8">8</option>
+													  <option value="9">9</option>						  <option value="10">10</option>
+													  <option value="11">11</option>					  <option value="12">12</option>
+													  <option value="13">13</option>					  <option value="14">14</option>
+													  <option value="15">15</option>					  <option value="16">16</option>
+													  <option value="17">17</option>					  <option value="18">18</option>
+													  <option value="19">19</option>					  <option value="20">20</option>
+													</select> 명분(인원수)
+
+         <tr> 
+           <td width=<?=$width?> height="30" bgcolor="FAFAFA" style="padding-left:10px"><li>건당 수량 </td>
+           <td bgcolor="ffffff" style="padding-left:5px">
+							 <select name="qty_code" onChange="javascript:CostChange();">
+													  <SCRIPT LANGUAGE="JavaScript">
+													  <!--
+													  function qty_change(){
+														if (document.product_form.kind_code.value == "수입지명함")
+														{
+														  if (document.product_form.paper_code.value == "휘라레" || document.product_form.paper_code.value == "누브지")
+														   {
+															  document.product_form.qty_code.options[0].value	= "200";			  document.product_form.qty_code.options[0].text	= "200";
+															  document.product_form.qty_code.options[1].value	= "300";			  document.product_form.qty_code.options[1].text	= "300";
+															  document.product_form.qty_code.options[2].value	= "400";			  document.product_form.qty_code.options[2].text	= "400";
+															  document.product_form.qty_code.options[3].value	= "600";			  document.product_form.qty_code.options[3].text	= "600";
+															  document.product_form.qty_code.options[4].value	= "800";			  document.product_form.qty_code.options[4].text	= "800";
+															  document.product_form.qty_code.options[5].value	= "900";			  document.product_form.qty_code.options[5].text	= "900";
+															  document.product_form.qty_code.options[6].value	= "1000";			  document.product_form.qty_code.options[6].text	= "1000";
+															  document.product_form.qty_code.options[7].value = "1200";				  document.product_form.qty_code.options[7].text  = "1200";
+															  document.product_form.qty_code.options[8].value = "1500";				  document.product_form.qty_code.options[8].text  = "1500";
+															  document.product_form.qty_code.options[9].value = "2000";				  document.product_form.qty_code.options[9].text  = "2000";
+															  document.product_form.qty_code.value = "200"
+															 }						
+														   else
+														   {
+															  document.product_form.qty_code.options[0].value = "200";				  document.product_form.qty_code.options[0].text  = "200";
+															  document.product_form.qty_code.options[1].value = "400";				  document.product_form.qty_code.options[1].text  = "400";
+															  document.product_form.qty_code.options[2].value = "600";				  document.product_form.qty_code.options[2].text  = "600";
+															  document.product_form.qty_code.options[3].value = "800";				  document.product_form.qty_code.options[3].text  = "800";
+															  document.product_form.qty_code.options[4].value = "1000";				  document.product_form.qty_code.options[4].text  = "1000";
+															  document.product_form.qty_code.options[5].value = "1200";				  document.product_form.qty_code.options[5].text  = "1200";
+															  document.product_form.qty_code.options[6].value = "1400";				  document.product_form.qty_code.options[6].text  = "1400";
+															  document.product_form.qty_code.options[7].value = "1600";				  document.product_form.qty_code.options[7].text  = "1600";
+															  document.product_form.qty_code.options[8].value = "1800";				  document.product_form.qty_code.options[8].text  = "1800";
+															  document.product_form.qty_code.options[9].value = "2000";				  document.product_form.qty_code.options[9].text  = "2000";
+															  document.product_form.qty_code.value = "200"
+														   }
+													   }
+													 else if (document.product_form.kind_code.value == "일반명함" || document.product_form.kind_code.value == "고품격명함")
+													   {
+															if (document.product_form.paper_code.value=="코팅SW"){
+																  document.product_form.qty_code.options[0].value = "500";				  document.product_form.qty_code.options[0].text  = "500";
+																  document.product_form.qty_code.options[1].value = "1000";				  document.product_form.qty_code.options[1].text  = "1000";
+																  document.product_form.qty_code.options[2].value = "1500";				  document.product_form.qty_code.options[2].text  = "1500";
+																  document.product_form.qty_code.options[3].value = "2000";				  document.product_form.qty_code.options[3].text  = "2000";
+																  document.product_form.qty_code.options[4].value = "5000";				  document.product_form.qty_code.options[4].text  = "5000";
+																  document.product_form.qty_code.options[5].value = "10000";			  document.product_form.qty_code.options[5].text  = "10000";
+																  document.product_form.qty_code.options[6].value = "0";				    document.product_form.qty_code.options[6].text  = "-----";
+																  document.product_form.qty_code.options[7].value = "0";				    document.product_form.qty_code.options[7].text  = "-----";
+																  document.product_form.qty_code.options[8].value = "0";				    document.product_form.qty_code.options[8].text  = "-----";
+																  document.product_form.qty_code.value = "500"
+															  }
+															  else{
+																  document.product_form.qty_code.options[0].value = "200";				  document.product_form.qty_code.options[0].text  = "200";
+																  document.product_form.qty_code.options[1].value = "500";				  document.product_form.qty_code.options[1].text  = "500";
+																  document.product_form.qty_code.options[2].value = "1000";				  document.product_form.qty_code.options[2].text  = "1000";
+																  document.product_form.qty_code.options[3].value = "1500";				  document.product_form.qty_code.options[3].text  = "1500";
+																  document.product_form.qty_code.options[4].value = "2000";			 	  document.product_form.qty_code.options[4].text  = "2000";
+																  document.product_form.qty_code.options[5].value = "3000";			 	  document.product_form.qty_code.options[5].text  = "3000";
+																  document.product_form.qty_code.options[6].value = "4000";				  document.product_form.qty_code.options[6].text  = "4000";
+																  document.product_form.qty_code.options[7].value = "5000";				  document.product_form.qty_code.options[7].text  = "5000";
+																  document.product_form.qty_code.options[8].value = "10000";			  document.product_form.qty_code.options[8].text  = "10000";
+																  document.product_form.qty_code.value = "200"
+															  }
+														  }
+													   }
+													  //-->
+													  </SCRIPT>
+														<option value="0">----</option>				<option value="0">----</option>
+														<option value="0">----</option>				<option value="0">----</option>
+														<option value="0">----</option>				<option value="0">----</option>
+														<option value="0">----</option>				<option value="0">----</option>
+														<option value="0">----</option>				<option value="0">----</option>
+													</select> 매
+
+                       <tr> 
+                           <td width=<?=$width?> height="30" bgcolor="FAFAFA" style="padding-left:10px"><li>디자인여부 </td>
+                           <td bgcolor="ffffff" style="padding-left:5px">
+													<select name="design" onChange="javascript:CostChange();">
+													  <option value="00">----------------</option>	
+													  <option value="원접">원본파일접수</option>	
+													  <option value="재주문">재주문</option>	
+													  <option value="포정">포인트선납정회원</option>	
+													  <option value="디단">디자인의뢰(단면)</option>	
+													  <option value="디양">디자인의뢰(양면)</option>	
+													</select>
+
+        <tr> 
+           <td width=<?=$width?> height="30" bgcolor="FAFAFA" style="padding-left:10px"><li>가격
+           <td bgcolor="ffffff" style="padding-left:5px"> 
+               <input type="text" name="price" value="0" size='9' readonly  class='box1'>원
+  </table>
+
+      </TD>
+      <TD width=50>&nbsp;&nbsp;</TD>
+      <TD valign=top>
+
+<!--------------------------------- 첨부 메모 테이블 시작 ------------------------------------>
+  <TABLE width="400" border="0" cellspacing="1" cellpadding="0" bgcolor="D3D3D3"> <!--- t06 --->
+     <tr> 
+        <td width=<?=$width?> height="70" bgcolor="FAFAFA" style="padding-left:10px"><li>파일첨부</td>
+        <td bgcolor="ffffff">&nbsp;
+	          <input type="file" name="upfile" size="29" maxlength='60' style="BORDER-BOTTOM: 1px solid; BORDER-LEFT: 1px solid; BORDER-RIGHT: 1px solid; BORDER-TOP: 1px solid;" ><br><br>
+		        &nbsp;<b><font color="#CC6600">용량이 큰 파일</font></b>인 경우는
+		                                       <br>&nbsp;<b><font color="#CC6600">smoney@paran.com</font></b>으로  보내주세요.
+		    </td>
+     </tr>
+<!--------------------------------- 메모시작 ------------------------------------>
+     <tr> 
+        <td width=<?=$width?> height=120 bgcolor="FAFAFA" style="padding-left:10px"><li>메모</td>
+        <td bgcolor="ffffff">&nbsp; 글자 제한은 100자입니다. ^^<BR>&nbsp;
+            <textarea name="memo" rows="5" cols="43"  onChange="CheckStrLen('100',this);" onKeyUp="CheckStrLen('100',this);"></textarea>
+        </td>
+    <TR>
+      <TD bgcolor="ffffff" align=center height=46 colspan=2><input type="submit" value="주문하기" onClick="return ShowProgress();">
+  </TABLE> <!--- t06 --->
+<!--------------------------------- 첨부 메모 테이블끝 ------------------------------------>
+     
+      </TD>
+     </TR>
+   </TAble>  
+</FORM>
+
+
+<!---// 내용시작끝 ------->
+
+           </Td>
+         </tr>
+       </table>    
+    </TD>
+
+    <TD valign=top>
+       <table border=1 width=200 height=100 valign=top>
+         <tr>
+           <td align=center>우측배너</td>
+         </tr>
+       </table>
+
+<!--------------------------------- 가격계산 ------------------------------------>
+
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+function CostChange()  // ★★★★ 가격계산 ★★★★
+{
+  subtitle	= document.product_form.product_num.value;   // 건수
+  kind_code	= document.product_form.kind_code.value;
+  size_code	= document.product_form.size_code.value;
+  paper_code	= document.product_form.paper_code.value;
+  color_code	= document.product_form.color_code.value;
+  qty_code	= document.product_form.qty_code.value;
+
+  if ( document.product_form.design.value == "원접") {
+		design = 0;
+     } else if (document.product_form.design.value == "재주문") {
+		design = 0;
+     } else if (document.product_form.design.value == "포정") {
+		design = 2000;
+     } else if (document.product_form.design.value == "디단") {
+		design = 3000;
+     } else if (document.product_form.design.value == "디양") {
+		design = 5000;
+     } 
+
+// 일반명함,고품격명함이면서...
+  if(kind_code == "일반명함" || kind_code == "고품격명함"){ 
+// 재질이 글로시UV 이면...
+	if(paper_code == "ppka1_cot03"){
+// 칼라가 단면이면...
+		if(color_code == "단면4도"){ 
+		   if(qty_code == 500){document.product_form.price.value = 16000*subtitle+parseInt(design)}
+		   else if(qty_code == 1000){document.product_form.price.value = 26000*subtitle+parseInt(design)}
+		   else if(qty_code == 2000){document.product_form.price.value = 36000*subtitle+parseInt(design)}
+		   else if(qty_code == 5000){document.product_form.price.value = 60000*subtitle+parseInt(design)}
+		}
+		else if(color_code == "양면8도"){
+		   if(qty_code == 500){document.product_form.price.value = 20000*subtitle+parseInt(design)}
+		   else if(qty_code == 1000){document.product_form.price.value = 30000*subtitle+parseInt(design)}
+		   else if(qty_code == 2000){document.product_form.price.value = 42000*subtitle+parseInt(design)}
+		   else if(qty_code == 5000){document.product_form.price.value = 66000*subtitle+parseInt(design)}		   
+		}
+  <!------------------------- 스노우지 명함이면... -------------------------->
+	}else{
+		if(color_code == "단면4도"){ 
+		   if(qty_code == 100){document.product_form.price.value = 7000*subtitle+parseInt(design)}
+		   else if(qty_code == 200){document.product_form.price.value = 7000*subtitle+parseInt(design)}
+		   else if(qty_code == 500){document.product_form.price.value = 9000*subtitle+parseInt(design)}
+		   else if(qty_code == 1000){document.product_form.price.value = 18000*subtitle+parseInt(design)}
+		   else if(qty_code == 1500){document.product_form.price.value = 26000*subtitle+parseInt(design)}
+		   else if(qty_code == 2000){document.product_form.price.value = 33000*subtitle+parseInt(design)}
+   		 else if(qty_code == 3000){document.product_form.price.value = 40000*subtitle+parseInt(design)}
+   		 else if(qty_code == 4000){document.product_form.price.value = 46000*subtitle+parseInt(design)}
+		   else if(qty_code == 5000){document.product_form.price.value = 52000*subtitle+parseInt(design)}
+		   else if(qty_code == 10000){document.product_form.price.value = 75000*subtitle+parseInt(design)}
+		}
+		else if(color_code == "양면8도"){
+		   if(qty_code == 100){document.product_form.price.value = 7000*subtitle+parseInt(design)}
+		   else if(qty_code == 200){document.product_form.price.value = 8000*subtitle+parseInt(design)}
+		   else if(qty_code == 500){document.product_form.price.value = 1000*subtitle+parseInt(design)}
+		   else if(qty_code == 1000){document.product_form.price.value = 18000*subtitle+parseInt(design)}
+		   else if(qty_code == 1500){document.product_form.price.value = 26000*subtitle+parseInt(design)}
+		   else if(qty_code == 2000){document.product_form.price.value = 33000*subtitle+parseInt(design)}
+   		   else if(qty_code == 3000){document.product_form.price.value = 40000*subtitle+parseInt(design)}
+   		   else if(qty_code == 4000){document.product_form.price.value = 46000*subtitle+parseInt(design)}
+		   else if(qty_code == 5000){document.product_form.price.value = 52000*subtitle+parseInt(design)}
+		   else if(qty_code == 10000){document.product_form.price.value = 75000*subtitle+parseInt(design)}
+		}
+	}
+  }
+
+// 종류가 수입지이면서....
+  else if(kind_code == "수입지명함"){ 
+// 휘라레 또는 누브지이면...	
+	if(paper_code == "휘라레" || paper_code == "누브지"){
+		if(color_code == "단면4도"){ 
+		   if(qty_code == 100){document.product_form.price.value = 9000*subtitle+parseInt(design)}
+		   else if(qty_code == 200){document.product_form.price.value = 11000*subtitle+parseInt(design)}
+		   else if(qty_code == 300){document.product_form.price.value = 13000*subtitle+parseInt(design)}
+		   else if(qty_code == 500){document.product_form.price.value = 20000*subtitle+parseInt(design)}
+		   else if(qty_code == 1000){document.product_form.price.value = 40000*subtitle+parseInt(design)}
+		   else if(qty_code == 2000){document.product_form.price.value = 80000*subtitle+parseInt(design)}
+		   else if(qty_code == 5000){document.product_form.price.value = 200000*subtitle+parseInt(design)}
+		}
+		else if(color_code == "양면8도"){	
+		  if(qty_code == 100){document.product_form.price.value = 11000*subtitle+parseInt(design)}
+		   else if(qty_code == 200){document.product_form.price.value = 12000*subtitle+parseInt(design)}
+		   //이벤트else if(qty_code == 200){document.product_form.price.value = 11000*subtitle+parseInt(design)}
+		   else if(qty_code == 300){document.product_form.price.value = 14000*subtitle+parseInt(design)}
+		   else if(qty_code == 500){document.product_form.price.value = 24000*subtitle+parseInt(design)}
+		   else if(qty_code == 1000){document.product_form.price.value = 48000*subtitle+parseInt(design)}
+		   else if(qty_code == 2000){document.product_form.price.value = 96000*subtitle+parseInt(design)}
+		   else if(qty_code == 5000){document.product_form.price.value = 230000*subtitle+parseInt(design)}
+		}
+	}
+
+// 재질이 빌리지(32) 머쉬멜로우(33) 스코틀랜드(34) 스타골드(79) 카멜레온(81)
+	else if(paper_code == "빌리지" || paper_code == "머쉬멜로우" || paper_code == "스코틀랜드"
+	|| paper_code == "스타드림(골드)" || paper_code == "ppk80_cot02" || paper_code == "카멜레온"){
+		if(color_code == "단면4도"){ 
+		   if(qty_code == 100){document.product_form.price.value = 10000*subtitle+parseInt(design)}
+		   else if(qty_code == 200){document.product_form.price.value = 12000*subtitle+parseInt(design)}
+		   else if(qty_code == 400){document.product_form.price.value = 20000*subtitle+parseInt(design)}
+		   else if(qty_code == 600){document.product_form.price.value = 30000*subtitle+parseInt(design)}
+		   else if(qty_code == 800){document.product_form.price.value = 35000*subtitle+parseInt(design)}
+		   else if(qty_code == 1000){document.product_form.price.value = 45000*subtitle+parseInt(design)}
+		   else if(qty_code == 2000){document.product_form.price.value = 70000*subtitle+parseInt(design)}
+		}
+		else if(color_code == "양면8도"){
+		   if(qty_code == 100){document.product_form.price.value = 13000*subtitle+parseInt(design)}
+		   else if(qty_code == 200){document.product_form.price.value = 14000*subtitle+parseInt(design)}
+		   else if(qty_code == 400){document.product_form.price.value = 22000*subtitle+parseInt(design)}
+		   else if(qty_code == 600){document.product_form.price.value = 33000*subtitle+parseInt(design)}
+		   else if(qty_code == 800){document.product_form.price.value = 45000*subtitle+parseInt(design)}
+		   else if(qty_code == 1000){document.product_form.price.value = 50000*subtitle+parseInt(design)}
+		   else if(qty_code == 2000){document.product_form.price.value = 90000*subtitle+parseInt(design)}
+		}
+	}
+// 스타드림(37)  키칼라메탈릭(39)  팝셋(40)  컨셉(78)  키칼라골드(98)  유포지(38)
+	else if(paper_code == "스타드림" || paper_code == "키칼라메탈릭" 
+
+	|| paper_code == "팝셋화이트펄" || paper_code == "컨셉" || paper_code == "키칼라골드" || paper_code == "유포지"){
+		if(color_code == "단면4도"){ 
+		   if(qty_code == 100){document.product_form.price.value = 11000*subtitle+parseInt(design)}
+		   else if(qty_code == 200){document.product_form.price.value = 13000*subtitle+parseInt(design)}
+		   else if(qty_code == 400){document.product_form.price.value = 22000*subtitle+parseInt(design)}
+		   else if(qty_code == 600){document.product_form.price.value = 35000*subtitle+parseInt(design)}
+		   else if(qty_code == 800){document.product_form.price.value = 40000*subtitle+parseInt(design)}
+		   else if(qty_code == 1000){document.product_form.price.value = 50000*subtitle+parseInt(design)}
+		   else if(qty_code == 2000){document.product_form.price.value = 85000*subtitle+parseInt(design)}
+		}
+		else if(color_code == "양면8도"){
+		   if(qty_code == 100){document.product_form.price.value = 14000*subtitle+parseInt(design)}
+		   else if(qty_code == 200){document.product_form.price.value = 16000*subtitle+parseInt(design)}
+		   else if(qty_code == 400){document.product_form.price.value = 28000*subtitle+parseInt(design)}
+		   else if(qty_code == 600){document.product_form.price.value = 40000*subtitle+parseInt(design)}
+		   else if(qty_code == 800){document.product_form.price.value = 48000*subtitle+parseInt(design)}
+		   else if(qty_code == 1000){document.product_form.price.value = 65000*subtitle+parseInt(design)}
+		   else if(qty_code == 2000){document.product_form.price.value = 110000*subtitle+parseInt(design)}
+		}
+	}
+
+// 그레이스(35)
+	else if(paper_code == "그레이스"){
+		if(color_code == "단면4도"){ 
+		   if(qty_code == 100){document.product_form.price.value = 8000*subtitle+parseInt(design)}
+		   else if(qty_code == 200){document.product_form.price.value = 10000*subtitle+parseInt(design)}
+		   else if(qty_code == 400){document.product_form.price.value = 14000*subtitle+parseInt(design)}
+		   else if(qty_code == 600){document.product_form.price.value = 18000*subtitle+parseInt(design)}
+		   else if(qty_code == 800){document.product_form.price.value = 25000*subtitle+parseInt(design)}
+		   else if(qty_code == 1000){document.product_form.price.value = 38000*subtitle+parseInt(design)}
+		   else if(qty_code == 2000){document.product_form.price.value = 68000*subtitle+parseInt(design)}
+		}
+		else if(color_code == "양면8도"){
+		   if(qty_code == 100){document.product_form.price.value = 9000*subtitle+parseInt(design)}
+		   else if(qty_code == 200){document.product_form.price.value = 11000*subtitle+parseInt(design)}
+		   else if(qty_code == 400){document.product_form.price.value = 16000*subtitle+parseInt(design)}
+		   else if(qty_code == 600){document.product_form.price.value = 20000*subtitle+parseInt(design)}
+		   else if(qty_code == 800){document.product_form.price.value = 30000*subtitle+parseInt(design)}
+		   else if(qty_code == 1000){document.product_form.price.value = 43000*subtitle+parseInt(design)}
+		   else if(qty_code == 2000){document.product_form.price.value = 83000*subtitle+parseInt(design)}
+		}
+	}
+  } 
+
+// 디지털빠른명함(nc_digiquick) --> 급속명함
+  else if(kind_code == "급속명함"){ 
+	if(paper_code == "휘라레"||paper_code == "누브지" || paper_code == "빌리지"||paper_code == "머쉬멜로우"||paper_code == "스코틀랜드"
+	||paper_code == "그레이스"||paper_code == "ppk36_cot02"  || paper_code == "ppk48_cot02" || paper_code == "ppk64_cot02"){
+		if(color_code == "단면4도"){ 
+		   if(qty_code == 100){document.product_form.price.value = 9000*subtitle+parseInt(design)}
+		   else if(qty_code == 200){document.product_form.price.value = 15000*subtitle+parseInt(design)}
+		   else if(qty_code == 300){document.product_form.price.value = 20000*subtitle+parseInt(design)}
+		   else if(qty_code == 400){document.product_form.price.value = 24000*subtitle+parseInt(design)}
+		   else if(qty_code == 500){document.product_form.price.value = 28000*subtitle+parseInt(design)}
+		   else if(qty_code == 1000){document.product_form.price.value = 48000*subtitle+parseInt(design)}
+		}
+		else if(color_code == "양면8도"){
+		   if(qty_code == 100){document.product_form.price.value = 11000*subtitle+parseInt(design)}
+		   else if(qty_code == 200){document.product_form.price.value = 18000*subtitle+parseInt(design)}
+		   else if(qty_code == 300){document.product_form.price.value = 24000*subtitle+parseInt(design)}
+		   else if(qty_code == 400){document.product_form.price.value = 28000*subtitle+parseInt(design)}
+		   else if(qty_code == 500){document.product_form.price.value = 32000*subtitle+parseInt(design)}
+		   else if(qty_code == 1000){document.product_form.price.value = 54000*subtitle+parseInt(design)}
+		}
+	}else{
+		if(color_code == "단면4도"){ 
+		   if(qty_code == 100){document.product_form.price.value = 10000*subtitle+parseInt(design)}
+		   else if(qty_code == 200){document.product_form.price.value = 16000*subtitle+parseInt(design)}
+		   else if(qty_code == 300){document.product_form.price.value = 22000*subtitle+parseInt(design)}
+		   else if(qty_code == 400){document.product_form.price.value = 26000*subtitle+parseInt(design)}
+		   else if(qty_code == 500){document.product_form.price.value = 30000*subtitle+parseInt(design)}
+		   else if(qty_code == 1000){document.product_form.price.value = 51000*subtitle+parseInt(design)}
+		}
+		else if(color_code == "양면8도"){
+		   if(qty_code == 100){document.product_form.price.value = 12000*subtitle+parseInt(design)}
+		   else if(qty_code == 200){document.product_form.price.value = 20000*subtitle+parseInt(design)}
+		   else if(qty_code == 300){document.product_form.price.value = 26000*subtitle+parseInt(design)}
+		   else if(qty_code == 400){document.product_form.price.value = 30000*subtitle+parseInt(design)}
+		   else if(qty_code == 500){document.product_form.price.value = 34000*subtitle+parseInt(design)}
+		   else if(qty_code == 1000){document.product_form.price.value = 58000*subtitle+parseInt(design)}
+		}
+	}
+  }
+
+// 카드명함(nc_card)
+  else if(kind_code == "카드명함"){ 
+	if(paper_code == "MC카드"){
+		if(color_code == "단면4도"){ 
+		  if(qty_code == 200){document.product_form.price.value = 25000*subtitle+parseInt(design)}
+		   else if(qty_code == 400){document.product_form.price.value = 45000*subtitle+parseInt(design)}
+		   else if(qty_code == 600){document.product_form.price.value = 86000*subtitle+parseInt(design)}
+		   else if(qty_code == 800){document.product_form.price.value = 114000*subtitle+parseInt(design)}
+		   else if(qty_code == 1000){document.product_form.price.value = 140000*subtitle+parseInt(design)}
+		}
+		else if(color_code == "양면8도"){
+		if(qty_code == 200){document.product_form.price.value = 28000*subtitle+parseInt(design)}
+		   else if(qty_code == 400){document.product_form.price.value = 50000*subtitle+parseInt(design)}
+		   else if(qty_code == 600){document.product_form.price.value = 106000*subtitle+parseInt(design)}
+		   else if(qty_code == 800){document.product_form.price.value = 144000*subtitle+parseInt(design)}
+		   else if(qty_code == 1000){document.product_form.price.value = 170000*subtitle+parseInt(design)}
+		}
+	   
+	}
+	else if(paper_code == "골드무광" || paper_code == "실버무광"){
+		if(color_code == "단면4도"){ 
+		   if(qty_code == 100){document.product_form.price.value = 22000*subtitle+parseInt(design)}
+		   else if(qty_code == 200){document.product_form.price.value = 35000*subtitle+parseInt(design)}
+		   else if(qty_code == 300){document.product_form.price.value = 46000*subtitle+parseInt(design)}
+		   else if(qty_code == 400){document.product_form.price.value = 57000*subtitle+parseInt(design)}
+		   else if(qty_code == 500){document.product_form.price.value = 75000*subtitle+parseInt(design)}
+		   else if(qty_code == 800){document.product_form.price.value = 110000*subtitle+parseInt(design)}
+		   else if(qty_code == 1000){document.product_form.price.value = 130000*subtitle+parseInt(design)}
+		}
+		else if(color_code == "양면8도"){
+		   if(qty_code == 100){document.product_form.price.value = 30000*subtitle+parseInt(design)}
+		   else if(qty_code == 200){document.product_form.price.value = 42000*subtitle+parseInt(design)}
+		   else if(qty_code == 300){document.product_form.price.value = 56000*subtitle+parseInt(design)}
+		   else if(qty_code == 400){document.product_form.price.value = 70000*subtitle+parseInt(design)}
+		   else if(qty_code == 500){document.product_form.price.value = 90000*subtitle+parseInt(design)}
+		   else if(qty_code == 800){document.product_form.price.value = 150000*subtitle+parseInt(design)}
+		   else if(qty_code == 1000){document.product_form.price.value = 170000*subtitle+parseInt(design)}
+		}
+	   
+	}
+  }
+  
+// 디지털카드명함(nc_digicard)
+else if(kind_code == "nc_digicard"){
+   
+	if(paper_code == "ppk46_cot02" || paper_code == "ppk47_cot02"|| paper_code == "ppk55_cot02" || paper_code == "ppk56_cot02" || paper_code == "ppk92_cot02" || paper_code == "ppk93_cot02"){
+		if(color_code == "cld11"){ 
+		   if(qty_code == 100){document.product_form.price.value = 25000*subtitle+parseInt(design)}
+		   else if(qty_code == 200){document.product_form.price.value = 48000*subtitle+parseInt(design)}
+		   else if(qty_code == 300){document.product_form.price.value = 69000*subtitle+parseInt(design)}
+		   else if(qty_code == 400){document.product_form.price.value = 88000*subtitle+parseInt(design)}
+		   else if(qty_code == 500){document.product_form.price.value = 103000*subtitle+parseInt(design)}
+		   else if(qty_code == 1000){document.product_form.price.value = 195000*subtitle+parseInt(design)}
+		}
+		else if(color_code == "cld12" || color_code == "cld13"){
+		   if(qty_code == 100){document.product_form.price.value = 33000*subtitle+parseInt(design)}
+		   else if(qty_code == 200){document.product_form.price.value = 63000*subtitle+parseInt(design)}
+		   else if(qty_code == 300){document.product_form.price.value = 88000*subtitle+parseInt(design)}
+		   else if(qty_code == 400){document.product_form.price.value = 110000*subtitle+parseInt(design)}
+		   else if(qty_code == 500){document.product_form.price.value = 132000*subtitle+parseInt(design)}
+		   else if(qty_code == 1000){document.product_form.price.value = 248000*subtitle+parseInt(design)}
+		}
+		else if(color_code == "cld14"){
+		   if(qty_code == 100){document.product_form.price.value = 38000*subtitle+parseInt(design)}
+		   else if(qty_code == 200){document.product_form.price.value = 73000*subtitle+parseInt(design)}
+		   else if(qty_code == 300){document.product_form.price.value = 103000*subtitle+parseInt(design)}
+		   else if(qty_code == 400){document.product_form.price.value = 130000*subtitle+parseInt(design)}
+		   else if(qty_code == 500){document.product_form.price.value = 157000*subtitle+parseInt(design)}
+		   else if(qty_code == 1000){document.product_form.price.value = 298000*subtitle+parseInt(design)}
+		}
+		else if(color_code == "cld15"){
+		   if(qty_code == 100){document.product_form.price.value = 43000*subtitle+parseInt(design)}
+		   else if(qty_code == 200){document.product_form.price.value = 83000*subtitle+parseInt(design)}
+		   else if(qty_code == 300){document.product_form.price.value = 118000*subtitle+parseInt(design)}
+		   else if(qty_code == 400){document.product_form.price.value = 150000*subtitle+parseInt(design)}
+		   else if(qty_code == 500){document.product_form.price.value = 182000*subtitle+parseInt(design)}
+		   else if(qty_code == 1000){document.product_form.price.value = 348000*subtitle+parseInt(design)}
+		}
+	}
+	else if(paper_code == "ppk61_cot02"){
+		if(color_code == "cld11"){ 
+		   if(qty_code == 100){document.product_form.price.value = 20000*subtitle+parseInt(design)}
+		   else if(qty_code == 200){document.product_form.price.value = 37000*subtitle+parseInt(design)}
+		   else if(qty_code == 300){document.product_form.price.value = 54000*subtitle+parseInt(design)}
+		   else if(qty_code == 400){document.product_form.price.value = 67000*subtitle+parseInt(design)}
+		   else if(qty_code == 500){document.product_form.price.value = 79000*subtitle+parseInt(design)}
+		   else if(qty_code == 1000){document.product_form.price.value = 150000*subtitle+parseInt(design)}
+		}
+		else if(color_code == "cld12"){
+		   if(qty_code == 100){document.product_form.price.value = 27000*subtitle+parseInt(design)}
+		   else if(qty_code == 200){document.product_form.price.value = 52000*subtitle+parseInt(design)}
+		   else if(qty_code == 300){document.product_form.price.value = 75000*subtitle+parseInt(design)}
+		   else if(qty_code == 400){document.product_form.price.value = 94000*subtitle+parseInt(design)}
+		   else if(qty_code == 500){document.product_form.price.value = 112000*subtitle+parseInt(design)}
+		   else if(qty_code == 1000){document.product_form.price.value = 210000*subtitle+parseInt(design)}
+		}
+	}
+
+	else if(paper_code == "ppk94_cot02" || paper_code == "ppk95_cot02"){
+		if(color_code == "cld11"){ 
+		   if(qty_code == 100){document.product_form.price.value = 30000*subtitle+parseInt(design)}
+		   else if(qty_code == 200){document.product_form.price.value = 55000*subtitle+parseInt(design)}
+		   else if(qty_code == 300){document.product_form.price.value = 78000*subtitle+parseInt(design)}
+		   else if(qty_code == 400){document.product_form.price.value = 99000*subtitle+parseInt(design)}
+		   else if(qty_code == 500){document.product_form.price.value = 120000*subtitle+parseInt(design)}
+		   else if(qty_code == 1000){document.product_form.price.value = 220000*subtitle+parseInt(design)}
+		}
+		else if(color_code == "cld12" || color_code == "cld13"){
+		   if(qty_code == 100){document.product_form.price.value = 36000*subtitle+parseInt(design)}
+		   else if(qty_code == 200){document.product_form.price.value = 68000*subtitle+parseInt(design)}
+		   else if(qty_code == 300){document.product_form.price.value = 98000*subtitle+parseInt(design)}
+		   else if(qty_code == 400){document.product_form.price.value = 124000*subtitle+parseInt(design)}
+		   else if(qty_code == 500){document.product_form.price.value = 148000*subtitle+parseInt(design)}
+		   else if(qty_code == 1000){document.product_form.price.value = 275000*subtitle+parseInt(design)}
+		}
+		else if(color_code == "cld14"){
+		   if(qty_code == 100){document.product_form.price.value = 41000*subtitle+parseInt(design)}
+		   else if(qty_code == 200){document.product_form.price.value = 78000*subtitle+parseInt(design)}
+		   else if(qty_code == 300){document.product_form.price.value = 113000*subtitle+parseInt(design)}
+		   else if(qty_code == 400){document.product_form.price.value = 144000*subtitle+parseInt(design)}
+		   else if(qty_code == 500){document.product_form.price.value = 173000*subtitle+parseInt(design)}
+		   else if(qty_code == 1000){document.product_form.price.value = 3250000*subtitle+parseInt(design)}
+		}
+		else if(color_code == "cld15"){
+		   if(qty_code == 100){document.product_form.price.value = 46000*subtitle+parseInt(design)}
+		   else if(qty_code == 200){document.product_form.price.value = 88000*subtitle+parseInt(design)}
+		   else if(qty_code == 300){document.product_form.price.value = 128000*subtitle+parseInt(design)}
+		   else if(qty_code == 400){document.product_form.price.value = 164000*subtitle+parseInt(design)}
+		   else if(qty_code == 500){document.product_form.price.value = 198000*subtitle+parseInt(design)}
+		   else if(qty_code == 1000){document.product_form.price.value = 375000*subtitle+parseInt(design)}
+		}
+	}
+  }
+ }
+//-->
+</SCRIPT>
+
+<? } include_once "footer.php";?>

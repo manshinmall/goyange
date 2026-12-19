@@ -1,0 +1,158 @@
+<? include_once "header.php"; ?>
+<?
+  $leftwidth=150; // 좌측여백
+  $tablewidth=270; // 테이블 전체넓이
+  $width=80; // 테이블 좌측 넓이
+?>
+
+
+<!------ 수첩샘플 갤러리 script 시작 ------>
+<script type="text/javascript" src="lightbox/js/prototype.js"></script>
+<script type="text/javascript" src="lightbox/js/scriptaculous.js?load=effects"></script>
+<script type="text/javascript" src="lightbox/js/lightbox.js"></script>
+<link rel="stylesheet" href="lightbox/css/lightbox.css" type="text/css" media="screen" />
+<!------ 수첩샘플 갤러리 script 끝 //------>
+
+
+           <Td align=center valign=top>
+
+<!--- 내용시작 ------->
+
+     <table border=0 width=655 valign=top cellpadding=0 cellspacing=0>
+       <TR><TD background="img/up.gif" width=655 height=36></TR>
+       <TR><TD background="img/mu_middle.gif" align=center>
+          <img src="img/proa_main_childrennote.gif" name="img">
+       <TR><TD background="img/down.gif" width=655 height=14>
+       </TD></TR>
+     </table>
+
+  <TAble border=0 width=600 bordercolor=#fgfgfg cellspacing='0' cellpadding='0'>
+    <tr><td align=right colspan=4 height=30><a href="main.htm">메인화면</a> >> <b>원아수첩</b></b></td></tr>
+    <TR>
+      <TD width=<?=$leftwidth?>></TD>
+      <TD valign=top>
+
+     
+      </TD>
+     </TR>
+   </TAble>
+
+
+
+
+<!--가격표--->
+
+
+     <TAble border=0 width=655 valign=top cellpadding=0 cellspacing=0>
+      <TR><TD>
+      
+<table cellspacing="1" cellpadding="0" width="95%">
+                      <tr>
+                        <td height=20><b>※ 주문제작형 원아수첩(어린이집 / 유치원 등)</b></td>
+                      </tr>
+                      <tr>
+                        <td height=20>- 수첩표지 - <b>일반표지</b>(300g스노우지 + 단면유광코팅) / <b>두꺼운합지표지</b>(300g스노우지 + 마닐라지합지)<br>
+                                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;원하실 경우 PVC재질의 반투명PP커버를 표지 앞뒤로 넣어드립니다.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td height=20>- 속지재질 -<b>기본사양</b>(80g모조지) / <b>선택사양</b>(100g모조지/스노우지/아트지/기타 수입지 등)</td>
+                      </tr>
+                      <tr>
+                        <td height=20>- 속지인쇄 - <b>기본사양</b>(흑백인쇄) / <b>선택사양</b>(칼라인쇄)</td>
+                      </tr>
+                      <tr>
+                        <td height=20>- 제작크기 - <b>기본규격</b> 32절(130x190mm) 또는 A5(144x206mm) 중 선택 / <b>원하는 크기로 제작가능</b></td>
+                      </tr>
+                      <tr>
+                        <td height=20>- 제본 - 고급 트윈스프링제본</td>
+                      </tr>
+                      <tr>
+                        <td height=20>- 속지구성 - <b>기본사양</b>(50~60매 - 동일페이지 내용반복) / <b>선택사양(원하는 매수 / 원하는 내용으로 페이지구성 가능)</b></td>
+                      </tr>
+                      <tr>
+                        <td height=20><strong>- 표지 or 속지 제작내용은 이메일 또는 카톡으로 자료보내주시면 편집해드립니다.</strong></td>
+                      </tr>
+                      <tr>
+                        <td height=20>- <strong>소량제작 가능합니다.</strong></td>
+                      </tr>
+                      <tr>
+<? if($_SESSION[chu1000] == "printmong"){ ?>
+                        <td height=20><font color=red>- 가격은 제작수량과 속지구성에 따라 달라지니 문의바랍니다. (<b>Tel. 010-4147-5796 | printmong@daum.net</b>)</font></td>
+<?}else{?>
+                        <td height=20><font color=red>- 가격은 제작수량과 속지구성에 따라 달라지니 문의바랍니다. <br>&nbsp;&nbsp;( Tel. 070-8729-4482 / 010-7588-1808 / 01075881808@daum.net | 카톡아이디: bimchi )</font><br>&nbsp;&nbsp;&nbsp;* 카톡문의주시면 더욱 편리합니다.</td>
+<?}?>
+                      </tr>  
+                      <tr>
+                        <td height=20>- <strong>배송비 무료! (* 모든 견적금액은 부가세별도금액입니다.)</strong></td>
+                      </tr>
+<tr><td height=5></td></tr>
+                      <tr>
+                        <td height=20><img src="img/shinyongcard.jpg"></td>
+                      </tr>  
+<tr><td height=5></td></tr>
+<tr><td align=center>&nbsp;&nbsp;&nbsp;&nbsp;
+<object classid="clsid:d27cdb6e-ae6d-11cf-96b8-444553540000" codebase="http://fpdownload.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=8,0,0,0" width=620 height=50 id="main" align="middle">
+  <param name="allowScriptAccess" value="sameDomain">
+  <param name="movie" value="img/proa_shouce_textflash.swf">
+  <param name="quality" value="high">
+  <embed src="img/proa_shouce_textflash.swf" quality="high" width=620 height=50 name="main" align="middle" allowScriptAccess="sameDomain" type="application/x-shockwave-flash" pluginspage="http://www.macromedia.com/go/getflashplayer">
+</object>
+</td></tr>
+                    </table></td>
+                  </tr>
+                </TAble>
+<!--//가격표--->
+
+
+<p align='center'><img src="myimg/proa_childrennote2.jpg"></p>
+
+<div style="color:lightgrey;">
+<table border="0">
+<tr>
+<td align="center"><img src="img/childrenbook/anigif/childrenbook001.gif" width="205"><br>샘플001
+<td align="center"><img src="img/childrenbook/anigif/childrenbook002.gif" width="205"><br>샘플002
+<td align="center"><img src="img/childrenbook/anigif/childrenbook003.gif" width="205"><br>샘플003
+<tr>
+<td align="center"><img src="img/childrenbook/anigif/childrenbook004.gif" width="205"><br>샘플004
+<td align="center"><img src="img/childrenbook/anigif/childrenbook005.gif" width="205"><br>샘플005
+<td align="center"><img src="img/childrenbook/anigif/childrenbook006.gif" width="205"><br>샘플006
+<tr>
+<td align="center"><img src="img/childrenbook/anigif/childrenbook007.gif" width="205"><br>샘플007
+<td align="center"><img src="img/childrenbook/anigif/childrenbook008.gif" width="205"><br>샘플008
+<td align="center"><img src="img/childrenbook/anigif/childrenbook009.gif" width="205"><br>샘플009
+<tr>
+<!--<td align="center"><img src="img/childrenbook/anigif/childrenbook010.gif" width="205"><br>샘플010-->
+<td align="center"><img src="img/childrenbook/anigif/childrenbook011.gif" width="205"><br>샘플011
+<td align="center"><img src="img/childrenbook/anigif/childrenbook012.gif" width="205"><br>샘플012
+<tr>
+<td align="center"><img src="img/childrenbook/anigif/childrenbook013.gif" width="205"><br>샘플013
+<td align="center"><img src="img/childrenbook/anigif/childrenbook014.gif" width="205"><br>샘플014
+<td align="center"><img src="img/childrenbook/anigif/childrenbook015.gif" width="205"><br>샘플015
+<tr>
+<td align="center"><img src="img/childrenbook/anigif/childrenbook016.gif" width="205"><br>샘플016
+<td align="center"><img src="img/childrenbook/anigif/childrenbook017.gif" width="205"><br>샘플017
+<td align="center"><img src="img/childrenbook/anigif/childrenbook018.gif" width="205"><br>샘플018
+</table>
+</div>
+
+<br>
+
+<!--<p align=center><img src="myimg/note_price.gif"></p>-->
+
+
+<? include "select_estimate_ask_img.php";?>
+
+
+
+
+
+<!---// 내용시작끝 ------->
+
+           </Td>
+         </tr>
+       </table>    
+    </TD>
+
+
+<? include_once "footer.php";?>

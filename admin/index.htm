@@ -1,0 +1,15 @@
+<? 
+  ob_start();
+  include "lib.php"; 
+  header("Content-Type: text/html; charset=utf-8");
+?> 
+
+<!-- <meta http-equiv="Content-Type" content="text/html; charset=utf-8"> -->
+<head>
+ <title>LGcall 관리자페이지</title>
+</head>
+<frameset rows=50,* border=0> 
+    <frame src=left.htm name=menu> 
+    <frame src=print_orderlist.php name=main> 
+</frameset> 
+

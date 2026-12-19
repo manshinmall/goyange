@@ -1,0 +1,63 @@
+<? include_once "header.php"; ?>
+<?
+  $leftwidth=50; // 좌측여백
+  $tablewidth=300; // 테이블 전체넓이
+  $width=100; // 테이블 좌측 넓이
+?>
+
+
+       <table border=0 width=824 height=500 valign=top>
+         <tr>
+           <Td align=center valign=top>
+
+<!--- 내용시작 ------->
+
+         <table border=0 width=824 valign=top>
+           <tr height=100>
+             <Td align=center>
+                 <a href="namecard_ilban.php"><img src='img/main_namecard.gif' border=0></a>
+             </Td>
+             <Td align=center>
+                 <a href='namecard_gopum.php'><img src='img/namecard_gopum.gif' border=0></a>
+             </Td>
+             <Td align=center>
+                 <a href='namecard_huilale.php'><img src='img/namecard_huilale.gif' border=0></a>
+             </Td>
+             <Td align=center>
+                 <a href='namecard_nubo.php'><img src='img/namecard_nubo.gif' border=0></a>
+             </Td>
+           </tr>
+           <tr height=100>
+             <Td align=center width=250>
+                 <a href='namecard_nubo.php'>누보지명함</a>
+             </Td>
+             <Td align=center width=250>
+                 <a href='namecard_stardream.php'>스타드림명함</a>
+             </Td>
+             <Td align=center width=250>
+                 <a href='namecard_grace.php'>그레이스</a>
+             </Td>
+           </tr>
+           <tr height=100>
+             <Td align=center width=250>
+                 <a href='bongtoo.php'>팝셋화이트펄</a>
+             </Td>
+             <Td align=center width=250>
+                 <a href='hyunsoo.php'>키칼라메탈릭</a>
+             </Td>
+             <Td align=center width=250>
+                 <a href='hyunsoo.php'>유포지</a>
+             </Td>
+           </tr>
+         </table>
+
+
+<!---// 내용시작끝 ------->
+
+           </Td>
+         </tr>
+       </table>    
+    </TD>
+
+
+<? include_once "footer.php";?>

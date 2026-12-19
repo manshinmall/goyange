@@ -1,0 +1,25 @@
+<? include "header.php"; ?>
+
+<?
+  $leftwidth=150; // 좌측여백
+  $tablewidth=270; // 테이블 전체넓이
+  $width=80; // 테이블 좌측 넓이
+?>
+
+           <Td align=center valign=top>
+
+<!--- 내용시작 ------->
+
+<? include "namecard_cata.php"; ?>
+
+<? include "sample.php"; ?>
+
+<!---// 내용시작끝 ------->
+
+           </Td>
+         </tr>
+       </table>
+    </TD>
+
+
+<? include_once "footer.php";?>

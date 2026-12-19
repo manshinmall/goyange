@@ -1,0 +1,204 @@
+<? include "header_main.php"; ?>
+
+  <? if(!$d5[0] == 0) { ?>
+       <bgsound src="img/msg_voice.wma" loop="false" AutoStart="true">
+  <? } ?>
+
+           <Td align=left valign=top>
+      <!----- 중간내용 main00.swf  ------>
+  
+     <table border=0 width=660 valign=top cellpadding=0 cellspacing=0 style="margin:0px;">
+       <tr><td height=1></td></tr>
+       <tr><td align=center><embed src="img/proa_main_up_binay.swf" width=650 height=200></embed></td></tr>
+       <tr><td height=5></td></tr>
+     </table>
+
+
+     <table border=0 width=660 valign=top cellpadding=0 cellspacing=0>
+       <TR><TD background="img/mmll-1.gif" width=660 height=37></TR>
+       <TR><TD background="img/mmll-2.gif" align=center>
+
+         <table border=0 width=650 valign=middle>
+           <tr><td height=5></td></tr>
+           <tr height=20>
+             <Td align=center width=20%>
+                 <form style='margin:5px'><INPUT TYPE="button" VALUE="명함" style="width:90px;height:30px;border:2px solid lightgrey;background-color:#ffffff;" onClick="window.location='namecard.php?cata=namecard&chu1000=<?=$chu1000?>'"></form>
+             </Td>
+             <Td align=center width=20%>
+                 <form style='margin:5px'><INPUT TYPE="button" VALUE="중국어명함" style="width:90px;height:30px;border:2px solid lightgrey;background-color:#ffffff;" onClick="window.location='namecard_chinese.php?chu1000=<?=$chu1000?>'"></form>
+             </Td>
+             <Td align=center width=20%>
+                 <form style='margin:5px'><INPUT TYPE="button" VALUE="전단지" style="width:90px;height:30px;border:2px solid lightgrey;background-color:#ffffff;" onClick="window.location='jundan.php?cata=jundan&chu1000=<?=$chu1000?>'"></form>
+             </Td>
+             <Td align=center width=20%>
+                 <form style='margin:5px'><INPUT TYPE="button" VALUE="소봉투" style="width:90px;height:30px;border:2px solid lightgrey;background-color:#ffffff;" onClick="window.location='bongtoo_small.php?chu1000=<?=$chu1000?>'"></form>
+             </Td>
+             <Td align=center width=20%>
+                 <form style='margin:5px'><INPUT TYPE="button" VALUE="대봉투" style="width:90px;height:30px;border:2px solid lightgrey;background-color:#ffffff;" onClick="window.location='bongtoo_big.php?chu1000=<?=$chu1000?>'"></form>
+             </Td>
+           <tr height=20>
+             <Td align=center>
+                 <form style='margin:5px'><INPUT TYPE="button" VALUE="스티커" style="width:90px;height:30px;border:2px solid lightgrey;background-color:#ffffff;" onClick="window.location='sticker.php?cata=sticker&chu1000=<?=$chu1000?>'"></form>
+             </Td>
+             <Td align=center>
+                 <form style='margin:5px'><INPUT TYPE="button" VALUE="리플렛" style="width:90px;height:30px;border:2px solid lightgrey;background-color:#ffffff;" onClick="window.location='leaflet.php?chu1000=<?=$chu1000?>'"></form>
+             </Td>
+             <Td align=center>
+                 <form style='margin:5px'><INPUT TYPE="button" VALUE="카다록" style="width:90px;height:30px;border:2px solid lightgrey;background-color:#ffffff;" onClick="window.location='pamphlet.php?chu1000=<?=$chu1000?>'"></form>
+             </Td>
+             <Td align=center>
+                 <form style='margin:5px'><INPUT TYPE="button" VALUE="매직스티커" style="width:90px;height:30px;border:2px solid lightgrey;background-color:#ffffff;" onClick="window.location='magic_sticker.php?chu1000=<?=$chu1000?>'"></form>
+             </Td>
+             <Td align=center>
+                 <form style='margin:5px'><INPUT TYPE="button" VALUE="종이스티커" style="width:90px;height:30px;border:2px solid lightgrey;background-color:#ffffff;" onClick="window.location='magnet.php?chu1000=<?=$chu1000?>'"></form>
+             </Td>
+           </tr>
+           <tr height=20>
+             <Td align=center>
+                 <form style='margin:5px'><INPUT TYPE="button" VALUE="양식지/NCR" style="width:90px;height:30px;border:2px solid lightgrey;background-color:#ffffff;" onClick="window.location='ncr.php?chu1000=<?=$chu1000?>'"></form>
+             </Td>
+             <Td align=center>
+                 <form style='margin:5px'><INPUT TYPE="button" VALUE="현수막" style="width:90px;height:30px;border:2px solid lightgrey;background-color:#ffffff;" onClick="window.location='hyunsoo.php?chu1000=<?=$chu1000?>'"></form>
+             </Td>
+             <Td align=center>
+                 <form style='margin:5px'><INPUT TYPE="button" VALUE="전봇대현수지" style="width:90px;height:30px;border:2px solid lightgrey;background-color:#ffffff;" onClick="window.location='hyunsooji.php?chu1000=<?=$chu1000?>'"></form>
+             </Td>
+           </tr>
+         </table>
+
+       <TR><TD background="img/mmll-3.gif" width=660 height=22>
+       </TD></TR>
+       </table>
+
+<br>
+
+     <table border=0 width=660 valign=top cellpadding=0 cellspacing=0 style="margin:0px">
+       <TR><div><TD background="img/mmsmpgo-1.gif" width=660 height=44></div></TR>
+       <TR><TD background="img/mmsmpgo-2.gif">
+
+           <table border=0 width=655 valign=top cellpadding=0 cellspacing=0 style="margin:0px">
+             <tr>
+               <td>
+                 <br><div style="margin-left:0px"><? include "gallery.php"; ?></div>
+               </TD>
+               <TD valign=top>
+                 <div style="margin-bottom:10px"><? include "main_gongji.php" ; ?></div>
+               </TD>
+            </tr>
+           </table> 
+
+          </TD></TR>
+       <TR><TD background="img/mmsmpgo-3.gif" width=660 height=19></TD></TR>
+       </table>
+
+
+
+<!-- 접수리스트 -->
+<?
+  include "admin/chuli.php";
+
+  if(!$start) $start = 1; 
+
+  // 전체 페이지 구하기 
+  $query = "select count(*) from Go_order_list where 1 ";
+  if($Search_Text){
+     $query .= " and kind_code like '%$Search_Text%' ";
+
+  }
+  $result = mysql_query($query, $connect); 
+  $data = mysql_fetch_array($result);
+  $total = $data[0];
+
+  $query = "select * from Go_member where 1 " ; 
+  $r = mysql_query($query, $connect); 
+  $d = mysql_fetch_array($r);
+
+
+
+   // 접수리스트 한화면에 표시될 페이지수 
+  $pagenum = 15; 
+
+  // 총페이지수 
+  $pages = ceil($total / $pagenum);
+
+  // 시작변수 
+  $s = $pagenum * ($start-1); 
+
+?>
+<br>
+<TABLE align="center" width="650" border=0>
+     <tr>
+        <td colspan="3"><img src="img/main_orderlist_up.gif"></td>
+<!--        <td align="right" colspan="4" valign=bottom><a href="http://www.proa.kr/Gmember/home/Orderlist_open.htm">::더보기::</a></td> --->
+        <td align="right" colspan="4" valign=bottom><img src="img/more.gif" border=0></td>
+     </tr>
+
+     <tr align="center">
+          <td colspan="8" height=2 bgcolor="#40D900"></td>
+   </tr>
+   <tr align="center" height="25">
+	      <td width=""><font color="forestgreen"><b>상호</b></font>	
+        <td width="15%"><font color="forestgreen"><b>제품분류</b></font>	 
+        <td width="30%"><font color="forestgreen"><b>재질/도수</b></font>		
+	      <td width="15%"><font color="forestgreen"><b>수량(건수)</b></font>	
+<!--	      <td width="10%"><b>가격</b>	-->
+	      <td width="15%"><font color="forestgreen"><b>처리</b></font>	
+<!--	      <td width="6%"><font color="forestgreen"><b>주문일</b></font>	-->
+<!--	      <td width="9%"><b>시안</b> //-->
+
+   </tr>
+   <tr>
+     <td colspan=8 height=2 bgcolor="#40D900">
+  </TABLE>
+
+<?
+  $query = "select * from Go_order_list where 1 " ; 
+	if($Search_Text){ 
+     		$query .= " and kind_code like '%$Search_Text%' "; 
+     		$href = "&Search_Text=$Search_Text"; 
+  } 
+  $query .= " order by no desc";  // 여기에 넣는게 맞음
+  $query .= " limit $s, $pagenum"; 
+//  echo $query; 
+  $result = mysql_query($query, $connect); 
+  while($data = mysql_fetch_array($result)){
+
+  // 새글 new 이미지 넣기
+    $regTime = strtotime($data[regdate]) ;
+    $setTime = time() ; # 현재 일자의 time값 계산
+    $kimTime = $setTime - $regTime ;
+
+?> 
+
+<div align="center">
+  <table width="650" align="center" border=0> 
+   <tr height="23" align="center">
+	      <td width="" align=left>&nbsp;&nbsp;<img src="http://bimchi.woweb.net/Gmember/home/img/cago/notice_icon.gif"><?=$data[name]?>
+	         <? if ($kimTime < 186400) { echo "<img src='img/bullet_new.gif'>"  ;} ?>
+	      <td width="15%"><?=$data[kind_code]?>
+	      <td width="30%"><?=$data[paper_code]?>/<?=$data[color_code]?>
+	      <td width="15%"><?=number_format($data[qty_code])?> <? if($data[kind_code] == "NCR" || $data[kind_code] == "간이영수증") {?> 권 <? } else { ?> 매 <? } ?> (<?=$data[product_num]?>건)
+<!--	      <td width="10%"><?=number_format($data[price])?>	      -->
+        <td width="15%"><?=$l[$data[chuli]]?>
+<!--	      <td width="6%"><?=substr($data[regdate],0,10)?>	-->
+   </tr>
+   <tr height="1">
+     <td colspan="8" height="1" background="img/dot.gif"></td>
+  </tr>
+  <tr><td height=4></td></tr>
+   </table>
+
+<?   }  
+    mysql_close($connect);  
+?> 
+
+<!-- // 접수리스트 -->
+
+
+      <!-----// 중간내용  ------>
+           </Td>
+         </tr>
+       </table>    
+    </TD>
+
+<? include_once "footer.php"; ?>

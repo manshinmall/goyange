@@ -1,0 +1,224 @@
+body,table,td { FONT-FAMILY:굴림; font-size:12px; color:#3D3D3D; }
+input { FONT-FAMILY:굴림; font-size:12px; color:#000; }
+textarea { FONT-FAMILY:굴림; font-size:12px; color:gray; }
+
+A:link	{ text-decoration:none; color:#628001; }
+A:visited { text-decoration:none; color:#3D3D3D; }
+A:hover	{ text-decoration:underline;bold; color:green; }
+
+.input_login
+{
+	border: #a6cb4d 1px solid;
+	font-family: verdana; tahoma;
+	font-size: 9pt;
+	background-color:#f5fce2;
+	color: #6a8401; 
+}
+
+.input_white
+{
+	border: #D9E9F8 1px solid;
+	font-family: verdana; tahoma;
+	font-size: 9pt;
+	background-color:#ffffff;
+	color: #6a8401; 
+}
+
+.id_text {font-family:돋움,arial; font-size:11px; color:#628001; padding-top:5}
+.txt a:link { font-size:9pt; color:#000000; text-decoration:none}
+.txt a:visited { font-size:9pt; color:#000000; text-decoration:none}
+.txt a:hover { font-size:9pt; color:#F85E01; text-decoration:none} 
+.txt a:active { font-size:9pt; color:#000000; text-decoration:none}
+
+.txt1 a:link { font-size:9pt; color:#92A853; text-decoration:none}
+.txt1 a:visited { font-size:9pt; color:#92A853; text-decoration:none}
+.txt1 a:hover { font-size:9pt; color:#F85E01; text-decoration:none} 
+.txt1 a:active { font-size:9pt; color:#92A853; text-decoration:none}
+
+.txt2 a:link { font-size:9pt; color:#5183A7; text-decoration:none}
+.txt2 a:visited { font-size:9pt; color:#5183A7; text-decoration:none}
+.txt2 a:hover { font-size:9pt; color:#F85E01; text-decoration:none} 
+.txt2 a:active { font-size:9pt; color:#5183A7; text-decoration:none}
+
+.txt3 a:link { font-size:9pt; color:#818181; text-decoration:none}
+.txt3 a:visited { font-size:9pt; color:#818181; text-decoration:none}
+.txt3 a:hover { font-size:9pt; color:#F85E01; text-decoration:none} 
+.txt3 a:active { font-size:9pt; color:#818181; text-decoration:none}
+
+.txt4 a:link { font-size:9pt; color:#91692D; text-decoration:none}
+.txt4 a:visited { font-size:9pt; color:#91692D; text-decoration:none}
+.txt4 a:hover { font-size:9pt; color:#F85E01; text-decoration:none} 
+.txt4 a:active { font-size:9pt; color:#91692D; text-decoration:none}
+
+.txt5 a:link { font-size:9pt; color:#ffffff; text-decoration:none}
+.txt5 a:visited { font-size:9pt; color:#ffffff; text-decoration:none}
+.txt5 a:hover { font-size:9pt; color:#ffffff; text-decoration:none} 
+.txt5 a:active { font-size:9pt; color:#ffffff; text-decoration:none}
+
+.txt6 a:link { font-size:9pt; color:#70BC01; text-decoration:none}
+.txt6 a:visited { font-size:9pt; color:#70BC01; text-decoration:none}
+.txt6 a:hover { font-size:9pt; color:#F85E01; text-decoration:none} 
+.txt6 a:active { font-size:9pt; color:#70BC01; text-decoration:none}
+
+.txt7 a:link { font-size:9pt; color:#5E8C2E; text-decoration:none}
+.txt7 a:visited { font-size:9pt; color:#5E8C2E; text-decoration:none}
+.txt7 a:hover { font-size:9pt; color:#F85E01; text-decoration:none} 
+.txt7 a:active { font-size:9pt; color:#5E8C2E; text-decoration:none}
+
+.txt8 a:link { font-size:9pt; color:#8B792D; text-decoration:none}
+.txt8 a:visited { font-size:9pt; color:#8B792D; text-decoration:none}
+.txt8 a:hover { font-size:9pt; color:#F85E01; text-decoration:none} 
+.txt8 a:active { font-size:9pt; color:#8B792D; text-decoration:none}
+
+.txt9 a:link { font-size:9pt; color:#5481C5; text-decoration:none}
+.txt9 a:visited { font-size:9pt; color:#5481C5; text-decoration:none}
+.txt9 a:hover { font-size:9pt; color:#F85E01; text-decoration:none} 
+.txt9 a:active { font-size:9pt; color:#5481C5; text-decoration:none}
+
+.txt10 a:link { font-size:9pt; color:#D44619; text-decoration:none}
+.txt10 a:visited { font-size:9pt; color:#D44619; text-decoration:none}
+.txt10 a:hover { font-size:9pt; color:#F85E01; text-decoration:none} 
+.txt10 a:active { font-size:9pt; color:#D44619; text-decoration:none}
+
+.txt11 a:link { font-size:9pt; color:#0F7B01; text-decoration:none}
+.txt11 a:visited { font-size:9pt; color:#0F7B01; text-decoration:none}
+.txt11 a:hover { font-size:9pt; color:#F85E01; text-decoration:none} 
+.txt11 a:active { font-size:9pt; color:#0F7B01; text-decoration:none}
+
+.txt12 a:link { font-size:9pt; color:#A6550E; text-decoration:none}
+.txt12 a:visited { font-size:9pt; color:#A6550E; text-decoration:none}
+.txt12 a:hover { font-size:9pt; color:#F85E01; text-decoration:none} 
+.txt12 a:active { font-size:9pt; color:#A6550E; text-decoration:none}
+
+.txt13 a:link { font-size:9pt; color:#2EA9D4; text-decoration:none}
+.txt13 a:visited { font-size:9pt; color:#2EA9D4; text-decoration:none}
+.txt13 a:hover { font-size:10pt; color:#F85E01; text-decoration:none} 
+.txt13 a:active { font-size:9pt; color:#2EA9D4; text-decoration:none}
+
+.txt14 a:link { font-size:9pt; color:#9E7FFF; text-decoration:none}
+.txt14 a:visited { font-size:9pt; color:#9E7FFF; text-decoration:none}
+.txt14 a:hover { font-size:9pt; color:#F85E01; text-decoration:none} 
+.txt14 a:active { font-size:9pt; color:#9E7FFF; text-decoration:none}
+
+.txt15 a:link { font-size:9pt; color:#5F4D3F; text-decoration:none}
+.txt15 a:visited { font-size:9pt; color:#5F4D3F; text-decoration:none}
+.txt15 a:hover { font-size:9pt; color:#F85E01; text-decoration:none} 
+.txt15 a:active { font-size:9pt; color:#5F4D3F; text-decoration:none}
+
+.txt16 a:link { font-size:9pt; color:#3D3D3D; line-height:140%; text-decoration:none}
+.txt16 a:visited { font-size:9pt; color:#3D3D3D; line-height:140%; text-decoration:none}
+.txt16 a:hover { font-size:9pt; color:#CC326C; line-height:140%; text-decoration:none} 
+.txt16 a:active { font-size:9pt; color:#3D3D3D; line-height:140%; text-decoration:none}
+
+.txt17 a:link { font-size:9pt; color:#800031; line-height:140%; text-decoration:none}
+.txt17 a:visited { font-size:9pt; color:#800031; line-height:140%; text-decoration:none}
+.txt17 a:hover { font-size:9pt; color:#000000; line-height:140%; text-decoration:none} 
+.txt17 a:active { font-size:9pt; color:#800031; line-height:140%; text-decoration:none}
+
+
+
+
+.a { font:11px; color:ACABAB;}
+.a1 { font:7pt; color:ACABAB;}
+.a2 { font:8pt; color:7D7D7D; Line-height:140%;}
+.a3 { letter-spacing:-1px;}
+.a4 { letter-spacing:-2px; color:666666;}
+.a5 { letter-spacing:-1px; color:8B8B8A;}
+.b { font:Arial 12px; color:666666;}
+.c { Line-height:160%;}
+.d { font:9pt Arial,sans-serif; color:#000000;}
+.e { line-height:140%;}
+.ee { line-height:200%;}
+.eee { line-height:140%; letter-spacing:-1px;}
+
+.bold1 { font:bold italic 12pt Arial,sans-serif; color:#009802; }
+.bold2 { font:bold 9pt Arial,sans-serif; color:#000000; }
+
+.box1 { font-size: 9pt; color:#191919; border-style:solid; border-color:D2D2D2; border-width:1px; }
+.box3 { border-style:solid; border-color:C7D6E1; border-width:1px; }
+.box01 { border-style:solid; border-color:A4A4A4; border-width:1px; }
+.box02 { border-style:solid; border-color:ffffff; border-width:0px; }
+
+.box {font-size: 9pt; color:#797979; border:1 solid #ededed;}
+
+.box2 {font-size: 9pt; color:#191919; border:1 solid #ededed;}
+
+.red {font-color:red;}
+
+
+.am:link     {font-family: "굴림"; font-size: 9pt; 	color: #454545;	text-decoration: none; line-height:21px ;}
+.am:active   {font-family: "굴림"; font-size: 9pt; 	color: #454545;	text-decoration: none; line-height:21px ;}
+.am:visited  {font-family: "굴림"; font-size: 9pt; 	color: #454545;	text-decoration: none; line-height:21px ;}
+.am:hover    {font-family: "굴림"; font-size: 11pt; 	color: #dd0000;	text-decoration: none; font-weight:bold; line-height:21px ;}
+
+
+/* 게시판관련 */
+.boardtop_blue {font-size:12px;color:#4C81BD;line-height:30px;font-weight:bold;text-align: center;background-image:  url("/img/bar_bg.gif");}
+.boardtop_orange {font-size:12px;color:#C89321;line-height:30px;font-weight:bold;text-align: center;background-image:  url("/img/bar_bg.gif");}
+.boardtop_green {font-size:12px;color:#7C9755;line-height:30px;font-weight:bold;text-align: center;background-image:  url("/img/bar_bg_green.gif");}
+.boardtop_purple {font-size:12px;color:#4B72C2;line-height:30px;font-weight:bold;text-align: center;background-image:  url("/img/bar_bg_purple.gif");}
+.boardtop_purple_s {font-size:12px;color:#4B72C2;line-height:22px;font-weight:bold;text-align: center;background-image:  url("http://img.imtel.com/www/myimtel/bar_bg_s.gif");}
+.listTit_news_over	{padding:0px 10px; font-size:12px; color:#1E72D1; cursor:hand;}
+.pageNum_active {font-weight:bold; font-size:11px; color:#CD2B00; background-color:transparent; padding:3 8 0 8;}
+.pageNum_normal {font-weight:normal; font-size:11px; color:#666666; background-color:transparent; padding:3 8 0 8;}
+.pageNum_over	{font-weight:normal; font-size:11px; color:#000000; background-color:#EBEBEB; cursor:hand; padding:3 8 0 8;}
+.pageNum_bar	{width:1px; background:#eaeaea}
+
+
+
+/* 기본텍스트색상 CSS */
+.black {font-size:12px; color:#000000; line-height:130%;}
+.black_s {font-size:11px; color:#000000; line-height:130%;}
+.blackbold {font-size:12px; color:#000000; font-weight:bold; line-height:130%;}
+.blackbold_s {font-family:돋움; font-size:11px; color:#000000; line-height:130%; font-weight:bold; letter-spacing:-0.1em;}
+.blackbold_b {font-size:13px; color:#000000; line-height:130%; font-weight:bold;}
+.gray {font-size:12px; color:#666666; line-height:130%;}
+	a.gray:link { font-size:12px; color:#666666; text-decoration: none }
+	a.gray:visited { font-size:12px; color:#666666; text-decoration: none }
+	a.gray:active { font-size:12px; color:#666666; text-decoration: none }
+	a.gray:hover { font-size:12px; color:#2479BE; text-decoration:underline;}
+.graybold {	font-size:12px;color:#666666;line-height:130%;font-weight: bold}
+.graybold_s {	font-size:11px;color:#666666;line-height:130%;font-weight: bold;  letter-spacing:-0.1em;}
+.white {	font-size:12px;color:#FFFFFF;line-height:130%;}
+.white_s {	font-size:11px;color:#FFFFFF;line-height:130%;}
+.whitebold {	font-size:12px;color:#FFFFFF;line-height:130%;font-weight: bold}
+.lightgray_s {font-family:돋움; font-size:11px; color:#C2C2C2; line-height:130%;}
+.gray_s {font-family:돋움; font-size:11px; color:#666666; line-height:130%;}
+.redbold {font-size:12px;  color:#D1380E; line-height:130%; font-weight:bold;}
+.redbold_s {font-size:11px; font-family:돋움;  color:#D1380E; line-height:130%; font-weight:bold;}
+.redbold_b {font-size:13px; color:#B32248; line-height:130%; font-weight:bold;}
+.blue {font-size:12px; color:#4C81BD; line-height:130%;}
+.bluebold {font-size:12px; color:#4C81BD; line-height:130%; font-weight:bold;}
+	a.bluebold:link { color:#4C81BD; text-decoration: none }
+	a.bluebold:visited { color:#4C81BD; text-decoration: none }
+	a.bluebold:active { color:#4C81BD; text-decoration: none }
+	a.bluebold:hover { color:#4C81BD; text-decoration:underline;}
+.bluebold_s {font-family:돋움; font-size:12px; color:#2479BE; line-height:130%; font-weight:bold;}
+.bluebold_b {font-size:13px; color:#4C81BD; line-height:130%; font-weight:bold;}
+.green {font-size:12px; color:#7C9755; line-height:130%;}
+.greenbold {font-size:12px; color:#7C9755; line-height:130%; font-weight:bold;}
+.greenbold_s {font-family:돋움; font-size:11px; color:#7C9755; line-height:130%; font-weight:bold;}
+.orange {font-size:12px; color:#ED6501; line-height:130%;}
+.orange_s {font-family:돋움; font-size:11px; color:#ED6501; line-height:130%;}
+.brown_s {font-family:돋움; font-size:11px; color:#CF7450; line-height:130%;}
+.orangebold {font-size:12px; color:#ED6501; line-height:130%; font-weight:bold;}
+.orangebold_s {font-family:돋움; font-size:11px; color:#ED6501; line-height:130%; font-weight:bold;}
+.gyellow {font-size:12px; color:#C89321; line-height:130%;}
+.gyellow_s {font-family:돋움; font-size:12px; color:#C89321; line-height:130%;}
+.gyellowbold {font-size:12px; color:#C89321; line-height:130%; font-weight:bold;}
+.gyellowbold_s {font-family:돋움; font-size:11px; color:#C89321; line-height:130%; font-weight:bold;}
+.pink {font-size:12px; color:#CC7285; line-height:130%;}
+.pink_s {font-family:돋움; font-size:12px; color:#CC7285; line-height:130%;}
+.pinkbold {font-size:12px; color:#CC7285; line-height:130%; font-weight:bold;}
+.pinkbold_s {font-family:돋움; font-size:11px; color:#CC7285; line-height:130%; font-weight:bold;}
+.purple {font-size:12px; color:#4B72C2; line-height:130%;}
+.purple_s {font-family:돋움; font-size:12px; color:#4B72C2; line-height:130%;}
+.purplebold {font-size:12px; color:#4B72C2; line-height:130%; font-weight:bold;}
+.purplebold_s {font-family:돋움; font-size:11px; color:#4B72C2; line-height:130%; font-weight:bold;}
+
+
+/* 박스관련 CSS */
+.box_line_gray {padding:3 3 3 3; border:1px solid #CFCFCF; font-size:12px}
+.box_line_bold {border: 2px solid #BCCFEE;background-color: #EFF5FF; padding: 10px;font-size:12px; color: #154F9D;}
+.shop_box_bg {background-image:  url("http://img.imtel.com/www/include/box2.gif");padding: 0px 12px;font-size:12px; font-family:굴림;color:#7A7A7A;}
+.select {font-size:12px; background-color: #FFFFFF; color: #858585; }
