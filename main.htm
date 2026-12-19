@@ -1,62 +1,108 @@
 <? $modern_main = true; include "_modern_head.php"; ?>
+<?php require_once __DIR__ . '/sample_grid.php'; ?>
 
-<div class="m-sec-title">
-  <h2>인쇄물 주문하기</h2>
-  <p>각 항목을 누르면 견적과 주문 화면으로 이동합니다.</p>
-</div>
-<div class="m-grid m-grid-cats">
-  <a href="namecard.php?cata=namecard&chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/namecard.jpg" alt="명함"></span><span class="m-cat-name">명함</span></a>
-  <a href="namecard_chinese.php?cata=namecard_chinese&chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/namecard_chinese.jpg" alt="중국어 명함"></span><span class="m-cat-name">중국어 명함</span></a>
-  <a href="jundan.php?cata=jundan&chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/jundan.jpg" alt="전단지"></span><span class="m-cat-name">전단지</span></a>
-  <a href="bongtoo_small.php?chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/bongtoo_small.jpg" alt="소봉투"></span><span class="m-cat-name">소봉투</span></a>
-  <a href="bongtoo_big.php?chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/bongtoo_big.jpg" alt="대봉투"></span><span class="m-cat-name">대봉투</span></a>
-  <a href="coupon.php?chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/coupon.jpg" alt="상품권/쿠폰"></span><span class="m-cat-name">상품권 / 쿠폰</span></a>
-  <a href="sticker.php?cata=sticker&chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/sticker.jpg" alt="스티커"></span><span class="m-cat-name">스티커</span></a>
-  <a href="leaflet.php?chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/leaflet.jpg" alt="리플렛"></span><span class="m-cat-name">리플렛</span></a>
-  <a href="pamphlet.php?chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/pamphlet.jpg" alt="카다록"></span><span class="m-cat-name">카다록</span></a>
-  <a href="magic_sticker.php?chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/magic_sticker.jpg" alt="매직스티커"></span><span class="m-cat-name">매직스티커</span></a>
-  <a href="magnet.php?chu1000=<?=$site?>&cata=magnet"><span class="m-cat-img"><img src="img/modern-real/magnet.jpg" alt="자석스티커"></span><span class="m-cat-name">자석스티커</span></a>
-  <a href="ncr.php?chu1000=<?=$site?>&cata=ncr"><span class="m-cat-img"><img src="img/modern-real/ncr.jpg" alt="양식지/NCR"></span><span class="m-cat-name">양식지 / NCR</span></a>
-  <a href="hyunsoo.php?chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/hyunsoo.jpg" alt="현수막"></span><span class="m-cat-name">현수막</span></a>
-  <a href="hyunsooji.php?chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/hyunsooji.jpg" alt="전봇대현수지"></span><span class="m-cat-name">전봇대 현수지</span></a>
-  <a href="bongtoo_hakwon.php?chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/bongtoo_hakwon.jpg" alt="학원회비봉투"></span><span class="m-cat-name">학원 회비봉투</span></a>
-  <a class="featured" href="note.php?chu1000=<?=$site?>&cata=note"><span class="m-cat-img"><img src="img/modern-real/note.jpg" alt="학원홍보노트"></span><span class="m-cat-name">학원 홍보노트</span><span class="m-cat-badge">추천</span></a>
-  <a class="featured" href="shouce.php?cata=shouce&chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/shouce.jpg" alt="홍보용 수첩"></span><span class="m-cat-name">홍보용 수첩</span><span class="m-cat-badge">추천</span></a>
-  <a class="featured" href="springnote.php?cata=springnote&chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/springnote.jpg" alt="스프링노트"></span><span class="m-cat-name">스프링노트</span><span class="m-cat-badge">추천</span></a>
-  <a href="shouce_member.php?cata=shouce_member&chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/shouce_member.jpg" alt="회원수첩"></span><span class="m-cat-name">회원수첩</span></a>
-  <a href="gift.php?chu1000=<?=$site?>&cata=postit"><span class="m-cat-img"><img src="img/modern-real/postit.jpg" alt="포스트잇"></span><span class="m-cat-name">포스트잇</span></a>
-  <a href="gift.php?cata=calendar&chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/calendar.jpg" alt="달력"></span><span class="m-cat-name">달력</span></a>
-  <a href="holder.php?chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/holder.jpg" alt="홀더화일"></span><span class="m-cat-name">홀더화일</span></a>
-  <a href="sketchbook.php?cata=sketchbook&chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/sketchbook.jpg" alt="스케치북"></span><span class="m-cat-name">스케치북</span></a>
-  <a href="gift.php?cata=banner&chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/banner.jpg" alt="배너(거치대)"></span><span class="m-cat-name">배너 (거치대)</span></a>
-  <a href="gift.php?cata=tissue&chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/tissue.jpg" alt="홍보용 물티슈"></span><span class="m-cat-name">홍보용 물티슈</span></a>
-</div>
+<section class="m-sec">
+  <div class="m-sec-head">
+    <div>
+      <p class="m-sec-kicker">ORDER ONLINE</p>
+      <h2>인쇄물 주문하기</h2>
+      <p class="m-sec-sub">각 항목을 누르면 견적과 주문 화면으로 이동합니다.</p>
+    </div>
+    <a class="m-sec-more" href="sitemap.php<?=$c?>">전체 품목 보기 →</a>
+  </div>
+  <div class="m-grid m-grid-cats">
+    <a href="namecard.php?cata=namecard&chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/namecard.jpg" alt="명함"></span><span class="m-cat-name">명함</span></a>
+    <a href="namecard_chinese.php?cata=namecard_chinese&chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/namecard_chinese.jpg" alt="중국어 명함"></span><span class="m-cat-name">중국어 명함</span></a>
+    <a href="jundan.php?cata=jundan&chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/jundan.jpg" alt="전단지"></span><span class="m-cat-name">전단지</span></a>
+    <a href="bongtoo_small.php?chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/bongtoo_small.jpg" alt="소봉투"></span><span class="m-cat-name">소봉투</span></a>
+    <a href="bongtoo_big.php?chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/bongtoo_big.jpg" alt="대봉투"></span><span class="m-cat-name">대봉투</span></a>
+    <a href="coupon.php?chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/coupon.jpg" alt="상품권/쿠폰"></span><span class="m-cat-name">상품권 / 쿠폰</span></a>
+    <a href="sticker.php?cata=sticker&chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/sticker.jpg" alt="스티커"></span><span class="m-cat-name">스티커</span></a>
+    <a href="leaflet.php?chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/leaflet.jpg" alt="리플렛"></span><span class="m-cat-name">리플렛</span></a>
+    <a href="pamphlet.php?chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/pamphlet.jpg" alt="카다록"></span><span class="m-cat-name">카다록</span></a>
+    <a href="magic_sticker.php?chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/magic_sticker.jpg" alt="매직스티커"></span><span class="m-cat-name">매직스티커</span></a>
+    <a href="magnet.php?chu1000=<?=$site?>&cata=magnet"><span class="m-cat-img"><img src="img/modern-real/magnet.jpg" alt="자석스티커"></span><span class="m-cat-name">자석스티커</span></a>
+    <a href="ncr.php?chu1000=<?=$site?>&cata=ncr"><span class="m-cat-img"><img src="img/modern-real/ncr.jpg" alt="양식지/NCR"></span><span class="m-cat-name">양식지 / NCR</span></a>
+    <a href="hyunsoo.php?chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/hyunsoo.jpg" alt="현수막"></span><span class="m-cat-name">현수막</span></a>
+    <a href="hyunsooji.php?chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/hyunsooji.jpg" alt="전봇대현수지"></span><span class="m-cat-name">전봇대 현수지</span></a>
+    <a href="bongtoo_hakwon.php?chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/bongtoo_hakwon.jpg" alt="학원회비봉투"></span><span class="m-cat-name">학원 회비봉투</span></a>
+    <a class="featured" href="note.php?chu1000=<?=$site?>&cata=note"><span class="m-cat-img"><img src="img/modern-real/note.jpg" alt="학원홍보노트"></span><span class="m-cat-name">학원 홍보노트</span><span class="m-cat-badge">추천</span></a>
+    <a class="featured" href="shouce.php?cata=shouce&chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/shouce.jpg" alt="홍보용 수첩"></span><span class="m-cat-name">홍보용 수첩</span><span class="m-cat-badge">추천</span></a>
+    <a class="featured" href="springnote.php?cata=springnote&chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/springnote.jpg" alt="스프링노트"></span><span class="m-cat-name">스프링노트</span><span class="m-cat-badge">추천</span></a>
+    <a href="shouce_member.php?cata=shouce_member&chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/shouce_member.jpg" alt="회원수첩"></span><span class="m-cat-name">회원수첩</span></a>
+    <a href="gift.php?chu1000=<?=$site?>&cata=postit"><span class="m-cat-img"><img src="img/modern-real/postit.jpg" alt="포스트잇"></span><span class="m-cat-name">포스트잇</span></a>
+    <a href="gift.php?cata=calendar&chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/calendar.jpg" alt="달력"></span><span class="m-cat-name">달력</span></a>
+    <a href="holder.php?chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/holder.jpg" alt="홀더화일"></span><span class="m-cat-name">홀더화일</span></a>
+    <a href="sketchbook.php?cata=sketchbook&chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/sketchbook.jpg" alt="스케치북"></span><span class="m-cat-name">스케치북</span></a>
+    <a href="gift.php?cata=banner&chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/banner.jpg" alt="배너(거치대)"></span><span class="m-cat-name">배너 (거치대)</span></a>
+    <a href="gift.php?cata=tissue&chu1000=<?=$site?>"><span class="m-cat-img"><img src="img/modern-real/tissue.jpg" alt="홍보용 물티슈"></span><span class="m-cat-name">홍보용 물티슈</span></a>
+  </div>
+</section>
+
+<section class="m-quick">
+  <a href="gongji_list.php<?=$c?>"><span class="m-quick-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span><strong>공지사항</strong><small>새 소식 확인</small></a>
+  <a href="faq.php<?=$c?>"><span class="m-quick-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.7 2.2c-.8.5-1.2 1-1.2 1.8"/><path d="M12 17h.01"/></svg></span><strong>자주묻는질문</strong><small>주문 전 확인</small></a>
+  <a href="estimate_list.php<?=$c?>"><span class="m-quick-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><strong>견적문의</strong><small>빠른 상담</small></a>
+  <a href="sample.php<?=$c?>"><span class="m-quick-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span><strong>샘플보기</strong><small>제작 사례</small></a>
+  <a href="myorderlist.php<?=$c?>"><span class="m-quick-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-1 13H6L5 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg></span><strong>주문조회</strong><small>내 주문 확인</small></a>
+  <a href="cscenter.php<?=$c?>"><span class="m-quick-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12a7 7 0 0 1 14 0"/><path d="M4 13h3v5H5a1 1 0 0 1-1-1v-4zM17 13h3v4a1 1 0 0 1-1 1h-2v-5z"/><path d="M17 18a3 3 0 0 1-3 2h-2"/></svg></span><strong>고객센터</strong><small>이용 안내</small></a>
+</section>
+
+<section class="m-sec">
+  <div class="m-sec-head">
+    <div>
+      <p class="m-sec-kicker">BEST ITEMS</p>
+      <h2>많이 찾는 추천 홍보물</h2>
+    </div>
+    <a class="m-sec-more" href="sitemap.php<?=$c?>">전체 보기 →</a>
+  </div>
+  <div class="m-promos">
+    <a class="m-promo" href="note.php?chu1000=<?=$site?>&cata=note">
+      <span class="m-promo-img"><img src="img/modern-real/note.jpg" alt="학원 홍보노트"><span class="m-promo-tag">추천</span></span>
+      <span class="m-promo-txt"><strong>학원 홍보노트</strong><small>학원 운영에 꼭 필요한 홍보용 노트</small></span>
+    </a>
+    <a class="m-promo" href="shouce.php?cata=shouce&chu1000=<?=$site?>">
+      <span class="m-promo-img"><img src="img/modern-real/shouce.jpg" alt="홍보용 수첩"><span class="m-promo-tag">추천</span></span>
+      <span class="m-promo-txt"><strong>홍보용 수첩</strong><small>기업 · 학원 홍보에 효과적인 수첩</small></span>
+    </a>
+    <a class="m-promo" href="gift.php?cata=buchae&chu1000=<?=$site?>">
+      <span class="m-promo-img"><img src="img/modern-real/postit.jpg" alt="포스트잇 · 부채"><span class="m-promo-tag">시즌</span></span>
+      <span class="m-promo-txt"><strong>포스트잇 · 부채</strong><small>부담 없이 나눠주는 판촉물</small></span>
+    </a>
+    <a class="m-promo" href="gift.php?cata=tissue&chu1000=<?=$site?>">
+      <span class="m-promo-img"><img src="img/modern-real/tissue.jpg" alt="홍보용 물티슈"><span class="m-promo-tag">인기</span></span>
+      <span class="m-promo-txt"><strong>홍보용 물티슈</strong><small>누구나 반기는 실용적인 홍보물</small></span>
+    </a>
+  </div>
+</section>
 
 <div class="m-mailbar">
-  <div><span class="m-mail-label">주문접수 / 문의메일</span></div>
+  <div>
+    <p class="m-mail-kicker">주문접수 · 문의메일</p>
+    <p class="m-mail-label">디자인 시안과 주문 내용을 메일로 보내주시면 빠르게 도와드립니다.</p>
+  </div>
   <div class="email"><?=$site_order_email?></div>
-</div>
-
-<div class="m-strip">
-  <a href="./note.php?chu1000=<?=$site?>&cata=note"><img src="img/proa_main_smallbanner_01.gif" alt="홍보용노트"></a>
-  <a href="./shouce.php?cata=shouce&chu1000=<?=$site?>"><img src="img/proa_main_smallbanner_02.gif" alt="홍보용수첩"></a>
-  <a href="./gift.php?cata=buchae&chu1000=<?=$site?>"><img src="img/proa_main_smallbanner_03.gif" alt="부채"></a>
-  <a href="./gift.php?cata=tissue&chu1000=<?=$site?>"><img src="img/proa_main_smallbanner_04.gif" alt="물티슈"></a>
 </div>
 
 <div class="m-two">
   <div class="m-panel">
-    <h3>전단지 샘플보기</h3>
-    <div><? include "gallery.php"; ?></div>
+    <h3>전단지 샘플보기 <a href="sample_all.php<?=$c?>">더보기</a></h3>
+    <div class="m-panel-body">
+<?
+  $q_sample = "select * from Go_sample where cata='jundan' order by no desc limit 8";
+  $r_sample = mysql_query($q_sample, $connect);
+  sample_gallery_render($r_sample, array('class' => 'm-samples-4', 'more' => ''));
+?>
+    </div>
   </div>
   <div class="m-panel">
-    <h3>공지사항 <a href="gongji_list.php">더보기</a></h3>
-    <div><? include "main_gongji.php"; ?></div>
+    <h3>공지사항 <a href="gongji_list.php<?=$c?>">더보기</a></h3>
+    <div class="m-panel-body"><? include "main_gongji.php"; ?></div>
   </div>
 </div>
 
 <div class="m-panel m-order">
-  <h3>최근 주문 내역</h3>
+  <h3>최근 주문 내역 <a href="myorderlist.php<?=$c?>">주문조회</a></h3>
 <?
   if(!$start) $start = 1;
   $query = "select count(*) from Go_order_list where 1 ";
@@ -94,7 +140,7 @@
       <td><?=$drow['kind_code']?></td>
       <td><?=$drow['paper_code']?>/<?=$drow['color_code']?></td>
       <td><?=number_format($drow['qty_code'])?> <? if($drow['kind_code'] == "NCR" || $drow['kind_code'] == "간이영수증" || $drow['kind_code'] == "팜플렛" || $drow['kind_code'] == "노트") {?>권<? } else { ?>매<? } ?> (<?=$drow['product_num']?>건)</td>
-      <td><?=$l[$drow['chuli']]?></td>
+      <td><span class="m-status"><?=$l[$drow['chuli']]?></span></td>
     </tr>
 <? }
   mysql_close($connect);
