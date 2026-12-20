@@ -28,7 +28,7 @@ function product_banner_data() {
       'en' => 'PREMIUM NAMECARD', 'title' => '고품격명함',
       'lead' => '일반명함보다 가로가 긴 고품격형 명함',
       'points' => array('고품격명함 90mm × 50mm', '코팅지: 구김·찢어짐·때가 적어 홍보용으로 인기', '비코팅지: 글씨와 인장을 찍을 수 있는 재질'),
-      'img' => 'img/modern-real/namecard_banner_premium.jpg?v=3', 'big' => true, 'theme' => 'red',
+      'img' => 'img/modern-real/namecard_banner_premium.jpg?v=4', 'big' => true, 'theme' => 'red',
       'mat' => array('name' => '스노우화이트지 250g · 코팅 / 비코팅', 'desc' => '차분한 무광 광택으로 잘 찢어지지 않으며, 도장과 필기를 원할 경우 비코팅으로 주문하시면 됩니다.'),
     ),
     'main_namecard_huilale.gif' => array(
