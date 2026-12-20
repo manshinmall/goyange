@@ -222,7 +222,7 @@ function togglePw(id, btn) {
       <input type="checkbox" id="privacy_agreed" name="privacy_agreed" value="1">
       <label for="privacy_agreed" style="margin:0; font-weight:400;">[필수] 개인정보 수집·이용에 동의합니다.</label>
     </div>
-    <div class="full m-est-actions">
+    <div class="full m-est-actions" style="justify-content:center;">
       <button type="submit" class="m-est-go">가입하기</button>
     </div>
   </form>
