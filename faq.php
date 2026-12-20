@@ -36,7 +36,7 @@
           <td align="center"><img src="img/cscenter_banner_printmong.gif"></td>
 <?}else{?>
           <td align="center">
-            <div style="border:1px solid #dbe3ef; border-radius:12px; background:#fff; padding:24px 32px; display:inline-flex; align-items:center; gap:28px; box-shadow:0 4px 12px rgba(10,31,78,.05);">
+            <div style="border:1px solid #dbe3ef; border-radius:12px; background:#fff; padding:24px 32px; display:flex; width:100%; align-items:center; justify-content:space-between; gap:20px; box-shadow:0 4px 12px rgba(10,31,78,.05);">
               <div style="display:flex; align-items:center; gap:12px;">
                 <span style="font-size:32px;">📞</span>
                 <div>
