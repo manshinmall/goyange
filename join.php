@@ -22,8 +22,11 @@
  $chu1000_e = mysql_real_escape_string($chu1000);
  $pw_hash = mysql_real_escape_string(password_hash($pw1, PASSWORD_DEFAULT));
  $last_login = '';
- $query = "insert into Go_member(addr, addr2, tel, hp, member_id, pw1, pw2, name, email, quiz, point, last_login, chu1000, regdate, ip) 
-           values('$addr_e','$addr2_e','$tel_e','$hp_e','$member_id_e','$pw_hash','','$name_e','$email_e','','$point','$last_login','$chu1000_e','$regdate','$REMOTE_ADDR' ) ";
+ $agreed_at = date("Y-m-d H:i:s");
+ $terms = isset($_POST['terms_agreed']) ? 1 : 0;
+ $privacy = isset($_POST['privacy_agreed']) ? 1 : 0;
+ $query = "insert into Go_member(addr, addr2, tel, hp, member_id, pw1, pw2, name, email, quiz, point, last_login, chu1000, regdate, ip, terms_agreed, privacy_agreed, agreed_at, email_verified) 
+           values('$addr_e','$addr2_e','$tel_e','$hp_e','$member_id_e','$pw_hash','','$name_e','$email_e','','$point','$last_login','$chu1000_e','$regdate','$REMOTE_ADDR','$terms','$privacy','$agreed_at',0 ) ";
  $result = mysql_query($query) or die(mysql_error());
 
 $_to = "smoney@paran.com,bimchi@nate.com";
@@ -113,6 +116,14 @@ function validate() {
   document.memberForm.addr.value = "";
   document.memberForm.addr.focus();
   return false;
+ } else if (!document.memberForm.terms_agreed.checked) {
+  alert ("이용약관에 동의해 주세요.");
+  document.memberForm.terms_agreed.focus();
+  return false;
+ } else if (!document.memberForm.privacy_agreed.checked) {
+  alert ("개인정보 수집·이용에 동의해 주세요.");
+  document.memberForm.privacy_agreed.focus();
+  return false;
  } else {
 
   document.memberForm.submit();
@@ -122,6 +133,12 @@ function validate() {
 function idCheckClick() {
   var ChkURL='idcheck.php<?=$c?>';
   window.open(ChkURL,'idChk','width=460,height=360');
+}
+function togglePw(id, btn) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  if (el.type === 'password') { el.type = 'text'; btn.textContent = '숨김'; }
+  else { el.type = 'password'; btn.textContent = '보기'; }
 }
 </script>
 
@@ -133,6 +150,7 @@ function idCheckClick() {
   <div class="m-crumb"><a href="main.htm<?=$c?>">HOME</a> &gt; 회원가입</div>
 </div>
 
+<div class="m-join">
 <div class="m-panel-box">
   <h3>회원정보 입력</h3>
   <form class="m-est" name="memberForm" action="" method="post" onsubmit="return validate();">
@@ -146,11 +164,14 @@ function idCheckClick() {
       </div>
     </div>
 
-    <div>
+    <div class="full">
       <label for="join-pw1">비밀번호</label>
-      <input id="join-pw1" class="input_login" type="password" name="pw1" size="12">
+      <div class="m-pw-wrap">
+        <input id="join-pw1" class="input_login" type="password" name="pw1" size="12" style="padding-right:46px;">
+        <button type="button" class="m-pw-toggle" onclick="togglePw('join-pw1',this)">보기</button>
+      </div>
     </div>
-    <div>
+    <div class="full">
       <label for="join-pw2">비밀번호 재입력</label>
       <input id="join-pw2" class="input_login" type="password" name="pw2" size="12">
     </div>
@@ -193,15 +214,24 @@ function idCheckClick() {
       <input type="hidden" name="point" value="500">
     </div>
 
+    <div class="full m-consent">
+      <input type="checkbox" id="terms_agreed" name="terms_agreed" value="1">
+      <label for="terms_agreed" style="margin:0; font-weight:400;">[필수] 이용약관에 동의합니다.</label>
+    </div>
+    <div class="full m-consent">
+      <input type="checkbox" id="privacy_agreed" name="privacy_agreed" value="1">
+      <label for="privacy_agreed" style="margin:0; font-weight:400;">[필수] 개인정보 수집·이용에 동의합니다.</label>
+    </div>
     <div class="full m-est-actions">
       <button type="submit" class="m-est-go">가입하기</button>
     </div>
   </form>
 </div>
+</div>
 
 <div class="m-panel-box">
   <h3>고양이인쇄 홈페이지 이용약관</h3>
-  <ul style="margin:0; padding-left:18px; line-height:1.9; color:var(--muted); font-size:13px;">
+  <ul style="margin:0; padding-left:18px; line-height:1.9; color:var(--muted); font-size:12.5px; max-height:180px; overflow:auto;">
     <li>본 홈페이지에 게시된 모든 이미지의 저작권은 본사 또는 본사가 사용권을 득한 것이므로 무단 사용을 금함.</li>
     <li>위 회원가입란에 기입하신 정보는 개인정보보호정책 규정에 따라 철저히 보호됨.</li>
     <li>디자인선수금에 대한 환불은 디자인작업에 들어간 경우 실비인 관계로 환불이 불가능함.</li>

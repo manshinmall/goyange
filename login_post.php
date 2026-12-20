@@ -54,7 +54,8 @@ session_cache_expire('180');
    $ip = mysql_real_escape_string($REMOTE_ADDR);
    $query = "update Go_member set 
              last_login = '$last_login',
-             ip = '$ip'
+             ip = '$ip',
+             login_count = login_count + 1
              where member_id = '$member_id_e' "; 
    mysql_query($query, $connect); 
 
