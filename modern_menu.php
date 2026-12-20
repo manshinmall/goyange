@@ -27,7 +27,6 @@ $m_groups = array(
       array('자석스티커', 'magnet.php?cata=magnet'),
       array('소봉투', 'bongtoo_small.php'),
       array('대봉투', 'bongtoo_big.php'),
-      array('학원 회비봉투', 'bongtoo_hakwon.php'),
       array('양식지 / NCR', 'ncr.php?cata=ncr'),
       array('떡메모지', 'memoji.php?cata=memoji'),
       array('상품권 / 쿠폰', 'coupon.php'),
@@ -91,7 +90,6 @@ $m_gnb = array(
   array('name' => '봉투', 'href' => 'bongtoo_small.php', 'sub' => array(
     array('소봉투', 'bongtoo_small.php'),
     array('대봉투', 'bongtoo_big.php'),
-    array('학원 회비봉투', 'bongtoo_hakwon.php'),
   )),
   array('name' => '양식지 / NCR', 'href' => 'ncr.php?cata=ncr', 'sub' => array(
     array('양식지 / NCR', 'ncr.php?cata=ncr'),

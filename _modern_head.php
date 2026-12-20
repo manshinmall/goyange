@@ -208,7 +208,6 @@ function na_preload_img(){}
       <a href="poster.php?chu1000=<?=$site?>">포스터</a>
       <a href="bongtoo_small.php?chu1000=<?=$site?>">소봉투</a>
       <a href="bongtoo_big.php?chu1000=<?=$site?>">대봉투</a>
-      <a href="bongtoo_hakwon.php?chu1000=<?=$site?>">(학원)회비봉투</a>
       <a href="sticker.php?cata=sticker&chu1000=<?=$site?>">스티커</a>
       <a href="ncr.php?cata=ncr&chu1000=<?=$site?>">영수증(NCR)</a>
       <a href="memoji.php?cata=memoji&chu1000=<?=$site?>">떡메모지</a>
