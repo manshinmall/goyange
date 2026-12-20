@@ -570,10 +570,10 @@ input[type="image"] { cursor: pointer; border-radius: 6px; }
 .m-pb-photo .m-pb-shot.is-cream img { filter: saturate(.42) brightness(1.16) contrast(.96); }
 .m-pb-photo .m-pb-shot.is-silver img { filter: saturate(.6) contrast(1.02) brightness(.98); }
 .m-pb-photo .m-pb-art { display: flex; flex-direction: column; align-items: stretch; }
-/* Wide banner image (e.g. sticker sample) - show only the sticker photo on the right */
-.m-pb-wide { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); }
-.m-pb-wide .m-pb-shot { aspect-ratio: 420 / 154; height: auto; padding: 0; overflow: hidden; background: #fff; border-radius: 18px; }
-.m-pb-wide .m-pb-shot img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; object-position: 85% center; border-radius: 0 !important; }
+/* Wide banner image (cropped sticker photo, no Korean text) */
+.m-pb-wide { grid-template-columns: minmax(0, 1fr) minmax(0, 360px); }
+.m-pb-wide .m-pb-shot { aspect-ratio: auto; height: auto; padding: 12px; overflow: visible; background: #fff; border-radius: 18px; }
+.m-pb-wide .m-pb-shot img { width: 100%; height: auto; max-width: none; max-height: 220px; object-fit: contain; border-radius: 8px !important; }
 .m-pb-mat { display: block; margin-top: 12px; padding: 11px 14px 12px; border-radius: 14px; text-align: left; background: rgba(255, 255, 255, .97); box-shadow: 0 12px 26px rgba(0, 0, 0, .2); }
 .m-pb-mat-k { display: inline-block; margin-bottom: 5px; padding: 2px 8px; border-radius: 999px; background: #e8f0ff; color: #0a2a6b; font-size: 10px; font-weight: 800; letter-spacing: .12em; }
 .m-pb-mat strong { display: block; font-size: 15px; font-weight: 800; line-height: 1.3; letter-spacing: -.02em; color: #0a2a6b; }
