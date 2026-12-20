@@ -291,7 +291,7 @@ function product_banner_data() {
       'en' => 'STICKER', 'title' => '사각형스티커',
       'lead' => '다양한 크기의 사각형 스티커',
       'points' => array('다양한 크기로 제작'),
-      'img' => 'img/modern-real/sticker.jpg',
+      'img' => 'img/sticker_sagak.gif', 'big' => true, 'wide' => true,
     ),
     'sticker_tayuan.gif' => array(
       'en' => 'STICKER', 'title' => '타원형스티커',
@@ -395,7 +395,8 @@ function product_banner($key, $compat = '') {
   $mat = isset($b['mat']) ? $b['mat'] : null;
   $matcls = isset($b['matcls']) ? ' ' . $b['matcls'] : '';
   $theme = isset($b['theme']) ? $b['theme'] : '';
-  $cls = 'm-pb' . (($mat !== null || !empty($b['big'])) ? ' m-pb-photo' : '') . ($theme !== '' ? ' m-pb-' . $theme : '');
+  $wide = !empty($b['wide']);
+  $cls = 'm-pb' . (($mat !== null || !empty($b['big'])) ? ' m-pb-photo' : '') . ($wide ? ' m-pb-wide' : '') . ($theme !== '' ? ' m-pb-' . $theme : '');
   $out  = '<section class="' . $cls . '" aria-label="' . $title . ' 안내">';
   $out .= '<div class="m-pb-copy">';
   $out .= '<p class="m-pb-en">' . $en . '</p>';
