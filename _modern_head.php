@@ -40,7 +40,7 @@ session_register("chu1000");
  <link rel="icon" type="image/png" href="img/modern/logo-cat.png">
  <link rel="stylesheet" href="css.css">
  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
- <link rel="stylesheet" href="modern.css?v=20261220-coupon1">
+ <link rel="stylesheet" href="modern.css?v=20261220-logo">
  <script defer src="modern.js?v=20261219-order"></script>
 <script src="flash.js"></script>
  <script src="editor/wysiwyg.js"></script>
@@ -79,8 +79,7 @@ function na_preload_img(){}
 <? } else if($site == "hunminprint"){ ?>
         <img src="img/top_logo_hunminprint.gif" width="170" height="78" alt="훈민인쇄">
 <? } else { ?>
-        <img src="img/modern/logo-cat.png" width="52" height="56" alt="고양이인쇄소 고양이 로고">
-        <span class="m-logo-txt"><strong>고양이인쇄소</strong><small>인쇄의 모든 것 · GOYANG PRINT</small></span>
+        <img class="m-logo-lockup" src="img/modern/logo-lockup.png" width="205" height="58" alt="고양이인쇄소 · 인쇄의 모든 것 GOYANGE PRINT">
 <? } ?>
       </a>
       <div class="m-head-info">
