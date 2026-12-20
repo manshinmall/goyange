@@ -261,61 +261,61 @@ function product_banner_data() {
       'en' => 'STICKER', 'title' => '반원스티커',
       'lead' => '반원 모양으로 재단된 스티커',
       'points' => array('반원 모양으로 재단', '라벨용 · 사무용 · 상품 패키지용으로 활용', '코팅 시 잘 구겨지지 않고 때가 묻지 않음'),
-      'img' => 'img/sticker_banyuan_sticker.png', 'big' => true, 'wide' => true, 'compat' => 'img/sticker_banyuan.gif',
+      'img' => 'img/modern-real/sticker.jpg',
     ),
     'sticker_flower.gif' => array(
       'en' => 'STICKER', 'title' => '꽃모양스티커',
       'lead' => '꽃잎 모양으로 재단된 스티커',
       'points' => array('꽃잎 모양으로 재단', '라벨용 · 사무용 · 상품 패키지용으로 활용', '코팅 시 잘 구겨지지 않고 때가 묻지 않음'),
-      'img' => 'img/sticker_flower_sticker.png', 'big' => true, 'wide' => true, 'compat' => 'img/sticker_flower.gif',
+      'img' => 'img/modern-real/sticker.jpg',
     ),
     'sticker_heart.gif' => array(
       'en' => 'STICKER', 'title' => '하트형스티커',
       'lead' => '하트 모양으로 재단된 스티커',
       'points' => array('하트 모양으로 재단', '라벨용 · 사무용 · 상품 패키지용으로 활용', '코팅 시 잘 구겨지지 않고 때가 묻지 않음'),
-      'img' => 'img/sticker_heart_sticker.png', 'big' => true, 'wide' => true, 'compat' => 'img/sticker_heart.gif',
+      'img' => 'img/modern-real/sticker.jpg',
     ),
     'sticker_round.gif' => array(
       'en' => 'STICKER', 'title' => '귀돌이스티커',
       'lead' => '귀퉁이 부분이 둥글게 재단된 스티커',
       'points' => array('귀퉁이 부분이 둥글게 재단', '라벨용 · 사무용 · 상품 패키지용으로 활용', '코팅 시 잘 구겨지지 않고 때가 묻지 않음'),
-      'img' => 'img/sticker_round_sticker.png', 'big' => true, 'wide' => true, 'compat' => 'img/sticker_round.gif',
+      'img' => 'img/modern-real/sticker.jpg',
     ),
     'sticker_star.gif' => array(
       'en' => 'STICKER', 'title' => '별모양스티커',
       'lead' => '별 모양으로 재단된 스티커',
       'points' => array('별 모양으로 재단', '라벨용 · 사무용 · 상품 패키지용으로 활용', '코팅 시 잘 구겨지지 않고 때가 묻지 않음'),
-      'img' => 'img/sticker_star_sticker.png', 'big' => true, 'wide' => true, 'compat' => 'img/sticker_star.gif',
+      'img' => 'img/modern-real/sticker.jpg',
     ),
     'sticker_sagak.gif' => array(
       'en' => 'STICKER', 'title' => '사각형스티커',
       'lead' => '다양한 크기의 사각형 스티커',
       'points' => array('다양한 크기로 제작'),
-      'img' => 'img/sticker_sagak_sticker.png', 'big' => true, 'wide' => true, 'compat' => 'img/sticker_sagak.gif',
+      'img' => 'img/modern-real/sticker.jpg',
     ),
     'sticker_tayuan.gif' => array(
       'en' => 'STICKER', 'title' => '타원형스티커',
       'lead' => '다양한 크기의 타원형 스티커',
       'points' => array('다양한 크기로 제작'),
-      'img' => 'img/sticker_tayuan_sticker.png', 'big' => true, 'wide' => true, 'compat' => 'img/sticker_tayuan.gif',
+      'img' => 'img/modern-real/sticker.jpg',
     ),
     'sticker_yuan.gif' => array(
       'en' => 'STICKER', 'title' => '원형스티커',
       'lead' => '다양한 크기의 원형 스티커',
       'points' => array('다양한 크기로 제작'),
-      'img' => 'img/sticker_yuan_sticker.png', 'big' => true, 'wide' => true, 'compat' => 'img/sticker_yuan.gif',
+      'img' => 'img/modern-real/sticker.jpg',
     ),
     'sticker_parking.gif' => array(
       'en' => 'PARKING STICKER', 'title' => '주차스티커',
       'lead' => '차량 주차 안내에 쓰는 투명 스티커',
       'points' => array('모양 사각형 · 원형 · 타원형', '앞면 투명 데드롱 · 뒷면 백색 후지', '접수 마감 월요일 / 출고일 수요일'),
-      'img' => 'img/sticker_parking_sticker.png', 'big' => true, 'wide' => true, 'compat' => 'img/sticker_parking.gif',
+      'img' => 'img/modern-real/sticker.jpg',
     ),
     'sticker_touming.gif' => array(
       'en' => 'CLEAR STICKER', 'title' => '투명스티커',
       'lead' => '내부가 비쳐 보이는 투명 데드롱 스티커',
       'points' => array('내부가 보이는 투명 재질', '생활용품 · 모니터 등에 주로 사용', '광고용품 · 사은품 부착용으로 적합', '접착력이 뛰어난 데드롱지 사용'),
-      'img' => 'img/sticker_touming_sticker.png', 'big' => true, 'wide' => true, 'compat' => 'img/sticker_touming.gif',
+      'img' => 'img/modern-real/sticker.jpg',
     ),
     'gift_calendar' => array(
       'en' => 'CALENDAR', 'title' => '달력 (캘린더)',
@@ -395,8 +395,7 @@ function product_banner($key, $compat = '') {
   $mat = isset($b['mat']) ? $b['mat'] : null;
   $matcls = isset($b['matcls']) ? ' ' . $b['matcls'] : '';
   $theme = isset($b['theme']) ? $b['theme'] : '';
-  $wide = !empty($b['wide']);
-  $cls = 'm-pb' . (($mat !== null || !empty($b['big'])) ? ' m-pb-photo' : '') . ($wide ? ' m-pb-wide' : '') . ($theme !== '' ? ' m-pb-' . $theme : '');
+  $cls = 'm-pb' . (($mat !== null || !empty($b['big'])) ? ' m-pb-photo' : '') . ($theme !== '' ? ' m-pb-' . $theme : '');
   $out  = '<section class="' . $cls . '" aria-label="' . $title . ' 안내">';
   $out .= '<div class="m-pb-copy">';
   $out .= '<p class="m-pb-en">' . $en . '</p>';
