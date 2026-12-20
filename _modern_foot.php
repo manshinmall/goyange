@@ -1,4 +1,4 @@
-<? if(!empty($modern_main)){ ?>
+<? if(!empty($modern_main) || !empty($modern_wide)){ ?>
   </div>
 <? } else { ?>
   </section>
@@ -31,8 +31,7 @@
     </div>
     <div class="m-foot-col m-foot-cs">
       <h4>고객센터</h4>
-      <strong class="m-foot-tel">070-8729-4482</strong>
-      <p class="m-foot-tel2">010-7588-1808</p>
+      <strong class="m-foot-tel">010-7588-1808</strong>
       <p>평일 09:00 ~ 18:00<br>토 · 일 · 공휴일 휴무</p>
       <p class="m-foot-mail">주문접수 / 문의메일<br><a href="mailto:<?=$site_order_email?>"><?=$site_order_email?></a></p>
     </div>
@@ -65,7 +64,7 @@
         <b>디자인실</b> <?=$d1['addr']?> <?=$d1['addr2']?> &nbsp; <b>담당자</b> <?=$d1['name']?> (hp:<?=$d1['hp']?>)<br>
         <b>상호</b> 훈민인쇄 &nbsp; <b>대표</b> : 안경미 / 표용주</p>
 <? } else { ?>
-        <p><b>대표 전화</b> 070-8729-4482 / 010-7588-1808 <b>대표이메일</b> 01075881808@hanmail.net<br>
+        <p><b>대표 전화</b> 010-7588-1808 <b>대표이메일</b> 01075881808@hanmail.net<br>
         <b>공장1</b> 서울특별시 중구 인현동2가 풍전호텔 맞은편 &nbsp; <b>공장2</b> 대구광역시 달서구 송현2동 131-7번지<br>
         <b>디자인실</b> <?=$d1['addr']?> <?=$d1['addr2']?> &nbsp; <b>담당자</b> <?=$d1['name']?> (hp:<?=$d1['hp']?>)<br>
         <b>상호명</b> 고양이기획 &nbsp; <b>사업자 등록번호</b> 514-22-12517 / 대표 : 김정호 &nbsp; <b>사업장 주소</b> 대구시 달서구 송현동 131-7<br>

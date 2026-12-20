@@ -121,13 +121,7 @@ function CheckStrLen(maxlen,field)
 <?// include "sticker_cata.php"; ?>
 
 
-     <table border=0 width=655 valign=top cellpadding=0 cellspacing=0>
-       <TR><TD background="img/up.gif" width=655 height=36></TR>
-       <TR><TD background="img/mu_middle.gif" align=center>
-          <img src="img/proa_main_holder.gif" name="img">
-       <TR><TD background="img/down.gif" width=655 height=14>
-       </TD></TR>
-     </table>
+     <? require_once __DIR__ . "/product_banner.php"; echo product_banner('proa_main_holder.gif'); ?>
 
 <FORM id="product_form" name="product_form" method="post" enctype="multipart/form-data" style='margin:0px'>
             <input type=hidden name=paper_code value='PP'>

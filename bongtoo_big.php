@@ -197,13 +197,7 @@ previous=eventobj
 
 <!--- 내용시작 ------->
 
-     <table border=0 width=655 valign=top cellpadding=0 cellspacing=0>
-       <TR><TD background="img/up.gif" width=655 height=36></TR>
-       <TR><TD background="img/mu_middle.gif" align=center>
-          <img src="img/bongtoo_big.gif" name="img">
-       <TR><TD background="img/down.gif" width=655 height=14>
-       </TD></TR>
-     </table>
+     <? require_once __DIR__ . "/product_banner.php"; echo product_banner('bongtoo_big.gif'); ?>
 
 <FORM id="product_form" name="product_form" method="post" enctype="multipart/form-data" style='margin:0px'>
             <input type=hidden name=product_num value='1'>

@@ -368,7 +368,7 @@ function CheckStrLen(maxlen,field)
                         <td height=20><strong>- 주문접수이메일 : smoney@paran.com</strong> (이메일로 보내주시면 더욱 접수가 빠릅니다.)</td>
                       </tr>
                       <tr>
-                        <td height=20><font color=red>- 기타 재질 및 사양은 문의주시면 바로 견적내어 드립니다. (<b>Tel. 070-8729-4482 | smoney@paran.com</b>)</font></td>
+                        <td height=20><font color=red>- 기타 재질 및 사양은 문의주시면 바로 견적내어 드립니다. (<b>smoney@paran.com</b>)</font></td>
                       </tr>
 <tr><td><table><tr><td><img src="myimg/proa_note_emailbanker.jpg"></table></td></tr>
 </table><br></td></tr>

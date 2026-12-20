@@ -27,7 +27,7 @@
   } else if($cata == 'buchae') {
     $width=150;
     $height=150;
-  } else if($cata == calendar || $cata == 'tissue_gak') {
+  } else if($cata == 'calendar' || $cata == 'tissue_gak') {
     $width=150;
     $height=150;
   } else if($cata == 'postit') {
@@ -97,12 +97,14 @@
   if($cata == "tissue_gak") { $name = '홍보용 각티슈';}
   if($cata == "diary") { $name = '다이어리';}
 ?>
-<?if($cata == "diary"){?><img src="myimg/proa_banner_diary.gif"><?}?>
-<?if($cata == "postit"){?><img src="myimg/proa_banner_postit.gif"><?}?>
-<?if($cata == "invitation"){?><img src="myimg/proa_banner_invitation.gif"><?}?>
-<?if($cata == "tissue"){?><img src="myimg/proa_banner_tissue.gif"><?}?>
-<?if($cata == "buchae"){?><img src="myimg/proa_banner_buchae.gif"><?}?>
-<?if($cata == "calendar"){?><img src="img/calendar_2014.jpg"><?}?>
+<? require_once __DIR__ . "/product_banner.php";
+  $__gift_banner = array(
+    'calendar' => 'gift_calendar', 'postit' => 'gift_postit', 'diary' => 'gift_diary',
+    'tissue' => 'gift_tissue', 'tissue_gak' => 'gift_tissue_gak', 'buchae' => 'gift_buchae',
+    'banner' => 'gift_banner', 'ja' => 'gift_ja', 'invitation' => 'gift_invitation',
+  );
+  if (isset($__gift_banner[$cata])) echo product_banner($__gift_banner[$cata]);
+?>
 
 <p align="center"><!-- 타이틀바 -->
 <table width="630" height="45" border="0" cellpadding="0" cellspacing="0">

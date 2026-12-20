@@ -80,7 +80,7 @@
 <? if($_SESSION[chu1000] == "printmong"){ ?>
                         <td height=20><font color=red>- 가격은 제작수량과 속지구성에 따라 달라지니 문의바랍니다. (<b>Tel. 010-4147-5796 | printmong@daum.net</b>)</font></td>
 <?}else{?>
-                        <td height=20><font color=red>- 가격은 제작수량과 속지구성에 따라 달라지니 문의바랍니다. <br>&nbsp;&nbsp;( Tel. 070-8729-4482 / 010-7588-1808 / 01075881808@daum.net | 카톡아이디: bimchi )</font><br>&nbsp;&nbsp;&nbsp;* 카톡문의주시면 더욱 편리합니다.</td>
+                        <td height=20><font color=red>- 가격은 제작수량과 속지구성에 따라 달라지니 문의바랍니다. <br>&nbsp;&nbsp;( Tel. 010-7588-1808 / 01075881808@daum.net | 카톡아이디: bimchi )</font><br>&nbsp;&nbsp;&nbsp;* 카톡문의주시면 더욱 편리합니다.</td>
 <?}?>
                       </tr>  
                       <tr>

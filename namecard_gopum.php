@@ -121,13 +121,7 @@ function CheckStrLen(maxlen,field)
 
 <? include "namecard_cata.php"; ?>
 
-     <table border=0 width=655 valign=middle cellpadding=0 cellspacing=0>
-       <TR><TD background="img/up.gif" width=655 height=36></TR>
-       <TR><TD background="img/mu_middle.gif" align=center>
-          <img src="img/main_namecard_gopum.gif" name="img">
-       <TR><TD background="img/down.gif" width=655 height=14>
-       </TD></TR>
-     </table>
+     <? require_once __DIR__ . "/product_banner.php"; echo product_banner('main_namecard_gopum.gif'); ?>
 
 <FORM id="product_form" name="product_form" method="post" enctype="multipart/form-data" style='margin:0px'>
             <input type=hidden name=chu1000 value='<?=$chu1000?>'>

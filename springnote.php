@@ -189,13 +189,7 @@ function CheckStrLen(maxlen,field)
 
 <!--- 내용시작 ------->
 
-     <table border=0 width=655 valign=top cellpadding=0 cellspacing=0>
-       <TR><TD background="img/up.gif" width=655 height=36></TR>
-       <TR><TD background="img/mu_middle.gif" align=center>
-          <img src="img/springnote.gif" name="img">
-       <TR><TD background="img/down.gif" width=655 height=14>
-       </TD></TR>
-     </table>
+     <? require_once __DIR__ . "/product_banner.php"; echo product_banner('springnote.gif'); ?>
      
 <FORM id="product_form" name="product_form" method="post" enctype="multipart/form-data" style='margin:0px'>
             <input type=hidden name=product_num value='1'>
@@ -360,7 +354,7 @@ function CheckStrLen(maxlen,field)
 <?} else if($_SESSION['chu1000'] == "hunminprint"){ ?>
                         <td height=20><font color=red>- 기타 재질 및 사양은 문의주시면 바로 견적내어 드립니다. (<b>Tel. 010-9782-2378 | ahn4462@naver.com</b>)</font></td>
 <?}else{?>
-                        <td height=20><font color=red>- 기타 재질 및 사양은 문의주시면 바로 견적내어 드립니다. <br>&nbsp;&nbsp;(<b>Tel. 070-8729-4482 / 010-7588-1808 / 01075881808@daum.net</b>)</font></td>
+                        <td height=20><font color=red>- 기타 재질 및 사양은 문의주시면 바로 견적내어 드립니다. <br>&nbsp;&nbsp;(<b>Tel. 010-7588-1808 / 01075881808@daum.net</b>)</font></td>
 <?}?>
                       </tr>
 <tr><td height=5></td></tr>

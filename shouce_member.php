@@ -139,13 +139,7 @@ function CheckStrLen(maxlen,field)
 
 <!--- 내용시작 ------->
 
-     <table border=0 width=655 valign=top cellpadding=0 cellspacing=0>
-       <TR><TD background="img/up.gif" width=655 height=36></TR>
-       <TR><TD background="img/mu_middle.gif" align=center>
-          <img src="img/shouce_member.gif" name="img">
-       <TR><TD background="img/down.gif" width=655 height=14>
-       </TD></TR>
-     </table>
+     <? require_once __DIR__ . "/product_banner.php"; echo product_banner('shouce_member.gif'); ?>
 
   <TAble border=0 width=600 bordercolor=#fgfgfg cellspacing='0' cellpadding='0'>
     <tr><td align=right colspan=4 height=30><a href="main.htm">메인화면</a> >> <b>주문제작형 수첩(회원수첩/기타수첩)</b></b></td></tr>
@@ -199,7 +193,7 @@ function CheckStrLen(maxlen,field)
 <? if($_SESSION['chu1000'] == "printmong"){ ?>
                         <td height=20><font color=red>- 기타 재질 및 사양은 문의주시면 바로 견적내어 드립니다. (<b>Tel. 010-4147-5796 | printmong@daum.net</b>)</font></td>
 <?}else{?>
-                        <td height=20><font color=red>- 기타 재질 및 사양은 문의주시면 바로 견적내어 드립니다. (<b>Tel. 070-8729-4482 / 010-7588-1808 | 01075881808@daum.net</b>)</font></td>
+                        <td height=20><font color=red>- 기타 재질 및 사양은 문의주시면 바로 견적내어 드립니다. (<b>Tel. 010-7588-1808 | 01075881808@daum.net</b>)</font></td>
 <?}?>
                       </tr>  
 <tr><td height=5></td></tr>

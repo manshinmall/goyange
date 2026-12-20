@@ -23,7 +23,7 @@ session_register("chu1000");
    } else {
      $site = "bimchi";
      $site_name = "고양이인쇄소"; $site_email = "01075881808@daum.net"; $site_order_email = "01075881808@hanmail.net";
-     $site_tel = "070-8729-4482 / 010-7588-1808"; $fav_url = "http://www.goyang-e.com";
+     $site_tel = "010-7588-1808"; $fav_url = "http://www.goyang-e.com";
    }
    $c = "?chu1000=" . urlencode($site);
    include __DIR__ . "/modern_menu.php";
@@ -40,8 +40,9 @@ session_register("chu1000");
  <link rel="icon" type="image/png" href="img/modern/logo-cat.png">
  <link rel="stylesheet" href="css.css">
  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
- <link rel="stylesheet" href="modern.css?v=20261219-samples2">
- <script src="flash.js"></script>
+ <link rel="stylesheet" href="modern.css?v=20261220-coupon1">
+ <script defer src="modern.js?v=20261219-order"></script>
+<script src="flash.js"></script>
  <script src="editor/wysiwyg.js"></script>
  <script>
 function clean_id(){ if(document.login&&document.login.member_id) document.login.member_id.style.backgroundImage=""; }
@@ -191,8 +192,8 @@ function na_preload_img(){}
   </div>
 </section>
 <? } ?>
-<main class="m-wrap" id="m-main">
-<? if($modern_main){ ?>
+<main class="m-wrap<?= !empty($modern_wide) ? ' m-wrap-wide' : '' ?>" id="m-main">
+<? if($modern_main || !empty($modern_wide)){ ?>
   <div class="m-content m-home">
 <? } else { ?>
   <aside class="m-side">

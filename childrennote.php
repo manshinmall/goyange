@@ -18,13 +18,7 @@
 
 <!--- 내용시작 ------->
 
-     <table border=0 width=655 valign=top cellpadding=0 cellspacing=0>
-       <TR><TD background="img/up.gif" width=655 height=36></TR>
-       <TR><TD background="img/mu_middle.gif" align=center>
-          <img src="img/proa_main_childrennote.gif" name="img">
-       <TR><TD background="img/down.gif" width=655 height=14>
-       </TD></TR>
-     </table>
+     <? require_once __DIR__ . "/product_banner.php"; echo product_banner('proa_main_childrennote.gif'); ?>
 
   <TAble border=0 width=600 bordercolor=#fgfgfg cellspacing='0' cellpadding='0'>
     <tr><td align=right colspan=4 height=30><a href="main.htm">메인화면</a> >> <b>원아수첩</b></b></td></tr>
@@ -80,7 +74,7 @@
 <? if($_SESSION['chu1000'] == "printmong"){ ?>
                         <td height=20><font color=red>- 가격은 제작수량과 속지구성에 따라 달라지니 문의바랍니다. (<b>Tel. 010-4147-5796 | printmong@daum.net</b>)</font></td>
 <?}else{?>
-                        <td height=20><font color=red>- 가격은 제작수량과 속지구성에 따라 달라지니 문의바랍니다. <br>&nbsp;&nbsp;( Tel. 070-8729-4482 / 010-7588-1808 / 01075881808@daum.net | 카톡아이디: bimchi )</font><br>&nbsp;&nbsp;&nbsp;* 카톡문의주시면 더욱 편리합니다.</td>
+                        <td height=20><font color=red>- 가격은 제작수량과 속지구성에 따라 달라지니 문의바랍니다. <br>&nbsp;&nbsp;( Tel. 010-7588-1808 / 01075881808@daum.net | 카톡아이디: bimchi )</font><br>&nbsp;&nbsp;&nbsp;* 카톡문의주시면 더욱 편리합니다.</td>
 <?}?>
                       </tr>  
                       <tr>
