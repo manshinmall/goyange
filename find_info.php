@@ -1,142 +1,42 @@
 <? include_once "header.php"; ?>
+<? include_once "lib/ip_block.php"; ?>
 
+<div class="m-shop-head">
+  <div>
+    <h1>비밀번호 찾기</h1>
+    <p>가입 시 입력한 아이디와 이메일로 본인 확인 후 비밀번호를 재설정합니다.</p>
+  </div>
+  <div class="m-crumb"><a href="main.htm<?=$c?>">HOME</a> &gt; 비밀번호 찾기</div>
+</div>
 
-<!---------- 테두리 둥글게 ------------>
-<Script>
-function roundTable(objID) {
-var obj = document.getElementById(objID);
-var Parent, objTmp, Table, TBody, TR, TD;
-var bdcolor, bgcolor, Space;
-var trIDX, tdIDX, MAX;
-var styleWidth, styleHeight;
+<div class="m-panel-box" style="max-width:520px; margin:0 auto;">
+  <h3>본인 확인</h3>
+  <form class="m-est" name="find_info" action="find_info_post.php<?=$c?>" method="post" onsubmit="return validate();">
+    <div class="full">
+      <label for="fi-id">아이디</label>
+      <input id="fi-id" class="input_login" type="text" name="member_id" size="12">
+    </div>
+    <div class="full">
+      <label for="fi-email">이메일</label>
+      <input id="fi-email" class="input_login" type="text" name="email" size="20">
+    </div>
+    <div class="full">
+      <label for="fi-hp">핸드폰 (선택)</label>
+      <input id="fi-hp" class="input_login" type="text" name="hp" size="20" maxlength="13">
+    </div>
+    <div class="full m-est-actions">
+      <button type="submit" class="m-est-go">확인하기</button>
+    </div>
+  </form>
+</div>
 
-// get parent node
-Parent = obj.parentNode;
-objTmp = document.createElement('SPAN');
-Parent.insertBefore(objTmp, obj);
-Parent.removeChild(obj);
-
-// get attribute
-bdcolor = obj.getAttribute('rborder');
-bgcolor = obj.getAttribute('rbgcolor');
-radius = parseInt(obj.getAttribute('radius'));
-if (radius == null || radius < 1) radius = 1;
-else if (radius > 6) radius = 6;
-
-MAX = radius * 2 + 1;
-
-/*
-create table {{
-*/
-Table = document.createElement('TABLE');
-TBody = document.createElement('TBODY');
-
-Table.cellSpacing = 0;
-Table.cellPadding = 0;
-
-for (trIDX=0; trIDX < MAX; trIDX++) {
-TR = document.createElement('TR');
-Space = Math.abs(trIDX - parseInt(radius));
-for (tdIDX=0; tdIDX < MAX; tdIDX++) {
-TD = document.createElement('TD');
-
-styleWidth = '1px'; styleHeight = '1px';
-if (tdIDX == 0 || tdIDX == MAX - 1) styleHeight = null;
-else if (trIDX == 0 || trIDX == MAX - 1) styleWidth = null;
-else if (radius > 2) {
-if (Math.abs(tdIDX - radius) == 1) styleWidth = '2px';
-if (Math.abs(trIDX - radius) == 1) styleHeight = '2px';
+<script>
+function validate() {
+  if (document.find_info.member_id.value == "") { alert("아이디를 입력해 주세요."); document.find_info.member_id.focus(); return false; }
+  if (document.find_info.email.value == "") { alert("이메일을 입력해 주세요."); document.find_info.email.focus(); return false; }
+  return true;
 }
+</script>
 
-if (styleWidth != null) TD.style.width = styleWidth;
-if (styleHeight != null) TD.style.height = styleHeight;
-
-if (Space == tdIDX || Space == MAX - tdIDX - 1) TD.style.backgroundColor = bdcolor;
-else if (tdIDX > Space && Space < MAX - tdIDX - 1) TD.style.backgroundColor = bgcolor;
-
-if (Space == 0 && tdIDX == radius) TD.appendChild(obj);
-TR.appendChild(TD);
-}
-TBody.appendChild(TR);
-}
-
-/*
-}}
-*/
-
-Table.appendChild(TBody);
-
-// insert table and remove original table
-Parent.insertBefore(Table, objTmp);
-}
-</Script>
-<!---------- 테두리 둥글게 끝 ------------>
-
-
-     <Td align=center valign=top>
-
-<!--- 내용시작 ------->
-
-
-<!----- 중간 상단 배너 ------->        
-        <TABLE border=0 bordercolor=black cellspacing="0" cellpadding="0" width="650" border="0">
-          <tr><td height=2></td></tr>
-          <tr>
-            <td background='img/sub_tit_bg.gif' width=650 height=35>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>개인정보조회 - 비밀번호찾기</b></td>
-          </tr>
-          <tr><td height=15></td></tr>
-          <tr><td align=right><img src="img/contents_img01.gif" align=absmiddle> <a href="main.htm">HOME</a> > 개인정보조회</td></tr>
-        </TABLE>
-<!-----// 중간 상단 배너 ---->
-
-
-<br>
-
-<table id="ta2" width="580" border="0" align=center radius="5" rborder="powderblue" rbgcolor="#ffffff">
-          <tr><td height=8></td></tr>
- <tr><td align=center><img src="img/findpw-34.gif"></td></tr>
-          <tr><td height=8></td></tr>
- <tr>
-  <Td valign="top">
-
-
-<FORM name="find_info" action="find_info_post.php" method="post">
-
-<Table border="0" bordercolor="black" width="450" align="center" cellSpacing="3" cellPadding="3" >
- <tr><td align=right colspan=2><a href='find_id.php'><b>아이디찾기</b></a></td></tr>
- <br>
- <tr height="25">
-	<td width=60><li> 아이디
-	<td><input class="input_login" type="text" name="member_id" size="12">
- <tr>
-	<td><li> 이메일
-	<td><input class="input_login" type="text" name="email" size="20">
- <tr>
-	<td><li> 비번확인퀴즈
-	<td><input class="input_login" type="text" name="quiz" size="15" maxlength="13">
-	     ※ 회원가입시 입력한 주민번호뒷 7자리
-</Table> 
-
-
-<br><center><input type="submit" value='조회하기' onclick="return validate();" style="width:110px;height:30px;border:2px solid powderblue;background-color:#ffffff;"></center>
-
-</form>
-
-
-   </Td>
- </TR>
-</table>
-<script>roundTable("ta2");</script>
-
-
-<!---// 내용시작끝 ------->
-
-           </Td>
-         </tr>
-       </table>    
-    </TD>
-
-<?
-    mysql_close($connect);  
-    include_once "footer.php";
-?> 
+<? mysql_close($connect); ?>
+<? include_once "footer.php"; ?>

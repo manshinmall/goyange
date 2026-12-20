@@ -12,8 +12,18 @@
 <? if ($_POST['isPostBack'] == true) {
 
  $regdate = date("Y-m-d H:i:s");
+ $member_id_e = mysql_real_escape_string($member_id);
+ $name_e = mysql_real_escape_string($name);
+ $tel_e = mysql_real_escape_string($tel);
+ $hp_e = mysql_real_escape_string($hp);
+ $email_e = mysql_real_escape_string($email);
+ $addr_e = mysql_real_escape_string($addr);
+ $addr2_e = mysql_real_escape_string($addr2);
+ $chu1000_e = mysql_real_escape_string($chu1000);
+ $pw_hash = mysql_real_escape_string(password_hash($pw1, PASSWORD_DEFAULT));
+ $last_login = '';
  $query = "insert into Go_member(addr, addr2, tel, hp, member_id, pw1, pw2, name, email, quiz, point, last_login, chu1000, regdate, ip) 
-           values('$addr','$addr2','$tel','$hp','$member_id','$pw1','$pw2','$name','$email','$quiz','$point','$last_login','$chu1000','$regdate','$REMOTE_ADDR' ) ";
+           values('$addr_e','$addr2_e','$tel_e','$hp_e','$member_id_e','$pw_hash','','$name_e','$email_e','','$point','$last_login','$chu1000_e','$regdate','$REMOTE_ADDR' ) ";
  $result = mysql_query($query) or die(mysql_error());
 
 $_to = "smoney@paran.com,bimchi@nate.com";
@@ -103,18 +113,15 @@ function validate() {
   document.memberForm.addr.value = "";
   document.memberForm.addr.focus();
   return false;
- } else if (document.memberForm.quiz.value == "") {
-  alert ("비밀번호찾을 때 필요한 퀴즈단어를 입력해주세요.");
-  document.memberForm.quiz.focus();
-  return false;
  } else {
+
   document.memberForm.submit();
  }
 }
 
 function idCheckClick() {
-  var ChkURL='idchk.php<?=$c?>';
-  window.open(ChkURL,'idChk','width=400,height=300');
+  var ChkURL='idcheck.php<?=$c?>';
+  window.open(ChkURL,'idChk','width=460,height=360');
 }
 </script>
 
@@ -171,15 +178,9 @@ function idCheckClick() {
       <label for="join-addr">주소</label>
       <div style="display:flex; gap:8px; margin-bottom:6px;">
         <input id="join-addr" class="input_login" type="text" name="addr" size="50" style="flex:1;">
-        <a href="#" onclick="window.open('findzip.php<?=$c?>','주소검색','width=520, height=500, scrollbars=yes'); return false;" style="white-space:nowrap; padding:0 16px; height:44px; line-height:44px; border:1px solid var(--line); border-radius:8px; background:#fff; text-decoration:none; color:var(--ink);">주소검색</a>
+        <a href="#" onclick="window.open('findzip.php','주소검색','width=520, height=500, scrollbars=yes'); return false;" style="white-space:nowrap; padding:0 16px; height:44px; line-height:44px; border:1px solid var(--line); border-radius:8px; background:#fff; text-decoration:none; color:var(--ink);">주소검색</a>
       </div>
       <input class="input_login" type="text" name="addr2" size="40" placeholder="상세주소">
-    </div>
-
-    <div class="full">
-      <label for="join-quiz">주민번호 뒷 7자리 (비밀번호 찾기용)</label>
-      <input id="join-quiz" class="input_login" type="text" name="quiz" size="15" maxlength="7">
-      <p style="margin:6px 0 0; font-size:12px; color:var(--muted);">※ 비밀번호 찾을 때 필요하니 정확히 입력해 주세요.</p>
     </div>
 
     <div>

@@ -1,150 +1,54 @@
 <? include_once "header.php"; ?>
+<? include_once "lib/ip_block.php"; ?>
 
-
-<!---------- 테두리 둥글게 ------------>
-<Script>
-function roundTable(objID) {
-var obj = document.getElementById(objID);
-var Parent, objTmp, Table, TBody, TR, TD;
-var bdcolor, bgcolor, Space;
-var trIDX, tdIDX, MAX;
-var styleWidth, styleHeight;
-
-// get parent node
-Parent = obj.parentNode;
-objTmp = document.createElement('SPAN');
-Parent.insertBefore(objTmp, obj);
-Parent.removeChild(obj);
-
-// get attribute
-bdcolor = obj.getAttribute('rborder');
-bgcolor = obj.getAttribute('rbgcolor');
-radius = parseInt(obj.getAttribute('radius'));
-if (radius == null || radius < 1) radius = 1;
-else if (radius > 6) radius = 6;
-
-MAX = radius * 2 + 1;
-
-/*
-create table {{
-*/
-Table = document.createElement('TABLE');
-TBody = document.createElement('TBODY');
-
-Table.cellSpacing = 0;
-Table.cellPadding = 0;
-
-for (trIDX=0; trIDX < MAX; trIDX++) {
-TR = document.createElement('TR');
-Space = Math.abs(trIDX - parseInt(radius));
-for (tdIDX=0; tdIDX < MAX; tdIDX++) {
-TD = document.createElement('TD');
-
-styleWidth = '1px'; styleHeight = '1px';
-if (tdIDX == 0 || tdIDX == MAX - 1) styleHeight = null;
-else if (trIDX == 0 || trIDX == MAX - 1) styleWidth = null;
-else if (radius > 2) {
-if (Math.abs(tdIDX - radius) == 1) styleWidth = '2px';
-if (Math.abs(trIDX - radius) == 1) styleHeight = '2px';
-}
-
-if (styleWidth != null) TD.style.width = styleWidth;
-if (styleHeight != null) TD.style.height = styleHeight;
-
-if (Space == tdIDX || Space == MAX - tdIDX - 1) TD.style.backgroundColor = bdcolor;
-else if (tdIDX > Space && Space < MAX - tdIDX - 1) TD.style.backgroundColor = bgcolor;
-
-if (Space == 0 && tdIDX == radius) TD.appendChild(obj);
-TR.appendChild(TD);
-}
-TBody.appendChild(TR);
-}
-
-/*
-}}
-*/
-
-Table.appendChild(TBody);
-
-// insert table and remove original table
-Parent.insertBefore(Table, objTmp);
-}
-</Script>
-<!---------- 테두리 둥글게 끝 ------------>
-
-
-     <Td align=center valign=top>
-
-<!--- 내용시작 ------->
-
-
-<!----- 중간 상단 배너 ------->        
-        <TABLE border=0 bordercolor=black cellspacing="0" cellpadding="0" width="650" border="0">
-          <tr><td height=2></td></tr>
-          <tr>
-            <td background='img/sub_tit_bg.gif' width=650 height=35>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>개인정보조회 - 비밀번호찾기</b></td>
-          </tr>
-          <tr><td height=10></td></tr>
-        </TABLE>
-<!-----// 중간 상단 배너 ---->
-
-
-<br>
-
-<table id="ta2" width="500" border="0" align=center radius="5" rborder="powderblue" rbgcolor="#ffffff">
- <tr>
-  <Td valign="top">
-
-
-<?
- 	$query = "select * from Go_member where email='$email' and member_id='$member_id' and quiz='$quiz' limit 1";
-  $result = mysql_query($query, $connect); 
+<? 
+  $member_id_e = mysql_real_escape_string($member_id);
+  $email_e = mysql_real_escape_string($email);
+  $hp_e = mysql_real_escape_string($hp);
+  $sql = "select * from Go_member where member_id='$member_id_e' and email='$email_e'";
+  if ($hp_e != '') { $sql .= " and hp='$hp_e'"; }
+  $sql .= " limit 1";
+  $result = mysql_query($sql, $connect);
   $data = mysql_fetch_array($result);
 
-	if(!$data[0]) {
+  if(!$data || !$data['member_id']) {
+    $notfound = true;
+  } else {
+    // generate temporary password
+    $chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
+    $tmp = '';
+    for ($i=0; $i<10; $i++) { $tmp .= $chars[random_int(0, strlen($chars)-1)]; }
+    $hash = password_hash($tmp, PASSWORD_DEFAULT);
+    $hash_e = mysql_real_escape_string($hash);
+    mysql_query("update Go_member set pw1='$hash_e', pw2='' where member_id='$member_id_e'", $connect);
+  }
 ?>
- <br><br><center><font size='2'>입력하신 정보에 해당하는 회원이 없거나, 입력이 옳바르지 않습니다.
- <br><br>다시 한번 확인하여 주시기 바랍니다.</font>
- <br><br><form><INPUT TYPE="button" VALUE="뒤로가기" style="width:110px;height:30px;border:2px solid powderblue;background-color:#ffffff;" onClick="window.location='javascript:history.go(-1)'"></form>
- <br>
 
-<? 	} else {  ?>
-     <center>
-     <br>
-     <table width='250' height='35' bgcolor='#ffffff'>
-       <tr>
-         <td align='center'><font size='2'><b><?=$data['name']?></b> 님께서 문의하신 비밀번호입니다.</font></td>
-       </tr>
-     </table>
-     
-     <br>
-     
-     <table>
-       <tr>
-         <td><font size='2'><li> 아 이 디 : 
-         <td> <font color='#666'><?=$data['member_id']?></font>
-       <tr>
-         <td><li> 비밀번호 : 
-         <td><font color='#666'><b><?=$data['pw1']?></b></font></font>
-     </table>
-     <br>
-<p><form><INPUT TYPE="button" VALUE="메인으로" style="width:110px;height:30px;border:2px solid powderblue;background-color:#ffffff;" onClick="window.location.replace('main.htm')"></form></p>
-<?  }  ?>
+<div class="m-shop-head">
+  <div>
+    <h1>비밀번호 재설정</h1>
+    <p>입력하신 정보로 본인 확인 후 임시 비밀번호를 발급합니다.</p>
+  </div>
+  <div class="m-crumb"><a href="main.htm<?=$c?>">HOME</a> &gt; 비밀번호 찾기</div>
+</div>
 
-   </Td>
- </TR>
-</table>
-<script>roundTable("ta2");</script>
+<div class="m-panel-box" style="max-width:520px; margin:0 auto;">
+<? if(!empty($notfound)) { ?>
+  <h3>확인 실패</h3>
+  <p style="color:var(--muted);">입력하신 정보에 해당하는 회원이 없거나, 입력이 올바르지 않습니다. 다시 확인하여 주시기 바랍니다.</p>
+  <div style="margin-top:20px; text-align:center;">
+    <a class="m-btn-outline" href="find_info.php<?=$c?>" style="display:inline-block; padding:12px 28px; border-radius:10px; text-decoration:none;">뒤로가기</a>
+  </div>
+<? } else { ?>
+  <h3>임시 비밀번호 발급</h3>
+  <p style="color:var(--muted);"><b><?=$data['name']?></b> 님의 임시 비밀번호가 발급되었습니다. 아래 비밀번호로 로그인 후 반드시 비밀번호를 변경해 주세요.</p>
+  <div style="margin:20px 0; padding:16px; border-radius:10px; background:var(--soft); text-align:center; font-size:22px; font-weight:800; letter-spacing:2px;"><?=$tmp?></div>
+  <p style="color:var(--muted); font-size:12px;">보안을 위해 이 화면을 벗어나면 임시 비밀번호를 다시 확인할 수 없습니다.</p>
+  <div style="margin-top:20px; text-align:center;">
+    <a class="m-btn-dark" href="login.php<?=$c?>" style="display:inline-block; padding:12px 28px; border-radius:10px; text-decoration:none;">로그인 하러 가기</a>
+  </div>
+<? } ?>
+</div>
 
-
-<!---// 내용시작끝 ------->
-
-           </Td>
-         </tr>
-       </table>    
-    </TD>
-
-<?
-    mysql_close($connect);  
-    include_once "footer.php";
-?> 
+<? mysql_close($connect); ?>
+<? include_once "footer.php"; ?>
