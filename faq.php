@@ -35,7 +35,25 @@
 <? if($_SESSION['chu1000'] == "printmong"){ ?>
           <td align="center"><img src="img/cscenter_banner_printmong.gif"></td>
 <?}else{?>
-          <td align="center"><img src="img/cscenter_banner.gif"></td>
+          <td align="center">
+            <div style="border:1px solid #dbe3ef; border-radius:12px; background:#fff; padding:14px 18px; display:inline-flex; align-items:center; gap:18px; box-shadow:0 4px 12px rgba(10,31,78,.05);">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-size:22px;">📞</span>
+                <div>
+                  <div style="font-size:18px; font-weight:800; color:#0a2f6a;">010-7588-1808</div>
+                  <div style="font-size:12px; color:#6b7280;">궁금하신 내용은 문의주시기 바랍니다.</div>
+                </div>
+              </div>
+              <div style="width:1px; height:40px; background:#e5eaf2;"></div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-size:22px;">✉️</span>
+                <div>
+                  <div style="font-size:16px; font-weight:800; color:#0a3a8a;">smoney@paran.com</div>
+                  <div style="font-size:12px; color:#6b7280;">이메일로 보내주시면 실시간 확인하여 더욱 편리합니다.</div>
+                </div>
+              </div>
+            </div>
+          </td>
 <?}?>
         </tr>
       </table>
@@ -45,16 +63,19 @@
        <tr>
          <td align="center">
 
-<iframe src='http://bimchi.woweb.net/printmall/bbs/board.php?bo_table=goprint_faq'
-                  border='0'
-                  frameBorder='0'
-                  scrolling='auto'
-                  width='650'
-                  height='900'
-                  align='center'
-                  marginheight='0'
-                  marginWidth='0'>
-              </iframe>
+<?
+         $fconnect = dbconn();
+         $fres = mysql_query("SELECT wr_id, wr_subject, wr_content, wr_name, wr_datetime FROM g4_write_goprint_faq ORDER BY wr_id", $fconnect);
+         if ($fres) {
+           while ($frow = mysql_fetch_assoc($fres)) {
+             echo '<div style="border:1px solid #dbe3ef; border-radius:12px; background:#fff; padding:18px 20px; margin-bottom:14px; box-shadow:0 4px 12px rgba(10,31,78,.05);">';
+             echo '<h3 style="margin:0 0 10px; font-size:16px; font-weight:800; color:#0a2f6a;">' . htmlspecialchars($frow['wr_subject'], ENT_QUOTES, 'UTF-8') . '</h3>';
+             echo '<div style="font-size:14px; line-height:1.75; color:#1f2937; white-space:pre-wrap;">' . htmlspecialchars($frow['wr_content'], ENT_QUOTES, 'UTF-8') . '</div>';
+             echo '</div>';
+           }
+         }
+         mysql_close($fconnect);
+        ?>
 
          </td>
        </tr>
