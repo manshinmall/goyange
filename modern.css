@@ -823,3 +823,19 @@ input[type="image"] { cursor: pointer; border-radius: 6px; }
   .m-est-actions { flex-direction: column; align-items: stretch; }
   .m-est .m-est-go { width: 100%; }
 }
+
+/* Promo notebook (shouce) */
+.m-shouce-unit { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 600; color: var(--blue); letter-spacing: 0; }
+.m-shouce-gallery { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
+.m-shouce-shot { display: block; overflow: hidden; aspect-ratio: 3 / 4; border-radius: 12px; border: 1px solid var(--line); background: var(--soft); box-shadow: var(--shadow); }
+.m-shouce-shot img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 0 !important; transition: transform .35s ease; }
+.m-shouce-shot:hover img { transform: scale(1.06); }
+@media (max-width: 1080px) {
+  .m-shouce-gallery { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .m-shouce-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+}
+@media (max-width: 520px) {
+  .m-shouce-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+}
