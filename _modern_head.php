@@ -40,7 +40,7 @@ session_register("chu1000");
  <link rel="icon" type="image/png" href="img/modern/logo-cat.png">
  <link rel="stylesheet" href="css.css">
  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
- <link rel="stylesheet" href="modern.css?v=20261220-login">
+ <link rel="stylesheet" href="modern.css?v=20261221-cat2">
  <script defer src="modern.js?v=20261219-order"></script>
 <script src="flash.js"></script>
  <script src="editor/wysiwyg.js"></script>
@@ -83,11 +83,11 @@ function na_preload_img(){}
 <? } ?>
       </a>
       <div class="m-head-info">
-        <span class="m-head-badge">당일 출고</span>
-        <span class="m-head-info-txt">평일 오전 11:50까지 결제 완료 시 당일 출고</span>
+        <span class="m-head-badge">카카오톡 상담</span>
+        <span class="m-head-info-txt">ID bimchi로 친구 추가 후 문의하세요</span>
       </div>
       <div class="m-head-right">
-        <div class="m-head-tel"><small>고객상담 전화</small><strong><?=$site_tel?></strong></div>
+        <div class="m-head-tel"><small>고객 주문상담 전화</small><strong><?=$site_tel?></strong></div>
         <a class="m-btn-outline" href="estimate_list.php<?=$c?>">견적 문의</a>
         <a class="m-btn-dark" href="namecard.php?cata=namecard&chu1000=<?=$site?>">명함 주문</a>
       </div>
@@ -177,7 +177,7 @@ function na_preload_img(){}
         <a class="m-btn-ghost" href="sample.php<?=$c?>">샘플 보기</a>
       </div>
       <ul class="m-hero-stats">
-        <li><strong>당일 출고</strong><span>평일 오전 11:50까지 결제</span></li>
+        <li><strong>카카오톡 상담</strong><span>ID bimchi 친구 추가</span></li>
         <li><strong>30+ 품목</strong><span>명함 · 전단 · 노트 · 판촉물</span></li>
         <li><strong>1:1 상담</strong><span><?=$site_tel?></span></li>
       </ul>

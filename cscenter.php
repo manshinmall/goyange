@@ -73,7 +73,9 @@
        <tr>
          <td align="center">
 
-<div class="m-panel-box"><h3>간편 견적 문의</h3><FORM class="m-est" name=frm action='estimate_post.php?cata=kim' method='post' onsubmit="return kim();">
+<div class="m-panel-box"><h3>간편 견적 문의</h3><? include __DIR__ . "/kakao_notice.php"; ?>
+
+<FORM class="m-est" name=frm action='estimate_post.php?cata=kim' method='post' onsubmit="return kim();">
 
 <p style="margin-left:40px;" align=left><img src="img/estimate-text.gif"></p>
 <TABLE border=0 cellpadding=0 cellspacing=0 align="center" width="500" style="margin:0 0 0 0" >

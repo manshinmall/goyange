@@ -113,6 +113,8 @@ imgwin.document.close();
      $enlargeimgsize = "150";  
   }
 ?>
+<? include __DIR__ . "/kakao_notice.php"; ?>
+
 <form name='product_form' action="./postit_post.php" method="post">
    <input type='hidden' name='kind_code' value='<?=$data['pum']?>'>
    <input type='hidden' name='cata' value='postit'>

@@ -120,7 +120,10 @@ function CheckStrLen(maxlen,field)
 
 <? include "namecard_cata.php"; ?>
 
+<style>.m-pb-mat{display:none !important;}</style>
      <? require_once __DIR__ . "/product_banner.php"; echo product_banner('main_namecard_starsilver.gif'); ?>
+
+<? include __DIR__ . "/kakao_notice.php"; ?>
 
 <FORM id="product_form" name="product_form" method="post" enctype="multipart/form-data" style='margin:0px'>
             <input type=hidden name=chu1000 value='<?=$chu1000?>'>
@@ -144,9 +147,28 @@ function CheckStrLen(maxlen,field)
       	    		<option value="골드">골드색상(금색)</option>
 <script>
  function chImg(){
-  if(document.product_form.paper_code.value == "실버") {document.images.img.src = "img/main_namecard_starsilver.gif" ; }
-  else if(document.product_form.paper_code.value == "골드") {document.images.img.src = "img/main_namecard_stargold.gif" ; }
-  else if(document.product_form.paper_code.value == "화이트") {document.images.img.src = "img/main_namecard_starwhite.gif" ; }
+  var v = document.product_form.paper_code.value;
+  var src = "img/modern-real/namecard_banner_starwhite.jpg?v=3";
+  var nm = "스타드림 화이트 240g";
+  var ds = "순백의 진주빛 펄 · 반짝이는 화이트 광택";
+  if(v == "실버"){
+    src = "img/modern-real/namecard_banner_starsilver.jpg?v=2";
+    nm = "스타드림 실버 240g";
+    ds = "세련된 은빛 펄 · 눈부신 메탈릭 광택";
+  }
+  else if(v == "골드"){
+    src = "img/modern-real/namecard_banner_stargold.jpg?v=2";
+    nm = "스타드림 골드 240g";
+    ds = "화려한 금빛 펄 · 눈부신 광택";
+  }
+  var imgs = document.querySelectorAll('.m-pb-shot img');
+  for(var i=0;i<imgs.length;i++){ imgs[i].src = src; }
+  var compat = document.getElementsByName('img')[0];
+  if(compat){ compat.src = src; }
+  var nEl = document.querySelector('.m-pb-mat strong');
+  if(nEl){ nEl.textContent = nm; }
+  var dEl = document.querySelector('.m-pb-mat-d');
+  if(dEl){ dEl.textContent = ds; }
   }
 </script>
 						  </select>

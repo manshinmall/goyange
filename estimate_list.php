@@ -63,7 +63,9 @@
     <span class="m-est-badge">빠른 답변</span>
   </div>
 
-  <form class="m-est" name="frm" action="estimate_post.php?cata=kim" method="post" onsubmit="return kim();">
+  <? include __DIR__ . "/kakao_notice.php"; ?>
+
+<form class="m-est" name="frm" action="estimate_post.php?cata=kim" method="post" onsubmit="return kim();">
     <div>
       <label for="est-name">성함 (또는 업체명)</label>
       <input id="est-name" class="input_login" type="text" name="name" placeholder="예: 홍길동 / 고양이학원">

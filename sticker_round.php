@@ -119,6 +119,8 @@ function CheckStrLen(maxlen,field)
 
      <? require_once __DIR__ . "/product_banner.php"; echo product_banner('sticker_round.gif'); ?>
      
+<? include __DIR__ . "/kakao_notice.php"; ?>
+
 <FORM id="product_form" name="product_form" method="post" enctype="multipart/form-data" style='margin:0px'>
             <input type=hidden name=paper_code value='90아트'>
             <input type=hidden name=product_num value='1'>

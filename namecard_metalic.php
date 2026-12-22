@@ -123,6 +123,8 @@ function CheckStrLen(maxlen,field)
 
      <? require_once __DIR__ . "/product_banner.php"; echo product_banner('main_namecard_metalicsilver.gif'); ?>
 
+<? include __DIR__ . "/kakao_notice.php"; ?>
+
 <FORM id="product_form" name="product_form" method="post" enctype="multipart/form-data" style='margin:0px'>
             <input type=hidden name=chu1000 value='<?=$chu1000?>'>
 

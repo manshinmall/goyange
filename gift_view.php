@@ -166,6 +166,8 @@ imgwin.document.close();
 
 <br>
 
+<? include __DIR__ . "/kakao_notice.php"; ?>
+
 <FORM id="product_form" name="product_form" method="post" enctype="multipart/form-data" style='margin:0px'>
 <?if($cata == 'calendar'){?>
   <input type=hidden name=kind_code value='<?=$data['pum']?>'>

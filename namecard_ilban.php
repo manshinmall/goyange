@@ -124,6 +124,8 @@ function CheckStrLen(maxlen,field)
 
      <? require_once __DIR__ . "/product_banner.php"; echo product_banner('main_namecard_ilban.gif'); ?>
 
+<? include __DIR__ . "/kakao_notice.php"; ?>
+
 <FORM id="product_form" name="product_form" method="post" enctype="multipart/form-data" style='margin:0px'>
             <input type=hidden name=chu1000 value='<?=$chu1000?>'>
 
@@ -314,28 +316,19 @@ if($_SESSION['chu1000'] == "printmong"){
    $eemail = "01075881808@daum.net";
 }
 ?>
-              <table border=0 valign=top cellpadding=0 cellspacing=0 width=632>
-                 <tr>
-                     <td background="img/sms_b_box01.gif" width=632 height=11 valign=top align=center>
-                 </tr>
-                 <tr>
-                     <TD background="img/sms_b_box02.gif" width=632 valign=top>
-&nbsp;&nbsp;&nbsp;&nbsp; <img src="img/help.gif"><br><br><font color="gray">
-&nbsp;&nbsp;&nbsp;&nbsp; <img src="img/01.gif" align=absmiddle> 디자인의뢰는 '디자인편집의뢰'를 말하며, 로고가 들어갈 경우 로고원본(일러스트파일 또는 이미지파일)을 <br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 보내주셔야 합니다. <br><br>
-&nbsp;&nbsp;&nbsp;&nbsp; <img src="img/02.gif" align=absmiddle> 로고제작의뢰 시 5만원의 제작비용이 청구되며, 생각하시는 기본형태를 보내주시면 1만원에 로고편집비만 <br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 보내주셔야 합니다. <br><br>
-&nbsp;&nbsp;&nbsp;&nbsp; <img src="img/03.gif" align=absmiddle> 라운딩,형압,엠보싱,별색 등 후가공을 원하실 경우 문의주시기 바랍니다.<br><br>
-&nbsp;&nbsp;&nbsp;&nbsp; <img src="img/04.gif" align=absmiddle> 일반명함,고품격명함,휘라레,누보지명함의 경우 익일출고되며, 나머지는 하루 더 소요됩니다. <br><br>
-&nbsp;&nbsp;&nbsp;&nbsp; <img src="img/05.gif" align=absmiddle> 배송비는 착불원칙입니다. <br><br>
-&nbsp;&nbsp;&nbsp;&nbsp; <img src="img/06.gif" align=absmiddle> 주문이 번거우실 경우 이메일(<?=$eemail?>)로 파일첨부해서 보내주셔도 바로 주문접수됩니다. <br><br>
-                       </font>
-                     </TD>
-                 </tr>
-                 <tr>
-                     <td background="img/sms_b_box03.gif" width=632 height=12 valign=top align=center>
-                 </tr>
-              </table>
+              <div style="width:90%; max-width:90%; margin:30px auto 24px; border:1px solid #e3e8ef; border-radius:14px; overflow:hidden; background:#fff; box-shadow:0 3px 14px rgba(31,78,121,0.10); text-align:left;">
+                <div style="display:flex; align-items:center; gap:8px; background:linear-gradient(135deg,#2f7fd1,#4aa3e8); padding:11px 20px; color:#fff; font-size:16px; font-weight:700; letter-spacing:-0.3px;">
+                  <span style="font-size:17px;">📋</span> 주문 도움설명
+                </div>
+                <ol style="margin:0; padding:12px 20px; list-style:none; font-size:13px; line-height:1.6; color:#3d4652;">
+                  <li style="display:flex; gap:10px; padding:8px 0; border-bottom:1px dashed #eef1f5;"><span style="flex:0 0 20px; height:20px; line-height:20px; text-align:center; border-radius:50%; background:#2f7fd1; color:#fff; font-size:11px; font-weight:700;">1</span><span>디자인의뢰는 '디자인편집의뢰'를 말하며, 로고가 들어갈 경우 로고원본(일러스트파일 또는 이미지파일)을 보내주셔야 합니다.</span></li>
+                  <li style="display:flex; gap:10px; padding:8px 0; border-bottom:1px dashed #eef1f5;"><span style="flex:0 0 20px; height:20px; line-height:20px; text-align:center; border-radius:50%; background:#2f7fd1; color:#fff; font-size:11px; font-weight:700;">2</span><span>로고제작의뢰 시 5만원의 제작비용이 청구되며, 생각하시는 기본형태를 보내주시면 1만원에 로고편집비만 보내주셔야 합니다.</span></li>
+                  <li style="display:flex; gap:10px; padding:8px 0; border-bottom:1px dashed #eef1f5;"><span style="flex:0 0 20px; height:20px; line-height:20px; text-align:center; border-radius:50%; background:#2f7fd1; color:#fff; font-size:11px; font-weight:700;">3</span><span>라운딩, 형압, 엠보싱, 별색 등 후가공을 원하실 경우 문의주시기 바랍니다.</span></li>
+                  <li style="display:flex; gap:10px; padding:8px 0; border-bottom:1px dashed #eef1f5;"><span style="flex:0 0 20px; height:20px; line-height:20px; text-align:center; border-radius:50%; background:#2f7fd1; color:#fff; font-size:11px; font-weight:700;">4</span><span>일반명함, 고품격명함, 휘라레, 누보지명함의 경우 익일출고되며, 나머지는 하루 더 소요됩니다.</span></li>
+                  <li style="display:flex; gap:10px; padding:8px 0; border-bottom:1px dashed #eef1f5;"><span style="flex:0 0 20px; height:20px; line-height:20px; text-align:center; border-radius:50%; background:#2f7fd1; color:#fff; font-size:11px; font-weight:700;">5</span><span>배송비는 착불원칙입니다.</span></li>
+                  <li style="display:flex; gap:10px; padding:8px 0;"><span style="flex:0 0 20px; height:20px; line-height:20px; text-align:center; border-radius:50%; background:#2f7fd1; color:#fff; font-size:11px; font-weight:700;">6</span><span>주문이 번거우실 경우 이메일(<b style="color:#2f7fd1;"><?=$eemail?></b>)로 파일첨부해서 보내주셔도 바로 주문접수됩니다.</span></li>
+                </ol>
+              </div>
 <!---------// 도움설명글 ------------>
 
 

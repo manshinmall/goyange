@@ -11,10 +11,16 @@ function sample_cata_label($cata) {
 }
 
 function sample_card($data, $opts = array()) {
-  $local = sample_local_src($data);
+  $local = sample_local_src($data, 'upfile', isset($opts['idx']) ? $opts['idx'] : null);
   $no = isset($data['no']) ? (int)$data['no'] : 0;
-  $pum = htmlspecialchars(isset($data['pum']) ? trim($data['pum']) : '', ENT_QUOTES, 'UTF-8');
   $cata = isset($data['cata']) ? $data['cata'] : '';
+  $pum_raw = isset($data['pum']) ? trim($data['pum']) : '';
+  if ($cata === 'namecard') {
+    $mi = isset($opts['idx']) ? $opts['idx'] : (isset($data['no']) ? (int)$data['no'] : 0);
+    $mat = sample_namecard_material($mi, 0);
+    $pum_raw = $mat['name'];
+  }
+  $pum = htmlspecialchars($pum_raw, ENT_QUOTES, 'UTF-8');
   $href = isset($opts['href']) ? $opts['href'] : ('sample_view.php?no=' . $no);
   $label = sample_cata_label($cata);
   $more = isset($opts['more']) ? $opts['more'] : '자세히 보기 →';
@@ -51,8 +57,12 @@ function sample_gallery_render($result, $opts = array()) {
   $cls = 'm-samples';
   if (!empty($opts['class'])) $cls .= ' ' . $opts['class'];
   echo '<div class="' . $cls . '">';
+  $i = 0;
   foreach ($rows as $row) {
-    sample_card($row, $opts);
+    $op = $opts;
+    $op['idx'] = $i;
+    sample_card($row, $op);
+    $i++;
   }
   echo '</div>';
 }

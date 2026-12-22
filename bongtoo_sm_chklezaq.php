@@ -118,6 +118,8 @@ function CheckStrLen(maxlen,field)
 
 <br>
 
+<? include __DIR__ . "/kakao_notice.php"; ?>
+
 <FORM id="product_form" name="product_form" method="post" enctype="multipart/form-data">
             <input type=hidden name=chu1000 value='<?=$chu1000?>'>
 
