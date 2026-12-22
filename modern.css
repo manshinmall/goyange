@@ -839,3 +839,12 @@ input[type="image"] { cursor: pointer; border-radius: 6px; }
 @media (max-width: 520px) {
   .m-shouce-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 }
+
+/* Promo notebook hero size fix */
+.m-shouce .m-note-hero { grid-template-columns: minmax(0, 1.5fr) minmax(0, .5fr); padding: 14px 22px; }
+.m-shouce .m-note-hero-shot { max-width: 210px; justify-self: end; padding: 5px; }
+.m-shouce .m-note-shot { aspect-ratio: 3 / 4; }
+@media (max-width: 860px) {
+  .m-shouce .m-note-hero { grid-template-columns: 1fr; }
+  .m-shouce .m-note-hero-shot { max-width: 170px; justify-self: center; margin: 0 auto; }
+}

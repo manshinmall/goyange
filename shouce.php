@@ -46,7 +46,7 @@
 <script type="text/javascript" src="lightbox/js/lightbox.js"></script>
 <link rel="stylesheet" href="lightbox/css/lightbox.css" type="text/css" media="screen" />
 
-<div class="m-note">
+<div class="m-note m-shouce">
   <section class="m-note-hero">
     <div class="m-note-hero-copy">
       <p class="m-note-kicker">PROMO NOTEBOOK</p>
