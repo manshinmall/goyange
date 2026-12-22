@@ -1,0 +1,2 @@
+# DB dump files must not go into the repository
+*.sql
