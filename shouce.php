@@ -68,15 +68,6 @@
     </div>
   </section>
 
-  <section class="m-note-gallery" aria-label="홍보용 수첩 제작 사례">
-<?
-  $preview = array(1, 5, 10, 15, 20);
-  foreach($preview as $i){ $n = sprintf('%03d', $i);
-?>
-    <a class="m-note-shot" href="myimg/springshouce/spring_<?=$n?>.jpg" rel="lightbox[shouce]"><img src="myimg/springshouce/spring_<?=$n?>_s.jpg" alt="홍보용 수첩 제작 사례 <?=$i?>" loading="lazy"></a>
-<? } ?>
-  </section>
-
   <section class="m-note-info">
     <div class="m-note-card">
       <h2>상품 안내</h2>
