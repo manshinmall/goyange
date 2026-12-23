@@ -35,10 +35,10 @@
   <section class="m-note-hero">
     <div class="m-note-hero-copy">
       <p class="m-note-kicker">BUDDHIST THANGKA</p>
-      <h1>포토천에 깨끗하게 찍는<br>불교탱화 인쇄</h1>
-      <p class="m-note-lead">700 × 1500mm 대형 크기를 300dpi, CMYK 색상으로 선명하게 인쇄합니다. 포토천 원단에 출력해 걸거나 보관하기 좋습니다.</p>
+      <h1>300dpi 고해상도로 선명하게 찍는<br>불교탱화 인쇄</h1>
+      <p class="m-note-lead">700 × 1500mm 대형 크기를 300dpi, CMYK 색상으로 선명하게 인쇄합니다. 걸거나 보관하기 좋은 대형 탱화 인쇄입니다.</p>
       <ul class="m-note-chips">
-        <li>포토천 인쇄</li>
+        <li>대형 700 × 1500mm</li>
         <li>300dpi 고해상도</li>
         <li>CMYK 칼라</li>
         <li>원하는 크기 상담</li>
@@ -49,7 +49,7 @@
       </div>
     </div>
     <div class="m-note-hero-shot">
-      <img src="myimg/thangka/guanyin_700x1500.jpg" alt="관음보살 탱화 700 x 1500mm 포토천 인쇄">
+      <img src="myimg/thangka/guanyin_700x1500.jpg" alt="관음보살 탱화 700 x 1500mm 인쇄">
     </div>
   </section>
 
@@ -60,7 +60,6 @@
         <li><strong>완성 크기</strong><span>700 × 1500mm (다른 크기는 문의 시 견적 안내)</span></li>
         <li><strong>파일 크기</strong><span>8268 × 17717px, 300dpi</span></li>
         <li><strong>색상 모드</strong><span>CMYK 칼라</span></li>
-        <li><strong>재질</strong><span>포토천 (실내 걸이·보관용)</span></li>
         <li><strong>파일 형식</strong><span>JPG (인쇄용 CMYK 파일)</span></li>
         <li><strong>출력</strong><span>100% 원본 크기로 출력하며, 재단 여분(블리드)은 넣지 않습니다. 필요하시면 말씀해 주세요.</span></li>
         <li><strong>이미지</strong><span>원본 이미지를 업스케일하고 언샤프 마스크로 윤곽을 살려 선명하게 준비합니다.</span></li>
@@ -102,7 +101,6 @@
             <tr><th scope="row">픽셀 크기</th><td>8268 × 17717px</td></tr>
             <tr><th scope="row">해상도</th><td>300dpi</td></tr>
             <tr><th scope="row">색상 모드</th><td>CMYK</td></tr>
-            <tr><th scope="row">재질</th><td>포토천</td></tr>
             <tr><th scope="row">파일 형식</th><td>JPG</td></tr>
           </tbody>
         </table>
@@ -113,7 +111,7 @@
   <section class="m-note-banner" aria-label="불교탱화 인쇄 안내">
     <div class="m-note-banner-copy">
       <p class="m-note-banner-kicker">THANGKA PRINT</p>
-      <p class="m-note-banner-title">300dpi <i>·</i> CMYK 칼라<br><span>포토천 대형 인쇄</span></p>
+      <p class="m-note-banner-title">300dpi <i>·</i> CMYK 칼라<br><span>대형 탱화 인쇄</span></p>
     </div>
     <div class="m-note-banner-list">
       <p class="m-note-banner-items"><span>관음보살</span><span>부처님</span><span>보살</span><span>사찰</span> 등 원하는 탱화 이미지로 제작 가능</p>
@@ -131,11 +129,11 @@
     </div>
     <div class="m-thangka-gallery">
 <? foreach($thangka_samples as $s){ if(!file_exists(__DIR__ . "/myimg/thangka/{$s['file']}_s.jpg")) continue; ?>
-      <a class="m-thangka-item" href="myimg/thangka/<?=$s['file']?>.jpg" rel="lightbox[thangka]" title="<?=$s['name']?> · <?=$s['size']?> · <?=$s['px']?> · 300dpi · CMYK · 포토천">
-        <img src="myimg/thangka/<?=$s['file']?>_s.jpg" alt="<?=$s['name']?> <?=$s['size']?> 포토천 인쇄" loading="lazy">
+      <a class="m-thangka-item" href="myimg/thangka/<?=$s['file']?>.jpg" rel="lightbox[thangka]" title="<?=$s['name']?> · <?=$s['size']?> · <?=$s['px']?> · 300dpi · CMYK · JPG">
+        <img src="myimg/thangka/<?=$s['file']?>_s.jpg" alt="<?=$s['name']?> <?=$s['size']?> 인쇄" loading="lazy">
         <span>
           <strong><?=$s['name']?></strong>
-          <small><?=$s['size']?> · <?=$s['px']?><br>300dpi · CMYK · JPG · 포토천</small>
+          <small><?=$s['size']?> · <?=$s['px']?><br>300dpi · CMYK · JPG</small>
         </span>
       </a>
 <? } ?>
