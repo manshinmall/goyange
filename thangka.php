@@ -61,7 +61,10 @@
       <p class="m-thangka-desc">원하는 불교·무속 탱화를 원하는 인물과 크기로 인쇄해 드립니다.</p>
       <p class="m-thangka-desc">원하시는 불교, 무속 인물을 넣어 제작해 드립니다.</p>
       <p class="m-thangka-desc">별도 문의사항은 카톡이나 전화 문의 주시면 친절하게 상담해 드립니다.</p>
-      <p class="m-note-bank"><strong>저작권 안내</strong> 탱화 이미지의 저작권은 원본 제작자에게 있습니다. 사용 권한이 있는 이미지로만 주문해 주세요. <b><?=$bank?></b></p>
+      <div class="m-thangka-kakao">
+        <span class="m-thangka-kakao-icon"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#3C1E1E" d="M12 3C6.9 3 2.8 6.2 2.8 10.1c0 2.5 1.6 4.7 4.1 6l-1 3.7c-.1.4.3.7.7.5l4.3-2.9c.4.05.8.08 1.1.08 5.1 0 9.2-3.2 9.2-7.1S17.1 3 12 3z"/></svg></span>
+        <span>카카오톡 ID : <span class="m-thangka-kakao-id">bimchi</span>로 친구 추가하신 후 문의/주문하시면 더 빠른 상담/주문 진행 가능합니다.</span>
+      </div>
     </div>
     <aside class="m-note-side">
       <div class="m-note-contact" id="thangkaorder">
