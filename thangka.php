@@ -25,6 +25,7 @@
     array('file' => 'leesunsin_700x1500', 'name' => '이순신장군', 'size' => '700 × 1500mm', 'px' => '8268 × 17717px'),
     array('file' => 'yongwangdaisin_700x1500', 'name' => '용왕대신', 'size' => '700 × 1500mm', 'px' => '8268 × 17717px'),
     array('file' => 'samsin_700x1500', 'name' => '삼신할머니', 'size' => '700 × 1500mm', 'px' => '8268 × 17717px'),
+    array('file' => 'samsinbul_700x1500', 'name' => '삼신불 탱화', 'size' => '700 × 1500mm', 'px' => '8268 × 17717px'),
   );
 ?>
 <!------ 샘플 갤러리(라이트박스) 스크립트 ------>
