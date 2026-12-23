@@ -103,11 +103,10 @@
     </div>
     <div class="m-thangka-gallery">
 <? foreach($thangka_samples as $s){ if(!file_exists(__DIR__ . "/myimg/thangka/{$s['file']}_s.jpg")) continue; ?>
-      <a class="m-thangka-item" href="myimg/thangka/<?=$s['file']?>_l.jpg" rel="lightbox[thangka]" title="<?=$s['name']?> · <?=$s['size']?> · <?=$s['px']?> · 300dpi · CMYK · JPG">
-        <img src="myimg/thangka/<?=$s['file']?>_s.jpg" alt="<?=$s['name']?> <?=$s['size']?> 인쇄" loading="lazy">
+      <a class="m-thangka-item" href="myimg/thangka/<?=$s['file']?>_l.jpg" rel="lightbox[thangka]" title="<?=$s['name']?>">
+        <img src="myimg/thangka/<?=$s['file']?>_s.jpg" alt="<?=$s['name']?>" loading="lazy">
         <span>
           <strong><?=$s['name']?></strong>
-          <small><?=$s['size']?> · <?=$s['px']?><br>300dpi · CMYK · JPG</small>
         </span>
       </a>
 <? } ?>
