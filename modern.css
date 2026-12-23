@@ -896,3 +896,31 @@ input[type="image"] { cursor: pointer; border-radius: 6px; }
   .m-thangka .m-note-hero-shot { max-width: 150px; justify-self: center; margin: 0 auto; }
   .m-thangka-gallery { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
 }
+
+/* Buddhist thangka hero collage */
+.m-thangka .m-note-hero { grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: 10px; padding: 26px 28px; align-items: center; overflow: hidden; }
+.m-thangka .m-note-hero-copy { position: relative; z-index: 2; }
+.m-thangka-collage { position: relative; height: 200px; }
+.m-thangka-collage::before { content: ""; position: absolute; inset: -40px -50px; background: radial-gradient(closest-side, rgba(255, 255, 255, .18), rgba(255, 255, 255, 0) 72%); pointer-events: none; }
+.m-thangka-collage img { position: absolute; top: 50%; left: 50%; width: 90px; height: 193px; object-fit: cover; border-radius: 10px; border: 3px solid rgba(255, 255, 255, .9); box-shadow: 0 12px 26px rgba(4, 12, 40, .45); transform: translate(calc(-50% + var(--x, 0px)), -50%) rotate(var(--r, 0deg)); }
+.m-thangka-collage img:nth-child(1) { --x: -135px; --r: -15deg; z-index: 1; }
+.m-thangka-collage img:nth-child(2) { --x: -45px; --r: -5deg; z-index: 2; }
+.m-thangka-collage img:nth-child(3) { --x: 45px; --r: 5deg; z-index: 3; }
+.m-thangka-collage img:nth-child(4) { --x: 135px; --r: 15deg; z-index: 4; }
+@media (max-width: 1000px) {
+  .m-thangka-collage img { width: 76px; height: 163px; }
+  .m-thangka-collage img:nth-child(1) { --x: -105px; }
+  .m-thangka-collage img:nth-child(2) { --x: -35px; }
+  .m-thangka-collage img:nth-child(3) { --x: 35px; }
+  .m-thangka-collage img:nth-child(4) { --x: 105px; }
+}
+@media (max-width: 860px) {
+  .m-thangka .m-note-hero { grid-template-columns: 1fr; padding: 16px 16px 0; gap: 0; }
+  .m-thangka-collage { height: 158px; margin-top: 6px; }
+  .m-thangka-collage img { width: 68px; height: 146px; }
+  .m-thangka-collage img:nth-child(1) { --x: -96px; }
+  .m-thangka-collage img:nth-child(2) { --x: -32px; }
+  .m-thangka-collage img:nth-child(3) { --x: 32px; }
+  .m-thangka-collage img:nth-child(4) { --x: 96px; }
+}
+.m-thangka .m-note-lead { word-break: keep-all; }

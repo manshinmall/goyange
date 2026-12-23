@@ -48,8 +48,10 @@
         <a class="m-note-btn-ghost" href="#thangkasample">탱화 샘플보기</a>
       </div>
     </div>
-    <div class="m-note-hero-shot">
-      <img src="myimg/thangka/guanyin_700x1500.jpg" alt="관음보살 탱화 700 x 1500mm 인쇄">
+    <div class="m-thangka-collage" aria-hidden="true">
+<? foreach($thangka_samples as $s){ if(!file_exists(__DIR__ . "/myimg/thangka/{$s['file']}_s.jpg")) continue; ?>
+      <img src="myimg/thangka/<?=$s['file']?>_s.jpg" alt="" loading="lazy">
+<? } ?>
     </div>
   </section>
 
