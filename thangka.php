@@ -85,7 +85,7 @@
   <section class="m-note-banner" aria-label="불교탱화 인쇄 안내">
     <div class="m-note-banner-copy">
       <p class="m-note-banner-kicker">THANGKA PRINT</p>
-      <p class="m-note-banner-title">300dpi <i>·</i> CMYK 칼라<br><span>대형 탱화 인쇄</span></p>
+      <p class="m-note-banner-title">불교 / 무속 <i>·</i> 탱화 제작<br><span>원하는 인물과 크기로</span></p>
     </div>
     <div class="m-note-banner-list">
       <p class="m-note-banner-items"><span>관음보살</span><span>부처님</span><span>보살</span><span>사찰</span> 등 원하는 탱화 이미지로 제작 가능</p>
