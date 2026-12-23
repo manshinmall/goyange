@@ -884,8 +884,8 @@ input[type="image"] { cursor: pointer; border-radius: 6px; }
 .m-thangka .m-note-hero { grid-template-columns: minmax(0, 1.5fr) minmax(0, .5fr); gap: 16px; padding: 14px 22px; }
 .m-thangka .m-note-hero-shot { max-width: 190px; justify-self: end; padding: 0; }
 .m-thangka .m-note-hero-shot img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 10px 24px rgba(0, 0, 0, .28); }
-.m-thangka-gallery { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
-.m-thangka-item { display: block; background: #fff; border: 1px solid #e6e1d5; border-radius: 14px; overflow: hidden; text-decoration: none; color: inherit; box-shadow: 0 2px 10px rgba(30, 20, 10, .06); transition: transform .18s ease, box-shadow .18s ease; }
+.m-thangka-gallery { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.m-thangka-item { flex: 0 0 calc((100% - 56px) / 5); box-sizing: border-box; display: block; background: #fff; border: 1px solid #e6e1d5; border-radius: 14px; overflow: hidden; text-decoration: none; color: inherit; box-shadow: 0 2px 10px rgba(30, 20, 10, .06); transition: transform .18s ease, box-shadow .18s ease; }
 .m-thangka-item:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(30, 20, 10, .14); }
 .m-thangka-item img { display: block; width: 100%; aspect-ratio: 800 / 1714; object-fit: cover; background: #f3eee4; }
 .m-thangka-item span { display: block; padding: 10px 12px 12px; }
@@ -894,7 +894,8 @@ input[type="image"] { cursor: pointer; border-radius: 6px; }
 @media (max-width: 860px) {
   .m-thangka .m-note-hero { grid-template-columns: 1fr; padding: 14px 16px; }
   .m-thangka .m-note-hero-shot { max-width: 150px; justify-self: center; margin: 0 auto; }
-  .m-thangka-gallery { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+  .m-thangka-gallery { gap: 12px; }
+  .m-thangka-item { flex: 0 0 calc((100% - 24px) / 3); }
 }
 
 /* Buddhist thangka hero collage */

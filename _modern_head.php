@@ -40,7 +40,7 @@ session_register("chu1000");
  <link rel="icon" type="image/png" href="img/modern/logo-cat.png">
  <link rel="stylesheet" href="css.css">
  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
- <link rel="stylesheet" href="modern.css?v=20261223-thangka10">
+ <link rel="stylesheet" href="modern.css?v=20261223-thangka11">
  <script defer src="modern.js?v=20261219-order"></script>
 <script src="flash.js"></script>
  <script src="editor/wysiwyg.js"></script>
