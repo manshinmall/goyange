@@ -82,32 +82,6 @@
     </aside>
   </section>
 
-  <section class="m-note-price">
-    <div class="m-note-sec-head">
-      <div>
-        <p class="m-sec-kicker">SPEC</p>
-        <h2>탱화 인쇄 사양</h2>
-        <p class="m-sec-sub">가격은 이미지 크기·수량·후가공에 따라 달라집니다. 문의 주시면 바로 견적내어 드립니다.</p>
-      </div>
-    </div>
-    <div class="m-note-price-card">
-      <div class="m-note-table-wrap">
-        <table class="m-note-table">
-          <thead>
-            <tr><th>항목</th><th>내용</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">완성 크기</th><td>700 × 1500mm</td></tr>
-            <tr><th scope="row">픽셀 크기</th><td>8268 × 17717px</td></tr>
-            <tr><th scope="row">해상도</th><td>300dpi</td></tr>
-            <tr><th scope="row">색상 모드</th><td>CMYK</td></tr>
-            <tr><th scope="row">파일 형식</th><td>JPG</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
   <section class="m-note-banner" aria-label="불교탱화 인쇄 안내">
     <div class="m-note-banner-copy">
       <p class="m-note-banner-kicker">THANGKA PRINT</p>
