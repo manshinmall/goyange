@@ -59,8 +59,8 @@
     <div class="m-note-card">
       <h2>상품 안내</h2>
       <p class="m-thangka-desc">원하는 불교·무속 탱화를 원하는 인물과 크기로 인쇄해 드립니다.</p>
-      <p class="m-thangka-desc">관음보살, 산신대왕, 단종, 이순신장군 등 원하시는 인물의 탱화를 700 × 1500mm 대형 크기는 물론, 원하는 사이즈로 맞춰 제작할 수 있습니다.</p>
-      <p class="m-thangka-desc">이미지와 원하는 크기·수량을 이메일이나 전화로 보내주시면 300dpi 고해상도, CMYK 칼라로 선명하게 인쇄해 보내드립니다.</p>
+      <p class="m-thangka-desc">관음보살, 산신대왕, 단종, 이순신장군 등 원하시는 인물의 탱화를 제작해 드립니다.</p>
+      <p class="m-thangka-desc">이미지와 원하는 수량을 이메일이나 전화로 보내주시면 선명하게 인쇄해 보내드립니다.</p>
       <p class="m-note-bank"><strong>저작권 안내</strong> 탱화 이미지의 저작권은 원본 제작자에게 있습니다. 사용 권한이 있는 이미지로만 주문해 주세요. <b><?=$bank?></b></p>
     </div>
     <aside class="m-note-side">
