@@ -20,6 +20,7 @@
   // 완성된 탱화 샘플 (myimg/thangka/ 파일 기준)
   $thangka_samples = array(
     array('file' => 'guanyin_700x1500', 'name' => '관음보살 탱화', 'size' => '700 × 1500mm', 'px' => '8268 × 17717px'),
+    array('file' => 'sansin_700x1500', 'name' => '산신대왕 탱화', 'size' => '700 × 1500mm', 'px' => '8268 × 17717px'),
   );
 ?>
 <!------ 샘플 갤러리(라이트박스) 스크립트 ------>
