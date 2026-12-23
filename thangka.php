@@ -35,13 +35,13 @@
   <section class="m-note-hero">
     <div class="m-note-hero-copy">
       <p class="m-note-kicker">BUDDHIST THANGKA</p>
-      <h1>300dpi 고해상도로 선명하게 찍는<br>불교탱화 인쇄</h1>
-      <p class="m-note-lead">700 × 1500mm 대형 크기를 300dpi, CMYK 색상으로 선명하게 인쇄합니다. 걸거나 보관하기 좋은 대형 탱화 인쇄입니다.</p>
+      <h1>정성껏 만드는<br>불교·무속 탱화 인쇄</h1>
+      <p class="m-note-lead">원하시는 불교·무속 인물을 넣어 탱화를 만들어 드립니다. 걸거나 보관하기 좋은 탱화 인쇄입니다.</p>
       <ul class="m-note-chips">
-        <li>대형 700 × 1500mm</li>
-        <li>300dpi 고해상도</li>
-        <li>CMYK 칼라</li>
-        <li>원하는 크기 상담</li>
+        <li>불교·무속 탱화</li>
+        <li>원하는 인물</li>
+        <li>주문제작</li>
+        <li>친절 상담</li>
       </ul>
       <div class="m-note-cta">
         <a class="m-note-btn-main" href="#thangkaorder">주문 문의하기</a>
