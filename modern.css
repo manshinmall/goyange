@@ -884,7 +884,7 @@ input[type="image"] { cursor: pointer; border-radius: 6px; }
 .m-thangka .m-note-hero { grid-template-columns: minmax(0, 1.5fr) minmax(0, .5fr); gap: 16px; padding: 14px 22px; }
 .m-thangka .m-note-hero-shot { max-width: 190px; justify-self: end; padding: 0; }
 .m-thangka .m-note-hero-shot img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 10px 24px rgba(0, 0, 0, .28); }
-.m-thangka-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 220px)); gap: 16px; }
+.m-thangka-gallery { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
 .m-thangka-item { display: block; background: #fff; border: 1px solid #e6e1d5; border-radius: 14px; overflow: hidden; text-decoration: none; color: inherit; box-shadow: 0 2px 10px rgba(30, 20, 10, .06); transition: transform .18s ease, box-shadow .18s ease; }
 .m-thangka-item:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(30, 20, 10, .14); }
 .m-thangka-item img { display: block; width: 100%; aspect-ratio: 800 / 1714; object-fit: cover; background: #f3eee4; }

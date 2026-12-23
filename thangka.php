@@ -23,6 +23,7 @@
     array('file' => 'sansin_700x1500', 'name' => '산신대왕 탱화', 'size' => '700 × 1500mm', 'px' => '8268 × 17717px'),
     array('file' => 'danjong_700x1500', 'name' => '단종', 'size' => '700 × 1500mm', 'px' => '8268 × 17717px'),
     array('file' => 'leesunsin_700x1500', 'name' => '이순신장군', 'size' => '700 × 1500mm', 'px' => '8268 × 17717px'),
+    array('file' => 'okhwang_700x1500', 'name' => '옥황상제 탱화', 'size' => '700 × 1500mm', 'px' => '8268 × 17717px'),
   );
 ?>
 <!------ 샘플 갤러리(라이트박스) 스크립트 ------>
@@ -49,7 +50,7 @@
       </div>
     </div>
     <div class="m-thangka-collage" aria-hidden="true">
-<? foreach($thangka_samples as $s){ if(!file_exists(__DIR__ . "/myimg/thangka/{$s['file']}_s.jpg")) continue; ?>
+<? foreach(array_slice($thangka_samples, 0, 4) as $s){ if(!file_exists(__DIR__ . "/myimg/thangka/{$s['file']}_s.jpg")) continue; ?>
       <img src="myimg/thangka/<?=$s['file']?>_s.jpg" alt="">
 <? } ?>
     </div>
