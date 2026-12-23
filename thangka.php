@@ -1,0 +1,143 @@
+<? include_once "header_note.php"; ?>
+<?
+  if($_SESSION['chu1000'] == "printmong"){
+      $ttel = "010-4147-5796";
+      $eemail = "printmong@hanmail.net";
+      $bank = "농협 173364-52-057627 김태호";
+      $banker_img = "myimg/proa_note_emailbanker_printmong.gif";
+   } else if($_SESSION['chu1000'] == "hunminprint"){
+      $ttel = "010-9782-2378";
+      $eemail = "ahn4462@naver.com";
+      $bank = "국민은행 052302-04-098730 안경미";
+      $banker_img = "myimg/proa_note_emailbanker_hunminprint.gif";
+   }else{
+      $ttel = "010-7588-1808";
+      $eemail = "01075881808@daum.net";
+      $bank = "국민은행 625-21-0410-098 김정호";
+      $banker_img = "myimg/proa_note_emailbanker.gif";
+   }
+
+  // 완성된 탱화 샘플 (myimg/thangka/ 파일 기준)
+  $thangka_samples = array(
+    array('file' => 'guanyin_700x1500', 'name' => '관음보살 탱화', 'size' => '700 × 1500mm', 'px' => '8268 × 17717px'),
+  );
+?>
+<!------ 샘플 갤러리(라이트박스) 스크립트 ------>
+<script type="text/javascript" src="lightbox/js/prototype.js"></script>
+<script type="text/javascript" src="lightbox/js/scriptaculous.js?load=effects"></script>
+<script type="text/javascript" src="lightbox/js/lightbox.js"></script>
+<link rel="stylesheet" href="lightbox/css/lightbox.css" type="text/css" media="screen" />
+
+<div class="m-note m-thangka">
+  <section class="m-note-hero">
+    <div class="m-note-hero-copy">
+      <p class="m-note-kicker">BUDDHIST THANGKA</p>
+      <h1>포토천에 깨끗하게 찍는<br>불교탱화 인쇄</h1>
+      <p class="m-note-lead">700 × 1500mm 대형 크기를 300dpi, CMYK 색상으로 선명하게 인쇄합니다. 포토천 원단에 출력해 걸거나 보관하기 좋습니다.</p>
+      <ul class="m-note-chips">
+        <li>포토천 인쇄</li>
+        <li>300dpi 고해상도</li>
+        <li>CMYK 칼라</li>
+        <li>원하는 크기 상담</li>
+      </ul>
+      <div class="m-note-cta">
+        <a class="m-note-btn-main" href="#thangkaorder">주문 문의하기</a>
+        <a class="m-note-btn-ghost" href="#thangkasample">탱화 샘플보기</a>
+      </div>
+    </div>
+    <div class="m-note-hero-shot">
+      <img src="myimg/thangka/guanyin_700x1500.jpg" alt="관음보살 탱화 700 x 1500mm 포토천 인쇄">
+    </div>
+  </section>
+
+  <section class="m-note-info" id="thangkainfo">
+    <div class="m-note-card">
+      <h2>상품 안내</h2>
+      <ul class="m-note-specs">
+        <li><strong>완성 크기</strong><span>700 × 1500mm (다른 크기는 문의 시 견적 안내)</span></li>
+        <li><strong>파일 크기</strong><span>8268 × 17717px, 300dpi</span></li>
+        <li><strong>색상 모드</strong><span>CMYK 칼라</span></li>
+        <li><strong>재질</strong><span>포토천 (실내 걸이·보관용)</span></li>
+        <li><strong>파일 형식</strong><span>JPG (인쇄용 CMYK 파일)</span></li>
+        <li><strong>출력</strong><span>100% 원본 크기로 출력하며, 재단 여분(블리드)은 넣지 않습니다. 필요하시면 말씀해 주세요.</span></li>
+        <li><strong>이미지</strong><span>원본 이미지를 업스케일하고 언샤프 마스크로 윤곽을 살려 선명하게 준비합니다.</span></li>
+      </ul>
+      <p class="m-note-bank"><strong>저작권 안내</strong> 탱화 이미지의 저작권은 원본 제작자에게 있습니다. 사용 권한이 있는 이미지로만 주문해 주세요. <b><?=$bank?></b></p>
+    </div>
+    <aside class="m-note-side">
+      <div class="m-note-contact" id="thangkaorder">
+        <p class="m-note-contact-k">주문 접수 · 문의</p>
+        <p class="m-note-contact-row"><span>이메일</span><a href="mailto:<?=$eemail?>"><?=$eemail?></a></p>
+        <p class="m-note-contact-row"><span>전화</span><strong><?=$ttel?></strong></p>
+        <p class="m-note-contact-help">원하는 탱화 이미지와 크기·수량을 이메일로 보내주시면 견적과 작업 일정을 안내해 드립니다. 카카오톡 ID bimchi 친구 추가 후 문의하셔도 됩니다.</p>
+      </div>
+      <div class="m-note-card-pay">
+        <img src="img/shinyongcard.jpg" alt="카드결제 가능" loading="lazy">
+      </div>
+      <div class="m-note-banker">
+        <img src="<?=$banker_img?>" alt="이메일 · 계좌 안내" loading="lazy">
+      </div>
+    </aside>
+  </section>
+
+  <section class="m-note-price">
+    <div class="m-note-sec-head">
+      <div>
+        <p class="m-sec-kicker">SPEC</p>
+        <h2>탱화 인쇄 사양</h2>
+        <p class="m-sec-sub">가격은 이미지 크기·수량·후가공에 따라 달라집니다. 문의 주시면 바로 견적내어 드립니다.</p>
+      </div>
+    </div>
+    <div class="m-note-price-card">
+      <div class="m-note-table-wrap">
+        <table class="m-note-table">
+          <thead>
+            <tr><th>항목</th><th>내용</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">완성 크기</th><td>700 × 1500mm</td></tr>
+            <tr><th scope="row">픽셀 크기</th><td>8268 × 17717px</td></tr>
+            <tr><th scope="row">해상도</th><td>300dpi</td></tr>
+            <tr><th scope="row">색상 모드</th><td>CMYK</td></tr>
+            <tr><th scope="row">재질</th><td>포토천</td></tr>
+            <tr><th scope="row">파일 형식</th><td>JPG</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="m-note-banner" aria-label="불교탱화 인쇄 안내">
+    <div class="m-note-banner-copy">
+      <p class="m-note-banner-kicker">THANGKA PRINT</p>
+      <p class="m-note-banner-title">300dpi <i>·</i> CMYK 칼라<br><span>포토천 대형 인쇄</span></p>
+    </div>
+    <div class="m-note-banner-list">
+      <p class="m-note-banner-items"><span>관음보살</span><span>부처님</span><span>보살</span><span>사찰</span> 등 원하는 탱화 이미지로 제작 가능</p>
+      <p class="m-note-banner-note">기타 재질 및 사이즈는 문의 주시면 바로 견적내어 드립니다.</p>
+    </div>
+  </section>
+
+  <section class="m-note-price" id="thangkasample">
+    <div class="m-note-sec-head">
+      <div>
+        <p class="m-sec-kicker">SAMPLE</p>
+        <h2>탱화 샘플</h2>
+        <p class="m-sec-sub">제작한 탱화를 웹용으로 줄여 소개합니다. 이미지를 누르면 크게 볼 수 있습니다.</p>
+      </div>
+    </div>
+    <div class="m-thangka-gallery">
+<? foreach($thangka_samples as $s){ if(!file_exists(__DIR__ . "/myimg/thangka/{$s['file']}_s.jpg")) continue; ?>
+      <a class="m-thangka-item" href="myimg/thangka/<?=$s['file']?>.jpg" rel="lightbox[thangka]" title="<?=$s['name']?> · <?=$s['size']?> · <?=$s['px']?> · 300dpi · CMYK · 포토천">
+        <img src="myimg/thangka/<?=$s['file']?>_s.jpg" alt="<?=$s['name']?> <?=$s['size']?> 포토천 인쇄" loading="lazy">
+        <span>
+          <strong><?=$s['name']?></strong>
+          <small><?=$s['size']?> · <?=$s['px']?><br>300dpi · CMYK · JPG · 포토천</small>
+        </span>
+      </a>
+<? } ?>
+    </div>
+  </section>
+</div>
+
+<? include_once "footer.php";?>

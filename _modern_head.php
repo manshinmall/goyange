@@ -40,7 +40,7 @@ session_register("chu1000");
  <link rel="icon" type="image/png" href="img/modern/logo-cat.png">
  <link rel="stylesheet" href="css.css">
  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
- <link rel="stylesheet" href="modern.css?v=20261222-shouce4">
+ <link rel="stylesheet" href="modern.css?v=20261223-thangka1">
  <script defer src="modern.js?v=20261219-order"></script>
 <script src="flash.js"></script>
  <script src="editor/wysiwyg.js"></script>
@@ -216,6 +216,7 @@ function na_preload_img(){}
       <a href="magnet.php?cata=magnet&chu1000=<?=$site?>">자석스티커</a>
       <a href="magic_sticker.php?chu1000=<?=$site?>">매직스티커</a>
       <a href="hyunsoo.php?chu1000=<?=$site?>">현수막</a>
+      <a href="thangka.php?chu1000=<?=$site?>">불교탱화인쇄</a>
       <a href="note.php?cata=note&chu1000=<?=$site?>">학원노트</a>
       <a href="shouce.php?cata=shouce&chu1000=<?=$site?>">홍보용수첩</a>
       <a href="shouce_member.php?cata=shouce_member&chu1000=<?=$site?>">회원수첩</a>

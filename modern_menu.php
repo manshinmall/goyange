@@ -51,6 +51,7 @@ $m_groups = array(
     'title' => '판촉물 · 현수막',
     'items' => array(
       array('현수막', 'hyunsoo.php'),
+      array('불교탱화 인쇄', 'thangka.php'),
       array('전봇대 현수지', 'hyunsooji.php'),
       array('어깨띠', 'shoulder.php'),
       array('배너 거치대', 'gift.php?cata=banner'),
@@ -116,6 +117,7 @@ $m_gnb = array(
   )),
   array('name' => '현수막', 'href' => 'hyunsoo.php', 'sub' => array(
     array('현수막', 'hyunsoo.php'),
+    array('불교탱화 인쇄', 'thangka.php'),
     array('전봇대 현수지', 'hyunsooji.php'),
     array('어깨띠', 'shoulder.php'),
   )),
