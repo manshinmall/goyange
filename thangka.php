@@ -50,7 +50,7 @@
     </div>
     <div class="m-thangka-collage" aria-hidden="true">
 <? foreach($thangka_samples as $s){ if(!file_exists(__DIR__ . "/myimg/thangka/{$s['file']}_s.jpg")) continue; ?>
-      <img src="myimg/thangka/<?=$s['file']?>_s.jpg" alt="" loading="lazy">
+      <img src="myimg/thangka/<?=$s['file']?>_s.jpg" alt="">
 <? } ?>
     </div>
   </section>

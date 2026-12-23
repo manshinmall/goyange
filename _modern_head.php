@@ -216,7 +216,7 @@ function na_preload_img(){}
       <a href="magnet.php?cata=magnet&chu1000=<?=$site?>">자석스티커</a>
       <a href="magic_sticker.php?chu1000=<?=$site?>">매직스티커</a>
       <a href="hyunsoo.php?chu1000=<?=$site?>">현수막</a>
-      <a href="thangka.php?chu1000=<?=$site?>">불교탱화인쇄</a>
+      <a href="thangka.php?chu1000=<?=$site?>">불교/무속 탱화</a>
       <a href="note.php?cata=note&chu1000=<?=$site?>">학원노트</a>
       <a href="shouce.php?cata=shouce&chu1000=<?=$site?>">홍보용수첩</a>
       <a href="shouce_member.php?cata=shouce_member&chu1000=<?=$site?>">회원수첩</a>
