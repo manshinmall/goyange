@@ -70,7 +70,7 @@
        <tr>
          <td align="center">
 
-<div class="m-panel-box"><h3>간편 견적 문의</h3>
+<div class="m-panel-box"><h3>주문·상담 안내</h3>
 <div style="width:100%; margin:16px auto 18px; display:flex; flex-wrap:wrap; gap:14px; justify-content:center;">
   <a href="tel:01075881808" style="flex:1 1 300px; max-width:420px; text-decoration:none; box-sizing:border-box; padding:20px 22px; border-radius:18px; background:linear-gradient(135deg,#0a3d8f,#1565d8); color:#fff; display:flex; align-items:center; gap:14px; box-shadow:0 10px 24px rgba(21,101,216,.30);">
     <span style="flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:56px; height:56px; border-radius:50%; background:rgba(255,255,255,.18);">
@@ -93,30 +93,7 @@
     </span>
   </div>
 </div>
-
-<FORM class="m-est" name=frm action='estimate_post.php?cata=kim' method='post' onsubmit="return kim();">
-
-<p style="margin-left:40px;" align=left><img src="img/estimate-text.gif"></p>
-<TABLE border=0 cellpadding=0 cellspacing=0 align="center" width="500" style="margin:0 0 0 0" >
-   	  <td width="620" colspan=8 height="6" background="img/pattern_blue.gif"><img src="img/space.gif" width="1" height="6"></td> 
-	 </tr> 
-   <tr><td height=5></td></tr>
-   <tr height=35>
-      <td width=130 class='bluebold'><li>성함 (또는 업체명)
-      <td><input class="input_login" type=text name=name size=30 style="height:25px; border:1px solid #c8c8c8;">
-   <tr height=35>
-      <td width=130 class='bluebold'><li>핸드폰
-      <td><input class="input_login" type=text name=hp size=30 style="height:25px; border:1px solid #c8c8c8;">
-   <tr height=35>
-      <td width=130 class='bluebold'><li>이메일
-      <td><input class="input_login" type=text name=email size=30 style="height:25px; border:1px solid #c8c8c8;">
-   <tr height=35>
-      <td width=130 class='bluebold'><li>문의내용
-      <td><textarea class="input_login" name=memo cols=53 rows=8 style="border:1px solid #c8c8c8;"></textarea>
-  </TABLE>
-<br><center><input type="submit" value='견적문의하기' onclick="return validate();" style="width:110px;height:30px;border:2px solid powderblue;background-color:#ffffff;"></center>
-<p align=center><img src="img/estimate23-4.gif"></p>
-</FORM></div>
+</div>
          
          </td>
        </tr>
