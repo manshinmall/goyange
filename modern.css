@@ -465,11 +465,6 @@ input[type="image"] { cursor: pointer; border-radius: 6px; }
 
 .m-samples { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
 .m-samples-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.m-samples-1 { grid-template-columns: 1fr; gap: 18px; }
-.m-samples-1 .m-sample-thumb { aspect-ratio: auto; min-height: 240px; padding: 22px; }
-.m-samples-1 .m-sample-thumb img { max-height: 78vh; }
-.m-samples-1 .m-sample-body { padding: 16px 18px 17px; }
-.m-samples-1 .m-sample-name { font-size: 16px; }
 .m-sample {
   position: relative; display: flex; flex-direction: column; overflow: hidden;
   background: #fff; border: 1px solid var(--line); border-radius: 16px; color: inherit;
