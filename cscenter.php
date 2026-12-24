@@ -100,9 +100,6 @@
 <TABLE border=0 cellpadding=0 cellspacing=0 align="center" width="500" style="margin:0 0 0 0" >
    	  <td width="620" colspan=8 height="6" background="img/pattern_blue.gif"><img src="img/space.gif" width="1" height="6"></td> 
 	 </tr> 
- 	 <tr class="boardtop_blue"> 
-		  <td colspan=2 class="boardtop_blue">※ 견적문의하시면 입력하신 이메일이나 핸드폰문자로 견적을 보내드립니다.</td> 
-	 </tr> 
    <tr><td height=5></td></tr>
    <tr height=35>
       <td width=130 class='bluebold'><li>성함 (또는 업체명)
