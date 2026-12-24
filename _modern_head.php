@@ -137,7 +137,6 @@ function na_preload_img(){}
 <? } ?>
       </ul>
       <div class="m-gnb-side">
-        <a href="sample.php<?=$c?>">샘플보기</a>
         <a href="cscenter.php<?=$c?>">고객센터</a>
       </div>
     </div>
