@@ -69,6 +69,6 @@
       <? sample_search_form($cata, $search, array('chu1000' => $site_chu)); ?>
     </div>
   </div>
-  <? sample_gallery_render($result, array()); ?>
+  <? sample_gallery_render($result, $cata === 'ncr' ? array('class' => 'm-samples-1') : array()); ?>
   <? sample_pager($start, $pages, array('cata' => $cata, 'Search_Text' => $search, 'chu1000' => $site_chu)); ?>
 </section>
