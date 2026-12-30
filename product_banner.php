@@ -152,7 +152,7 @@ function product_banner_data() {
       'en' => 'ENVELOPE', 'title' => '대봉투',
       'lead' => '330 × 245mm 크기로 제작하는 대봉투',
       'points' => array('크기 330mm × 245mm', '디자인비 무료'),
-      'img' => 'img/modern-real/bongtoo_big_v2.jpg?v=4',
+      'img' => 'img/modern-real/bongtoo_big_v2.jpg?v=5',
     ),
     'bongtoo_hakwon.gif' => array(
       'en' => 'SCHOOL ENVELOPE', 'title' => '학원용 회비봉투',
