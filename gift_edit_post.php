@@ -1,4 +1,4 @@
-<?
+<?php
 session_save_path('/home/dallant/www/tmp');
 session_cache_limiter('nocache, must_revalidate');
 session_cache_expire('180');
@@ -53,20 +53,20 @@ session_cache_expire('180');
 ?>
 
 
-<?
+<?php
     mysql_close($connect);
 ?>
 
-<?if($cata == "ja" || $cata == "tissue" || $cata == "post" || $cata == "diary"){?>
+<?php if($cata == "ja" || $cata == "tissue" || $cata == "post" || $cata == "diary"){?>
 <script>
     location.href='<?=$cata?>.php?no=<?=$no?>&cata=<?=$cata?>' ;
 </script>
-<?} else if($cata == "tissue_gak"){?>
+<?php } else if($cata == "tissue_gak"){?>
 <script>
     location.href='tissue_gak.php?no=<?=$no?>&cata=<?=$cata?>' ;
 </script>
-<?} else {?>
+<?php } else {?>
 <script>
     location.href='gift_view.php?no=<?=$no?>' ;
 </script>
-<?}?>
+<?php }?>

@@ -1,4 +1,4 @@
-<?
+<?php
   $file = "../attach/$filename";
 
  // $filename = $attachfile;

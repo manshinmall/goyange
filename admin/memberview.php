@@ -1,4 +1,4 @@
-<?
+<?php
   session_start();   // 제일 먼저 들어와야 함
    
   include "lib.php"; 
@@ -48,7 +48,7 @@ function validate() {
 
 <body>
 
-<?
+<?php
 
  $query = "select * from Go_member where no='$no' "; 
  $result = mysql_query($query, $connect) ; 
@@ -114,6 +114,6 @@ function validate() {
 
   </body>
 </html>
-<?
+<?php
 mysql_close($connect);
 ?>

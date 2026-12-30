@@ -1,4 +1,4 @@
-<? 
+<?php 
    session_start();   // 제일 먼저 들어와야 함
    $session_id = session_id(); 
 
@@ -10,12 +10,12 @@
 //  $data = mysql_fetch_array($result);
 ?>
 
-<?
+<?php
 //  if(!$subject) Error('제목을 입력하세요.');
 //  if(!$memo) Error('내용을 입력하세요.');
 ?>
 
-<?
+<?php
   move_uploaded_file($upfile,"./attach/".$upfile_name);
   $upfile = $upfile_name;
 

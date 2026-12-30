@@ -1,4 +1,4 @@
-<? 
+<?php 
 session_save_path('/home/bimchi/www/tmp');
 session_cache_limiter('nocache, must_revalidate');
 session_cache_expire('180');
@@ -21,18 +21,18 @@ session_cache_expire('180');
   alert (" 삭제권한이 없습니다.");
   location.href='javascript:history.go(-1);'
 </script>
-<?
+<?php
     }
 ?>
 
-<? if($where == "lotto") { ?>
+<?php if($where == "lotto") { ?>
 <script> 
    location.href='lotto/gongji_list.php'; 
 </script>
-<? } else { ?>
+<?php } else { ?>
 <script> 
    location.href='gongji_list.php'; 
 </script>
-<? } ?>
+<?php } ?>
 
 

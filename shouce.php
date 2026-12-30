@@ -1,5 +1,5 @@
-<? include_once "header_note.php"; ?>
-<?
+<?php include_once "header_note.php"; ?>
+<?php
   if($_SESSION['chu1000'] == "printmong"){
       $ttel = "010-4147-5796";
       $eemail = "printmong@hanmail.net";
@@ -126,15 +126,15 @@
               </tr>
             </thead>
             <tbody>
-<? foreach($shouce_price as $qty => $prices){ $GLOBALS['shouce_qty'] = $qty; ?>
+<?php foreach($shouce_price as $qty => $prices){ $GLOBALS['shouce_qty'] = $qty; ?>
               <tr>
                 <th scope="row"><?=$qty?></th>
-<? shouce_price_cell($prices[0], true); ?>
-<? shouce_price_cell($prices[1], true); ?>
-<? shouce_price_cell($prices[2]); ?>
-<? shouce_price_cell($prices[3]); ?>
+<?php shouce_price_cell($prices[0], true); ?>
+<?php shouce_price_cell($prices[1], true); ?>
+<?php shouce_price_cell($prices[2]); ?>
+<?php shouce_price_cell($prices[3]); ?>
               </tr>
-<? } ?>
+<?php } ?>
             </tbody>
           </table>
         </div>
@@ -162,11 +162,11 @@
       </div>
     </div>
     <div class="m-shouce-gallery">
-<? for($i = 1; $i <= 21; $i++){ $n = sprintf('%03d', $i); if(!file_exists(__DIR__ . "/myimg/springshouce/spring_{$n}_s.jpg")) continue; ?>
+<?php for($i = 1; $i <= 21; $i++){ $n = sprintf('%03d', $i); if(!file_exists(__DIR__ . "/myimg/springshouce/spring_{$n}_s.jpg")) continue; ?>
       <a class="m-shouce-shot" href="myimg/springshouce/spring_<?=$n?>.jpg" rel="lightbox[shouce]"><img src="myimg/springshouce/spring_<?=$n?>_s.jpg" alt="홍보용 수첩 샘플 <?=$i?>" loading="lazy"></a>
-<? } ?>
+<?php } ?>
     </div>
   </section>
 </div>
 
-<? include_once "footer.php";?>
+<?php include_once "footer.php";?>

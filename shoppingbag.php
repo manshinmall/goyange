@@ -1,4 +1,4 @@
-<? include_once "header_note.php"; ?>
+<?php include_once "header_note.php"; ?>
 
 
 <div id="Layer199" style="position:absolute;top:580px;left:717px;width:330px;height:300px;z-index:1;">
@@ -14,11 +14,11 @@
       <TD valign=top>
 
 <img src="myimg/goyange_shoppingbag_02.jpg">
-<? if($_SESSION['chu1000'] == "printmong")  { ?>
+<?php if($_SESSION['chu1000'] == "printmong")  { ?>
 <img src="myimg/goyange_shoppingbag_04_printmong.jpg">
-<?}else{?>
+<?php }else{?>
 <img src="myimg/goyange_shoppingbag_04_goyange.jpg">
-<?}?>
+<?php }?>
 <img src="myimg/goyange_shoppingbag_05.jpg">
 <br><br><br><br>
 
@@ -26,4 +26,4 @@
 
 
 
-<? include_once "footer.php";?>
+<?php include_once "footer.php";?>

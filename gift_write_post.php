@@ -1,4 +1,4 @@
-<? 
+<?php 
    session_start();   // 제일 먼저 들어와야 함
    $session_id = session_id(); 
 
@@ -17,7 +17,7 @@
 
 <body>
 
-<? 
+<?php 
   move_uploaded_file($upfile,"./upfile_gift/".$upfile_name);
 
   // 파일명 중복 체크
@@ -31,7 +31,7 @@
     alert ("파일명중복!!");
     location.href='javascript:history.back()';
 </script> 
-<? exit; }
+<?php exit; }
    } // while
 
 
@@ -60,6 +60,6 @@
 </body>
 </html>
 
-<? 
+<?php 
     mysql_close($connect);
 ?>

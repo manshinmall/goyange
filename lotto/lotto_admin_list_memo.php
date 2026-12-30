@@ -1,4 +1,4 @@
-<?
+<?php
    header("Content-Type: text/html; charset=utf-8");
 
    include "lib/func.php";
@@ -7,7 +7,7 @@
 
  <link rel='stylesheet' type='text/css' href='css.css'>
 
-<?
+<?php
    $q1 = "select * from Go_lotto where no = '$no' "; 
    $r1 = mysql_query($q1, $connect); 
    $d1 = mysql_fetch_array($r1);
@@ -22,12 +22,12 @@
   <tr><td height=10></td></tr>
   <tr>
     <td height=25>
-       <? $d['memo'] = str_replace(" ", "&nbsp;", $d1['memo']); ?>
+       <?php $d['memo'] = str_replace(" ", "&nbsp;", $d1['memo']); ?>
        <?=nl2br($d['memo'])?>
     </td>
   </tr>
 </table>
   
-<?
+<?php
    mysql_close($connect);  
 ?>

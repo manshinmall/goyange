@@ -1,4 +1,4 @@
-<?
+<?php
    header("Content-Type: text/html; charset=utf-8");
 
    include "lib/func.php";
@@ -10,7 +10,7 @@
      alert("로또번호 3개를 선택해주세요.(3개만 선택)");
      location.replace("javascript:history.go(-1)");
   </script>
-<? exit; }
+<?php exit; }
 
    if($select3 != $daan3) { 
 ?>
@@ -18,19 +18,19 @@
      alert ("1번 정답이 틀렸습니다.") ; 
      location.replace("javascript:history.go(-1)");
    </script>
-<? } else if($select1 != $daan1) { ?>
+<?php } else if($select1 != $daan1) { ?>
    <script>
      alert ("2번 정답이 틀렸습니다.") ; 
      location.replace("javascript:history.go(-1)");
    </script>
-<? } else if($select2 != $daan2) { ?>
+<?php } else if($select2 != $daan2) { ?>
    <script>
      alert ("3번 정답이 틀렸습니다.") ; 
      location.replace("javascript:history.go(-1)");
    </script>
-<? } ?>
+<?php } ?>
 
-<?
+<?php
 //  echo $no[0];
 //  echo "<br>";
 //  echo $no[1];
@@ -39,23 +39,23 @@
 
 ?>
 
-<? if(!$no[2] && !$no[1]) { ?>
+<?php if(!$no[2] && !$no[1]) { ?>
   <script>
     alert("축하합니다! 모두 정답입니다.");
     location.replace("lotto_step02.php?code=<?=$code?>&cishu=<?=$cishu?>&no1=<?=$no[0]?>");
   </script>
-<? } ?>
+<?php } ?>
 
-<? if(!$no[2] && $no[1]) { ?>
+<?php if(!$no[2] && $no[1]) { ?>
   <script>
     alert("축하합니다! 모두 정답입니다.");
     location.replace("lotto_step02.php?code=<?=$code?>&cishu=<?=$cishu?>&no1=<?=$no[0]?>&no2=<?=$no[1]?>");
   </script>
-<? } ?>
+<?php } ?>
 
-<? if($no[2]) { ?>
+<?php if($no[2]) { ?>
   <script>
     alert("축하합니다! 모두 정답입니다.");
     location.replace("lotto_step02.php?code=<?=$code?>&cishu=<?=$cishu?>&no1=<?=$no[0]?>&no2=<?=$no[1]?>&no3=<?=$no[2]?>");
   </script>
-<? } ?>
+<?php } ?>

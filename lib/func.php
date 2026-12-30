@@ -1,7 +1,9 @@
-﻿<?
+<?php
+  require_once __DIR__ . '/compat.php';
+
   function dbconn(){
-  	  $connect = mysql_connect("localhost","bimchi","ut7478") or die(mysql_error());
-  	  mysql_select_db("bimchi",$connect) or die("DB를 선택할 수 없습니다.");
+  	  $connect = mysql_connect(GOPRINT_DB_HOST, GOPRINT_DB_USER, GOPRINT_DB_PASS) or die(mysql_error());
+  	  mysql_select_db(GOPRINT_DB_NAME, $connect) or die("DB를 선택할 수 없습니다.");
    	  return $connect;
   }
 

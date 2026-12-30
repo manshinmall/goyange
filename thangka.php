@@ -1,5 +1,5 @@
-<? include_once "header_note.php"; ?>
-<?
+<?php include_once "header_note.php"; ?>
+<?php
   if($_SESSION['chu1000'] == "printmong"){
       $ttel = "010-4147-5796";
       $eemail = "printmong@hanmail.net";
@@ -56,9 +56,9 @@
       </div>
     </div>
     <div class="m-thangka-collage" aria-hidden="true">
-<? foreach(array_slice($thangka_samples, 0, 4) as $s){ if(!file_exists(__DIR__ . "/myimg/thangka/{$s['file']}_s.jpg")) continue; ?>
+<?php foreach(array_slice($thangka_samples, 0, 4) as $s){ if(!file_exists(__DIR__ . "/myimg/thangka/{$s['file']}_s.jpg")) continue; ?>
       <img src="myimg/thangka/<?=$s['file']?>_s.jpg" alt="">
-<? } ?>
+<?php } ?>
     </div>
   </section>
 
@@ -109,16 +109,16 @@
       </div>
     </div>
     <div class="m-thangka-gallery">
-<? foreach($thangka_samples as $s){ if(!file_exists(__DIR__ . "/myimg/thangka/{$s['file']}_s.jpg")) continue; ?>
+<?php foreach($thangka_samples as $s){ if(!file_exists(__DIR__ . "/myimg/thangka/{$s['file']}_s.jpg")) continue; ?>
       <a class="m-thangka-item" href="myimg/thangka/<?=$s['file']?>_l.jpg" rel="lightbox[thangka]" title="<?=$s['name']?>">
         <img src="myimg/thangka/<?=$s['file']?>_s.jpg" alt="<?=$s['name']?>" loading="lazy">
         <span>
           <strong><?=$s['name']?></strong>
         </span>
       </a>
-<? } ?>
+<?php } ?>
     </div>
   </section>
 </div>
 
-<? include_once "footer.php";?>
+<?php include_once "footer.php";?>

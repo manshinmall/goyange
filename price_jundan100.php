@@ -15,13 +15,13 @@
                         <td height=20>- 아래 금액은 부가세별도 / 배송비별도 금액입니다.</td>
                       </tr>
                       <tr>
-<? if($_SESSION['chu1000'] == "printmong"){ ?>
+<?php if($_SESSION['chu1000'] == "printmong"){ ?>
                         <td height=20><strong>- 주문접수이메일 : printmong@daum.net</strong> (이메일로 보내주시면 더욱 접수가 빠릅니다.)</td>
-<?} else if($_SESSION['chu1000'] == "hunminprint"){ ?>
+<?php } else if($_SESSION['chu1000'] == "hunminprint"){ ?>
                         <td height=20><strong>- 주문접수이메일 : ahn4462@naver.com</strong> (이메일로 보내주시면 더욱 접수가 빠릅니다.)</td>
-<?}else{?>
+<?php }else{?>
                         <td height=20><strong>- 주문접수이메일 : 01075881808@daum.net</strong> (이메일로 보내주시면 더욱 접수가 빠릅니다.)</td>
-<?}?>
+<?php }?>
                       </tr>
 </table>
 
@@ -126,21 +126,21 @@
 														</tr>
 														<tr height="25" bgcolor="#F1EFE6">
 															<td height="25"><div align="center"><strong>디자인편집비</strong></div></td>
-<? if($_SESSION['chu1000'] == "hunminprint"){ ?>
+<?php if($_SESSION['chu1000'] == "hunminprint"){ ?>
 															<td align="right"><b>30,000</b></td>
 															<td align="right"><b>40,000</b></td>
 															<td align="right"><b>30,000</b></td>
 															<td align="right"><b>40,000</b></td>
 															<td align="right"><b>40,000</b></td>
 															<td align="right"><b>50,000</b></td>
-<?}else{?>
+<?php }else{?>
 															<td align="right"><b>20,000</b></td>
 															<td align="right"><b>30,000</b></td>
 															<td align="right"><b>20,000</b></td>
 															<td align="right"><b>30,000</b></td>
 															<td align="right"><b>30,000</b></td>
 															<td align="right"><b>40,000</b></td>
-<?}?>
+<?php }?>
 														</tr>
 												</table>
 
@@ -248,21 +248,21 @@
 														</tr>
 														<tr height="25" bgcolor="#F1EFE6">
 															<td height="25"><div align="center"><strong>디자인편집비</strong></div></td>
-<? if($_SESSION['chu1000'] == "hunminprint"){ ?>
+<?php if($_SESSION['chu1000'] == "hunminprint"){ ?>
 															<td align="right"><b>30,000</b></td>
 															<td align="right"><b>40,000</b></td>
 															<td align="right"><b>30,000</b></td>
 															<td align="right"><b>40,000</b></td>
 															<td align="right"><b>40,000</b></td>
 															<td align="right"><b>50,000</b></td>
-<?}else{?>
+<?php }else{?>
 															<td align="right"><b>20,000</b></td>
 															<td align="right"><b>30,000</b></td>
 															<td align="right"><b>20,000</b></td>
 															<td align="right"><b>30,000</b></td>
 															<td align="right"><b>30,000</b></td>
 															<td align="right"><b>40,000</b></td>
-<?}?>
+<?php }?>
 														</tr>
 												</table>
 

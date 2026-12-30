@@ -1,5 +1,5 @@
-<? include_once "header.php"; ?>
-<?
+<?php include_once "header.php"; ?>
+<?php
   $leftwidth=150; // 좌측여백
   $tablewidth=270; // 테이블 전체넓이
   $width=80; // 테이블 좌측 넓이
@@ -189,9 +189,9 @@ function CheckStrLen(maxlen,field)
 
 <!--- 내용시작 ------->
 
-     <? require_once __DIR__ . "/product_banner.php"; echo product_banner('springnote.gif'); ?>
+     <?php require_once __DIR__ . "/product_banner.php"; echo product_banner('springnote.gif'); ?>
      
-<? include __DIR__ . "/kakao_notice.php"; ?>
+<?php include __DIR__ . "/kakao_notice.php"; ?>
 
 <FORM id="product_form" name="product_form" method="post" enctype="multipart/form-data" style='margin:0px'>
             <input type=hidden name=product_num value='1'>
@@ -297,7 +297,7 @@ function CheckStrLen(maxlen,field)
         <td bgcolor="ffffff">&nbsp;
 	          <input type="file" name="upfile" size="25" maxlength='60' style="BORDER-BOTTOM: 1px solid; BORDER-LEFT: 1px solid; BORDER-RIGHT: 1px solid; BORDER-TOP: 1px solid;" ><br><br>
 		        &nbsp;<b><font color="#CC6600">용량이 큰 파일</font></b>인 경우는
-		                                       <br>&nbsp;<? include "email_attach.php";?>으로  보내주세요.
+		                                       <br>&nbsp;<?php include "email_attach.php";?>으로  보내주세요.
 		    </td>
      </tr>
 <!--------------------------------- 메모시작 ------------------------------------>
@@ -351,13 +351,13 @@ function CheckStrLen(maxlen,field)
                         <td height=20><strong>- 속지는 원하는 내용대로 무료로 디자인해드립니다.</strong></td>
                       </tr>
                       <tr>
-<? if($_SESSION['chu1000'] == "printmong"){ ?>
+<?php if($_SESSION['chu1000'] == "printmong"){ ?>
                         <td height=20><font color=red>- 기타 재질 및 사양은 문의주시면 바로 견적내어 드립니다. (<b>Tel. 010-4147-5796 | printmong@daum.net</b>)</font></td>
-<?} else if($_SESSION['chu1000'] == "hunminprint"){ ?>
+<?php } else if($_SESSION['chu1000'] == "hunminprint"){ ?>
                         <td height=20><font color=red>- 기타 재질 및 사양은 문의주시면 바로 견적내어 드립니다. (<b>Tel. 010-9782-2378 | ahn4462@naver.com</b>)</font></td>
-<?}else{?>
+<?php }else{?>
                         <td height=20><font color=red>- 기타 재질 및 사양은 문의주시면 바로 견적내어 드립니다. <br>&nbsp;&nbsp;(<b>Tel. 010-7588-1808 / 01075881808@daum.net</b>)</font></td>
-<?}?>
+<?php }?>
                       </tr>
 <tr><td height=5></td></tr>
 <tr><td align=center>&nbsp;&nbsp;&nbsp;&nbsp;
@@ -386,7 +386,7 @@ function CheckStrLen(maxlen,field)
                         <td align="center" bgcolor="#E6E6E6"><strong>연습장 </strong></td>
                         <td align="center" bgcolor="#E6E6E6"><strong>종합장 </strong></td>
                       </tr>
-<? if($_SESSION['chu1000'] == "printmong"){?>
+<?php if($_SESSION['chu1000'] == "printmong"){?>
                       <tr>
                         <td align="center" class="tdbr2"><span class="style2">100권 </span></td>
                         <td align="center" class="tdbr2" colspan=2>180,000 <font color=blue>(권당 1,800원)</font></td>
@@ -436,7 +436,7 @@ function CheckStrLen(maxlen,field)
                         <td align="center" class="tdbr2">130,000</td>
                         <td align="center" class="tdbr2">200,000</font></td>
                       </tr>
-<?}else{?>
+<?php }else{?>
                       <tr>
                         <td align="center" class="tdbr2"><span class="style2">100권 </span></td>
                         <td align="center" class="tdbr2" colspan=2>160,000 <font color=blue>(권당 1,600원)</font></td>
@@ -486,7 +486,7 @@ function CheckStrLen(maxlen,field)
                         <td align="center" class="tdbr2">130,000</td>
                         <td align="center" class="tdbr2">200,000</font></td>
                       </tr>
-<?}?>
+<?php }?>
                     </table></td>
                   </tr>
 
@@ -508,12 +508,12 @@ function CheckStrLen(maxlen,field)
 </div>
 
 
-<? include "sample_note_springnote.php"; ?>
+<?php include "sample_note_springnote.php"; ?>
 
 <!--<p align=center><img src="myimg/note_price.gif"></p>-->
 
 <br><br>
-<? include "select_estimate_ask_img.php";?>
+<?php include "select_estimate_ask_img.php";?>
 
 
 
@@ -586,4 +586,4 @@ function CostChange()  // ★★★★ 가격계산 ★★★★
 //-->
 </SCRIPT>
 
-<? include_once "footer.php";?>
+<?php include_once "footer.php";?>

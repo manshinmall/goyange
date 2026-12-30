@@ -35,7 +35,7 @@ p{font size=11pt;}
                 <td width="320">
 
 
-<?
+<?php
   $cnt = 16; // 샘플개수
 
   $imgcount[1] = "5";  // 작은이미지수
@@ -156,7 +156,7 @@ p{font size=11pt;}
   $link[16] = "{$g4['path']}/namecard_card.php";
 ?>
 
-<?	
+<?php	
   for($i=1;$i<=$cnt; $i++){
 ?>
 
@@ -173,14 +173,14 @@ p{font size=11pt;}
                       <tr>
                         <td height="8"></td>
                       </tr>
-<?	
+<?php	
   $ea = $imgcount[$i];
   for($j=0;$j<$ea; $j++){
 ?>
                       <tr>
                         <td><span style="cursor:hand" onMouseover="chImg('kim_<?=$i?>','n_<?=$i?>0<?=$j?>_b')"><img onmouseover="this.style.filter='Alpha(Opacity=50)'"  onmouseout="this.style.filter=''" src="/img/namecard_sample/n_<?=$i?>0<?=$j?>_b.gif" width="30" height="24"></span></td>
                       </tr>
-<?}?>
+<?php }?>
                       <tr>
                         <td height="4"></td>
                       </tr>
@@ -211,7 +211,7 @@ p{font size=11pt;}
 
 <hr width=651 color=lightgrey size=1>
 
-<? } ?>
+<?php } ?>
 
                </td>
              </tr>

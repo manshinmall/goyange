@@ -1,4 +1,4 @@
-<?
+<?php
    include "lotto_header1.php";
    include "lib/func.php";
    $connect = dbconn();
@@ -24,13 +24,13 @@
 <table border=0 width=550 bordercolor=lightgrey cellpadding=0 cellspacing=0 align=center>
   <tr height=30>
     <td align=center>
-<?
+<?php
    $q1 = "select distinct(code) from Go_lotto_num where email = '$email' "; 
    $r1 = mysql_query($q1, $connect); 
    while($d1 = mysql_fetch_array($r1)){
 ?>
       ▶ <a href="lotto_admin_list.php?code=<?= $d1['code']?>&email=<?=$email?>"><b><?= $d1['code']?></b></a> &nbsp;&nbsp;
-<?
+<?php
    }
 ?>
     </td>
@@ -51,7 +51,7 @@
  <table border=0 width=500 align=center>
   <tr>
 
-<?
+<?php
    $num_per_line = 2 ;
    $i=1; 
 
@@ -63,32 +63,32 @@
    if ($mod==0){
 ?>
      <td>
-       ▶ <? if($d2['dangchum'] == "1") { ?>
+       ▶ <?php if($d2['dangchum'] == "1") { ?>
           <a href='#' title='당첨되어 재등록된 것입니다.'>[<?=$d2['cishu']?>회] <?=$d2['lotto_num']?></a>
-          <? } else { ?>
+          <?php } else { ?>
           [<?=$d2['cishu']?>회] <?=$d2['lotto_num']?>
-          <? } ?>
-          ( <? if($d2['result'] =="-1") { echo "꽝"; }
+          <?php } ?>
+          ( <?php if($d2['result'] =="-1") { echo "꽝"; }
                else if($d2['result'] =="0") { echo "추첨전"; }
                else { echo "<b>{$d2['result']}등당첨</b>"; }
             ?>
           )&nbsp;&nbsp;
 
-<? } else { ?>
+<?php } else { ?>
    <tr>
      <td>
-       ▶ <? if($d2['dangchum'] == "1") { ?>
+       ▶ <?php if($d2['dangchum'] == "1") { ?>
           <a href='#' title='당첨되어 재등록된 것입니다.'>[<?=$d2['cishu']?>회] <?=$d2['lotto_num']?></a>
-          <? } else { ?>
+          <?php } else { ?>
           [<?=$d2['cishu']?>회] <?=$d2['lotto_num']?>
-          <? } ?>
-          ( <? if($d2['result'] =="-1") { echo "꽝"; }
+          <?php } ?>
+          ( <?php if($d2['result'] =="-1") { echo "꽝"; }
                else if($d2['result'] =="0") { echo "추첨전"; }
                else { echo "<b>{$d2['result']}등당첨</b>"; }
             ?>
           )&nbsp;&nbsp;
 
-<?
+<?php
   } $i++ ; }
 ?>
 
@@ -99,7 +99,7 @@
 </table>
 
 
-<?
+<?php
  if(!$start) $start = 1; 
 
   // 전체 페이지 구하기 
@@ -148,7 +148,7 @@
   </tr>
 </table>
 
-<?
+<?php
   $q3 = "select * from Go_lotto where code = '$code' and cata = '0' and dangchum = '0' ";
 	if($Search_Text){ 
      $q3 .= " and code like '%$Search_Text%' or guke like '%$Search_Text%' or hp3 like '%$Search_Text%' or email like '%$Search_Text%' ";
@@ -168,21 +168,21 @@
      <td align=center width=100><?=$d3['hp1']?>-<?=$d3['hp2']?>-<?=$d3['hp3']?></td>
      <td align=center width='%'><?=$d3['email']?></td>
      <td width=60 align=center>
-  <? if($d3['memo']) { ?>
+  <?php if($d3['memo']) { ?>
         <a href="lotto_admin_list_memo.php?no=<?= $d3['no']?>" title="메모글보기" rel="facebox">글보기</a>
-  <? } ?>
+  <?php } ?>
      </td>
      <td width=80 align=center><?=substr($d3['regdate'],0,10)?></td>
   </tr>
 </table>
-<?  }  ?>
+<?php  }  ?>
 
 <br>
 <table border=0 width=550 cellpadding=0 cellspacing=0 align=center>
   <tr>
      <td align=center>
 
-<? 
+<?php 
     $a = $start - 5; 
     $b = $start + 5; 
 
@@ -196,26 +196,26 @@
     if($next>=$pages) $next = $pages; 
 ?> 
 
-<? if($prev!=1){ ?> 
+<?php if($prev!=1){ ?> 
 <a href=<?=$PHP_SELF?>?start=1<?=$href?>&code=<?=$code?>&email=<?=$email?>>맨처음</a> 
-<? } ?> 
+<?php } ?> 
 
 <a href=<?=$PHP_SELF?>?start=<?=$prev?><?=$href?>&code=<?=$code?>&email=<?=$email?>>[이전]</a> 
 
-<? 
+<?php 
    for($i=$a; $i<=$b; $i++){ 
 
      if($start==$i) {?> 
         <b><?=$i?></b> 
-     <? } else {  ?> 
+     <?php } else {  ?> 
        <a href=<?=$PHP_SELF?>?start=<?=$i?><?=$href?>&code=<?=$code?>&email=<?=$email?>>[<?=$i?>]</a> 
-   <? } ?> 
+   <?php } ?> 
 
-<? } ?> 
+<?php } ?> 
 
-<? if($next!=$pages){ ?> 
+<?php if($next!=$pages){ ?> 
 <a href=<?=$PHP_SELF?>?start=<?=$next?><?=$href?>&code=<?=$code?>&email=<?=$email?>>[다음]</a> 
-<? } ?> 
+<?php } ?> 
 
 <a href=<?=$PHP_SELF?>?start=<?=$pages?><?=$href?>&code=<?=$code?>&email=<?=$email?>>마지막</a> 
 
@@ -231,7 +231,7 @@
 </table>
 
 
-<?
+<?php
    mysql_close($connect);  
    include "lotto_footer.php";
 ?>

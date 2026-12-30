@@ -1,4 +1,4 @@
-<?
+<?php
   session_start();
   include "lib.php"; 
   $connect = dbconn(); 
@@ -10,7 +10,7 @@
 
   <?=$data['email']?><br>
 
-<? }
+<?php }
     mysql_close($connect);  
 ?> 
 <script>

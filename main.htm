@@ -1,4 +1,4 @@
-<? $modern_main = true; include "_modern_head.php"; ?>
+<?php $modern_main = true; include "_modern_head.php"; ?>
 <?php require_once __DIR__ . '/sample_grid.php'; ?>
 <?php require_once __DIR__ . '/cat_icons.php'; ?>
 
@@ -88,7 +88,7 @@
   <div class="m-panel">
     <h3>전단지 샘플보기 <a href="sample_all.php<?=$c?>">더보기</a></h3>
     <div class="m-panel-body">
-<?
+<?php
   $q_sample = "select * from Go_sample where cata='jundan' order by no desc limit 8";
   $r_sample = mysql_query($q_sample, $connect);
   sample_gallery_render($r_sample, array('class' => 'm-samples-4', 'more' => ''));
@@ -97,13 +97,13 @@
   </div>
   <div class="m-panel">
     <h3>공지사항 <a href="gongji_list.php<?=$c?>">더보기</a></h3>
-    <div class="m-panel-body"><? include "main_gongji.php"; ?></div>
+    <div class="m-panel-body"><?php include "main_gongji.php"; ?></div>
   </div>
 </div>
 
 <div class="m-panel m-order">
   <h3>최근 주문 내역 <a href="myorderlist.php<?=$c?>">주문조회</a></h3>
-<?
+<?php
   if(!$start) $start = 1;
   $query = "select count(*) from Go_order_list where 1 ";
   if($Search_Text){
@@ -125,7 +125,7 @@
       <th>수량(건수)</th>
       <th>처리</th>
     </tr>
-<?
+<?php
   $query = "select * from Go_order_list where 1 ";
   if($Search_Text){
       $query .= " and kind_code like '%$Search_Text%' ";
@@ -136,16 +136,16 @@
   while($drow = mysql_fetch_array($result)){
 ?>
     <tr>
-      <td><?if($drow['chu1000'] == "printmong"){?><b><?=$drow['name']?></b><?}else{?><?=$drow['name']?><?}?></td>
+      <td><?php if($drow['chu1000'] == "printmong"){?><b><?=$drow['name']?></b><?php }else{?><?=$drow['name']?><?php }?></td>
       <td><?=$drow['kind_code']?></td>
       <td><?=$drow['paper_code']?>/<?=$drow['color_code']?></td>
-      <td><?=number_format($drow['qty_code'])?> <? if($drow['kind_code'] == "NCR" || $drow['kind_code'] == "간이영수증" || $drow['kind_code'] == "팜플렛" || $drow['kind_code'] == "노트") {?>권<? } else { ?>매<? } ?> (<?=$drow['product_num']?>건)</td>
+      <td><?=number_format($drow['qty_code'])?> <?php if($drow['kind_code'] == "NCR" || $drow['kind_code'] == "간이영수증" || $drow['kind_code'] == "팜플렛" || $drow['kind_code'] == "노트") {?>권<?php } else { ?>매<?php } ?> (<?=$drow['product_num']?>건)</td>
       <td><span class="m-status"><?=$l[$drow['chuli']]?></span></td>
     </tr>
-<? }
+<?php }
   mysql_close($connect);
 ?>
   </table>
 </div>
 
-<? include "_modern_foot.php"; ?>
+<?php include "_modern_foot.php"; ?>

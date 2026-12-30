@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/lib/compat.php';
 require_once __DIR__ . '/sample_img.php';
 if (!function_exists('sample_cata_label')) {
 function sample_cata_label($cata) {

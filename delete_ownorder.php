@@ -1,5 +1,6 @@
-<? 
-session_save_path('/home/bimchi/www/tmp');
+<?php 
+require_once __DIR__ . '/lib/compat.php';
+if (is_dir('/home/bimchi/www/tmp') && is_writable('/home/bimchi/www/tmp')) session_save_path('/home/bimchi/www/tmp');
 session_cache_limiter('nocache, must_revalidate');
 session_cache_expire('180');
 
@@ -8,8 +9,8 @@ session_cache_expire('180');
 //   include "lib/func.php";
 //   $connect = dbconn();
 
-	$connect = mysql_connect("localhost","bimchi","ut7478") or die(mysql_error());
- 	 mysql_select_db("bimchi",$connect);
+	$connect = mysql_connect(GOPRINT_DB_HOST, GOPRINT_DB_USER, GOPRINT_DB_PASS) or die(mysql_error());
+ 	 mysql_select_db(GOPRINT_DB_NAME, $connect);
 
 	$query = "select member_id from Go_member";
 	$result = mysql_query($query, $connect);
@@ -37,7 +38,7 @@ session_cache_expire('180');
   alert (" 삭제권한이 없습니다.");
   location.href='javascript:history.go(-1);'
 </script>
-<?
+<?php
     }
 ?>
 

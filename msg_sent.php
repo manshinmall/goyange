@@ -1,6 +1,6 @@
-<? include_once "header.php"; ?>
+<?php include_once "header.php"; ?>
 
-<?
+<?php
   $leftwidth=150; // 좌측여백
   $tablewidth=270; // 테이블 전체넓이
   $width=80; // 테이블 좌측 넓이
@@ -11,7 +11,7 @@
 
 <!--- 내용시작 ------->
 
-<?
+<?php
   if(!$start) $start = 1; 
 
   // 전체 페이지 구하기 
@@ -90,7 +90,7 @@
    </tr>
   </TABLE>
 
-<?
+<?php
   $query = "select * from Go_msg where from_id = '{$_SESSION['member_id']}' " ; 
 	if($Search_Text){ 
      		$query .= " and subject like '%$Search_Text%' "; 
@@ -107,11 +107,11 @@
   <table border=0 bordercolor=red width="550" align="center"> 
    <tr>
 	      <td width="15%"><?= $data['to_id']?></td>
-  <? if($data['count'] == "0") { ?>
+  <?php if($data['count'] == "0") { ?>
         <td width="%"><a href="msg_sent_view.php?no=<?= $data['no']?>">&nbsp;&nbsp;&nbsp;<b><?= $data['subject']?></b></a> <img src="img/new.gif"></td>
-  <? } else { ?>
+  <?php } else { ?>
         <td width="%"><a href="msg_sent_view.php?no=<?= $data['no']?>">&nbsp;&nbsp;&nbsp;<?= $data['subject']?></a></td>
-  <? } ?>
+  <?php } ?>
 	      <td width="15%" align=center><?=substr($data['regdate'],0,10)?></td>
         <td width='10%' align='center'><a href='delete_msg_list.php?no=<?= $data['no']?>&del=sbox' onclick="return confirm('정말 삭제할까요?');">삭제</td>
    </tr>
@@ -122,7 +122,7 @@
 
    </table>
 
-<?   }   ?>
+<?php   }   ?>
    <table>
      <tr align="center">
           <td width=550 height=5 bgcolor="#ffffff"></td>
@@ -137,7 +137,7 @@
 
 
 <div align="center">
-<? 
+<?php 
     $a = $start - 5; 
     $b = $start + 5; 
 
@@ -151,26 +151,26 @@
     if($next>=$pages) $next = $pages; 
 ?> 
 
-<? if($prev!=1){ ?> 
+<?php if($prev!=1){ ?> 
 <a href=<?=$PHP_SELF?>?start=1<?=$href?>>맨처음</a> 
-<? } ?> 
+<?php } ?> 
 
 <a href=<?=$PHP_SELF?>?start=<?=$prev?><?=$href?>>[이전]</a> 
 
-<? 
+<?php 
    for($i=$a; $i<=$b; $i++){ 
 
      if($start==$i) {?> 
         <b><?=$i?></b> 
-     <? } else {  ?> 
+     <?php } else {  ?> 
        <a href=<?=$PHP_SELF?>?start=<?=$i?><?=$href?>>[<?=$i?>]</a> 
-   <? } ?> 
+   <?php } ?> 
 
-<? } ?> 
+<?php } ?> 
 
-<? if($next!=$pages){ ?> 
+<?php if($next!=$pages){ ?> 
 <a href=<?=$PHP_SELF?>?start=<?=$next?><?=$href?>>[다음]</a> 
-<? } ?> 
+<?php } ?> 
 
 <a href=<?=$PHP_SELF?>?start=<?=$pages?><?=$href?>>마지막</a> 
 
@@ -197,7 +197,7 @@
        </table>    
     </TD>
 
-<?
+<?php
     mysql_close($connect);  
     include_once "footer.php"; 
 ?> 

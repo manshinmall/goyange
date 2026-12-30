@@ -1,4 +1,4 @@
-<?
+<?php
    include "lotto_header.php";
    include "lib/func.php";
    $connect = dbconn();
@@ -44,7 +44,7 @@ function kim2(){
 
 
 
-<?
+<?php
 // 특정시간에만 응모가능
 $chk1=array("Sat");
 $chk2=array("Sun");
@@ -74,7 +74,7 @@ if(($rst && $rst1) || $rst3){
 </table>
 </form>
 
-<? } else { ?>
+<?php } else { ?>
 
 <form name=lotto action="lotto_post.php" method=post onsubmit="return kim();">
 <table border=0 cellpadding=0 cellspacing=0 align=center background="img/lotto_001.png" width=400 height=130>
@@ -91,7 +91,7 @@ if(($rst && $rst1) || $rst3){
 </table>
 </form>
 
-<? } ?>
+<?php } ?>
 
 
 
@@ -105,7 +105,7 @@ if(($rst && $rst1) || $rst3){
 
 
 
-<?
+<?php
   if(!$start) $start = 1; 
 
   // 전체 페이지 구하기 
@@ -141,7 +141,7 @@ if(($rst && $rst1) || $rst3){
    <tr><td height=10></td></tr>
  </table>
 
-<?
+<?php
   $query = "select * from Go_gongji where cata = 'lotto' " ; 
 	if($Search_Text){ 
      		$query .= " and subject like '%$Search_Text%' "; 
@@ -160,7 +160,7 @@ if(($rst && $rst1) || $rst3){
     <tr height=25 onMouseOver=this.style.backgroundColor='#FAFDFE' onMouseOut=this.style.backgroundColor=''>
 	      <td width="5%" align=center><img src="img/bullet.gif"></td>
         <td width="%">&nbsp;&nbsp;&nbsp;<a href="gongji_view.php?no=<?= $data['no']?>" rel="facebox"><?= $data['subject']?></a>
-           <? if($data['comment']){ ?><font size=2>[<?=$data['comment']?>]</a><? } ?>
+           <?php if($data['comment']){ ?><font size=2>[<?=$data['comment']?>]</a><?php } ?>
         </td>
 	      <td width="20%" align=center><?=substr($data['regdate'],2,8)?></td>
    </tr>
@@ -170,7 +170,7 @@ if(($rst && $rst1) || $rst3){
 
    </table>
 
-<? $cnt++ ; }   ?>
+<?php $cnt++ ; }   ?>
    <table>
      <tr align="center">
           <td width=300 height=5 bgcolor=""></td>
@@ -181,13 +181,13 @@ if(($rst && $rst1) || $rst3){
          </tr>
        </TABLe>
 
-<? if ($_SESSION['member_id'] == "bimchi") { ?>
+<?php if ($_SESSION['member_id'] == "bimchi") { ?>
   <p align=center><a href="lotto_num_input.php">신규로또입력</a></p>
-<? } ?>
+<?php } ?>
 
  <!------// 공지사항 ----------> 
 
 
 
 
-<? include "lotto_footer.php"; ?>
+<?php include "lotto_footer.php"; ?>

@@ -1,13 +1,13 @@
-<? include_once "header.php"; ?>
+<?php include_once "header.php"; ?>
 
-<? if(!$_SESSION['member_id']) { ?>
+<?php if(!$_SESSION['member_id']) { ?>
    <script>
      alert("로그인상태에서만 쪽지보내기를 하실 수 있습니다.");
      location.href = "javascript:history.go(-1)";
    </script>
-<? } else { ?>
+<?php } else { ?>
 
-<?
+<?php
   $leftwidth=150; // 좌측여백
   $tablewidth=270; // 테이블 전체넓이
   $width=80; // 테이블 좌측 넓이
@@ -144,7 +144,7 @@ Parent.insertBefore(Table, objTmp);
      <tr>
         <td align=right colspan=4 height=25>
            <a href="msg_write.php"><b>쪽지보내기</b></a>&nbsp;|&nbsp;
-    <? if($_SESSION['member_id'] == "bimchi") { ?>  <a href="msg_sent.php">보낸쪽지보관함</a>&nbsp;|&nbsp; <? } ?>
+    <?php if($_SESSION['member_id'] == "bimchi") { ?>  <a href="msg_sent.php">보낸쪽지보관함</a>&nbsp;|&nbsp; <?php } ?>
            <a href="msg_list.php">받은쪽지보관함</a>
         </td>
      </tr>
@@ -153,11 +153,11 @@ Parent.insertBefore(Table, objTmp);
   <tr>
     <td width=50>&nbsp;</td>
     <td><li>받는이</td>
-<? if($_SESSION['member_id'] == 'bimchi') { ?>
+<?php if($_SESSION['member_id'] == 'bimchi') { ?>
     <td><input class="input_login" type=text name=to_id value="<?=$kjh?>"></td>
-<? } else { ?>
+<?php } else { ?>
     <td><input type=hidden name=to_id value="bimchi"><b>고양이인쇄 관리자</b> (앞)</td>
-<? } ?>
+<?php } ?>
   </tr>
 
   <tr>
@@ -194,5 +194,5 @@ Parent.insertBefore(Table, objTmp);
        </table>    
     </TD>
 
-<?  include_once "footer.php";  ?>
-<? } ?>
+<?php  include_once "footer.php";  ?>
+<?php } ?>

@@ -1,4 +1,4 @@
-<?
+<?php
 session_save_path('/home/bimchi/www/tmp');
 session_cache_limiter('nocache, must_revalidate');
 session_cache_expire('180');

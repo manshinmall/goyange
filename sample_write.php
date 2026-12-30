@@ -1,4 +1,4 @@
-<? include_once "header.php"; ?>
+<?php include_once "header.php"; ?>
 
            <Td align=center valign=top>
 
@@ -31,7 +31,7 @@
        <option value='sticker'>스티커</option>
        <option value='hyunsoo'>현수막</option>
        <option value='namecard_chinese'>중국어명함</option>
-       <option value='ncr' <?if($cata == "ncr"){?> selected <?}?>>영수증/NCR</option>
+       <option value='ncr' <?php if($cata == "ncr"){?> selected <?php }?>>영수증/NCR</option>
      </select>
   </TD>
 </TR>
@@ -71,7 +71,7 @@
          </tr>
        </table>    
     </TD>
-<?
+<?php
     mysql_close($connect);  
     include_once "footer.php";
 ?> 

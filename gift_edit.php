@@ -1,10 +1,10 @@
-<? include_once "header.php"; ?>
+<?php include_once "header.php"; ?>
 
 
     <Td align=center valign=top>
       <!----- 중간내용  ------>
 
-<?
+<?php
   $query = "select * from Go_gift where no=$no " ; 
   $result = mysql_query($query, $connect); 
   $data = mysql_fetch_array($result);
@@ -38,17 +38,17 @@
   <TD WIDTH=100 bgcolor=#f2f2f2><li>분류</TD>
   <TD>
      <select name=cata>
-       <option value='tissue_gak' <? if($data['cata'] =="tissue_gak") echo "selected"?>>각티슈</option>
-       <option value='diary' <? if($data['cata'] =="diary") echo "selected"?>>다이어리</option>
-       <option value='tissue' <? if($data['cata'] =="tissue") echo "selected"?>>물티슈</option>
-       <option value='lighter' <? if($data['cata'] =="lighter") echo "selected"?>>라이타</option>
-       <option value='ballpen' <? if($data['cata'] =="ballpen") echo "selected"?>>볼펜</option>
-       <option value='opener' <? if($data['cata'] =="opener") echo "selected"?>>자석오프너</option>
-       <option value='banner' <? if($data['cata'] =="banner") echo "selected"?>>배너</option>
-       <option value='buchae' <? if($data['cata'] =="buchae") echo "selected"?>>부채</option>
-       <option value='calendar' <? if($data['cata'] =="calendar") echo "selected"?>>달력</option>
-       <option value='postit' <? if($data['cata'] =="postit") echo "selected"?>>포스트잇</option>
-       <option value='ja' <? if($data['cata'] =="ja") echo "selected"?>>홍보용자/줄자</option>
+       <option value='tissue_gak' <?php if($data['cata'] =="tissue_gak") echo "selected"?>>각티슈</option>
+       <option value='diary' <?php if($data['cata'] =="diary") echo "selected"?>>다이어리</option>
+       <option value='tissue' <?php if($data['cata'] =="tissue") echo "selected"?>>물티슈</option>
+       <option value='lighter' <?php if($data['cata'] =="lighter") echo "selected"?>>라이타</option>
+       <option value='ballpen' <?php if($data['cata'] =="ballpen") echo "selected"?>>볼펜</option>
+       <option value='opener' <?php if($data['cata'] =="opener") echo "selected"?>>자석오프너</option>
+       <option value='banner' <?php if($data['cata'] =="banner") echo "selected"?>>배너</option>
+       <option value='buchae' <?php if($data['cata'] =="buchae") echo "selected"?>>부채</option>
+       <option value='calendar' <?php if($data['cata'] =="calendar") echo "selected"?>>달력</option>
+       <option value='postit' <?php if($data['cata'] =="postit") echo "selected"?>>포스트잇</option>
+       <option value='ja' <?php if($data['cata'] =="ja") echo "selected"?>>홍보용자/줄자</option>
      </select>  
   <?=$data['cata']?></TD>
 </TR>
@@ -102,7 +102,7 @@
 
 </td>
 
-<?
+<?php
     mysql_close($connect);  
     include_once "footer.php";
 ?> 

@@ -1,4 +1,4 @@
-<?
+<?php
   session_start();   // 제일 먼저 들어와야 함
 
   include "lib.php"; 
@@ -40,7 +40,7 @@
    location.href='print_orderview.php?no=<?=$no?>'; 
 </script>
 
-<?
+<?php
 mysql_close($connect);
 ?>
 

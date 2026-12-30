@@ -1,4 +1,4 @@
-<? 
+<?php 
    header("Content-Type: text/html; charset=utf-8"); 
    include "lib/func.php";
    $connect = dbconn();
@@ -27,7 +27,7 @@
 
 
 
-<?
+<?php
   $where = "where 1";
 
   if(!$start) $start = 1; 
@@ -93,7 +93,7 @@
    </tr>
   </TABLE>
 
-<?
+<?php
   $query = "select * from Go_email $where ";
 	if($Search_Text){ 
      		$query .= " and (email1 like '%$Search_Text%' or email2 like '%$Search_Text%' or hp like '%$Search_Text%' or cata like '%$Search_Text%')"; 
@@ -107,7 +107,7 @@
   while($data = mysql_fetch_array($result)){
 ?> 
 
-  <?
+  <?php
     if($cnt%2==0) { 
       $kk = "#ffffff" ; 
       } else { 
@@ -121,7 +121,7 @@
 	      <td width="8%" align=center><?=$total - $cnt - (($start-1)*$pagenum) ?>	</td>
 	      <td width="15%" align=center><?= $data['cata']?></td>
 	      <td width="" align=center><?= $data['email1']?>@<?= $data['email2']?>,</td>
-	      <td width="15%" align=center><? if($data['hp']) { echo $data['hp'];} else { echo "&nbsp;";} ?></td>
+	      <td width="15%" align=center><?php if($data['hp']) { echo $data['hp'];} else { echo "&nbsp;";} ?></td>
 	      <td width="12%" align=center>
             <a href=step_count.php?step=-1&id=email&no=<?=$data['no']?>&start=<?=$start?>&Search_Text=<?=$Search_Text?><?=$href?>> ◀</a>&nbsp;<?=$data['count_email']?>&nbsp;
       		  <a href=step_count.php?step=1&id=email&no=<?=$data['no']?>&start=<?=$start?>&Search_Text=<?=$Search_Text?><?=$href?>> ▶</a>
@@ -135,7 +135,7 @@
    </tr>
    </table>
 
-<? $cnt++ ;  }   ?>
+<?php $cnt++ ;  }   ?>
    <table>
      <tr align="center">
           <td width=650 height=5 bgcolor="#ffffff"></td>
@@ -150,7 +150,7 @@
 
 
 <div align="center">
-<? 
+<?php 
     $a = $start - 5; 
     $b = $start + 5; 
 
@@ -164,26 +164,26 @@
     if($next>=$pages) $next = $pages; 
 ?> 
 
-<? if($prev!=1){ ?> 
+<?php if($prev!=1){ ?> 
 <a href=<?=$PHP_SELF?>?start=1<?=$href?>>맨처음</a> 
-<? } ?> 
+<?php } ?> 
 
 <a href=<?=$PHP_SELF?>?start=<?=$prev?><?=$href?>>[이전]</a> 
 
-<? 
+<?php 
    for($i=$a; $i<=$b; $i++){ 
 
      if($start==$i) {?> 
         <b><?=$i?></b> 
-     <? } else {  ?> 
+     <?php } else {  ?> 
        <a href=<?=$PHP_SELF?>?start=<?=$i?><?=$href?>>[<?=$i?>]</a> 
-   <? } ?> 
+   <?php } ?> 
 
-<? } ?> 
+<?php } ?> 
 
-<? if($next!=$pages){ ?> 
+<?php if($next!=$pages){ ?> 
 <a href=<?=$PHP_SELF?>?start=<?=$next?><?=$href?>>[다음]</a> 
-<? } ?> 
+<?php } ?> 
 
 <a href=<?=$PHP_SELF?>?start=<?=$pages?><?=$href?>>마지막</a> 
 
@@ -205,7 +205,7 @@
   <table border=1 cellpadding=0 cellspacing=0 bordercolor=red width="420">
     <tr height=30>
       <td>
-<?
+<?php
   $query = "select * from Go_email where 1 " ; 
 	if($Search_Text){ 
      		$query .= " and email1 like '%$Search_Text%' or email2 like '%$Search_Text%' or hp like '%$Search_Text%' or cata like '%$Search_Text%'"; 

@@ -1,5 +1,5 @@
 <?php require_once __DIR__ . '/sample_img.php'; ?>
-<? include "header.php"; ?>
+<?php include "header.php"; ?>
            <Td align=center valign=top>
 
 
@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="lightbox/css/lightbox.css" type="text/css" media="screen" />
 <!----------// 이미지 lightbox ------------>
 
-<?
+<?php
   if($cata == 'lighter') {
     $width=150;
     $height=150;  
@@ -51,7 +51,7 @@
   }
 ?>
 
-<?
+<?php
   if($cata == 'banner') {
     $t_width=190;
   } else {
@@ -60,7 +60,7 @@
 ?>
 
 
-<?
+<?php
   if(!$start) $start = 1; 
 
   // 전체 페이지 구하기 
@@ -83,7 +83,7 @@
   $s = $pagenum * ($start-1); 
 ?>
 
-<?
+<?php
   if($cata == "lighter") { $name = '라이타';}
   if($cata == "ballpen") { $name = '볼펜';}
   if($cata == "opener") { $name = '오프너';}
@@ -97,7 +97,7 @@
   if($cata == "tissue_gak") { $name = '홍보용 각티슈';}
   if($cata == "diary") { $name = '다이어리';}
 ?>
-<? require_once __DIR__ . "/product_banner.php";
+<?php require_once __DIR__ . "/product_banner.php";
   $__gift_banner = array(
     'calendar' => 'gift_calendar', 'postit' => 'gift_postit', 'diary' => 'gift_diary',
     'tissue' => 'gift_tissue', 'tissue_gak' => 'gift_tissue_gak', 'buchae' => 'gift_buchae',
@@ -137,7 +137,7 @@
 
 <TABLE border=0 bordercolor=black cellspacing="0" cellpadding="0" width="630" border="0">
      <TR><TD height=10></TD></TR>
-<? 
+<?php 
   if ($_SESSION['member_id'] == "bimchi") {
   echo("        <TR> ");
   echo("            <TD> <p align=center><a href='gift_write.php?cata=$cata'>>>판촉물입력<<</p> </TD> ");
@@ -148,7 +148,7 @@
 
     <table border="0" bordercolor="lightgrey" align="center" width="95%" cellspacing="5" cellpadding="3">
       <tr>
-<?
+<?php
 
   $num_per_line = 3 ;
   $i=1; 
@@ -174,70 +174,70 @@
      <TD background="img/sp_middle.gif">
 
          <center>
-     <? $__local = sample_local_src($data, 'upfile_gift');
+     <?php $__local = sample_local_src($data, 'upfile_gift');
         if ($__local !== '') {
            echo ("<a href='$__local' rel='lightbox' title='{$data['pum']}'><img src='$__local' border='0' width='$width' height='$height'></a>");
         } else {
            echo ("<div style='width:{$width}px;height:{$height}px;line-height:{$height}px;background:#f2f2f2;color:#888;font-size:12px;border:1px solid #ddd;text-align:center;'>샘플 준비중</div>");
      } ?>
 
-<? if($cata == 'banner') { ?>
+<?php if($cata == 'banner') { ?>
 <table WIDTH="<?=$t_width?>" BORDER="0" align="center" CELLPADDING=2 CELLSPACING=2 valign="top">
   <tr><td align=center><a href="gift_view_banner.php?no=<?= $data['no']?>&cata=<?=$cata?>"><b><?= $data['pum']?></b></a></td></tr>
   <tr><td align=center>￦ <?=$data['danjia']?>원/개</td></tr>
   <tr><td align=center>
   <a href="gift_view_banner.php?no=<?= $data['no']?>&cata=<?=$cata?>"><img src="img/jumun.gif" border="0"></a></td></tr>
 </table>
-<? } else if($cata == 'postit') { ?>
+<?php } else if($cata == 'postit') { ?>
 <table WIDTH="<?=$t_width?>" BORDER="0" align="center" CELLPADDING=2 CELLSPACING=2 valign="top">
   <tr><td align=center><a href="postit.php?no=<?= $data['no']?>&cata=<?=$cata?>"><b><?= $data['pum']?></b></a></td></tr>
   <tr><td align=center>￦ <?=$data['danjia']?>원/개</td></tr>
   <tr><td align=center>
   <a href="postit.php?no=<?= $data['no']?>&cata=<?=$cata?>"><img src="img/jumun.gif" border="0"></a></td></tr>
 </table>
-<? } else if($cata == 'invitation') { ?>
+<?php } else if($cata == 'invitation') { ?>
 <table WIDTH="<?=$t_width?>" BORDER="0" align="center" CELLPADDING=2 CELLSPACING=2 valign="top">
   <tr><td align=center><a href="invitation.php?no=<?= $data['no']?>&cata=<?=$cata?>"><b><?= $data['pum']?></b></a></td></tr>
   <tr><td align=center>￦ <?=$data['danjia']?>원/개</td></tr>
   <tr><td align=center>
   <a href="invitation.php?no=<?= $data['no']?>&cata=<?=$cata?>"><img src="img/jumun.gif" border="0"></a></td></tr>
 </table>
-<? } else if($cata == 'diary') { ?>
+<?php } else if($cata == 'diary') { ?>
 <table WIDTH="<?=$t_width?>" BORDER="0" align="center" CELLPADDING=2 CELLSPACING=2 valign="top">
   <tr><td align=center><a href="diary.php?no=<?= $data['no']?>&cata=<?=$cata?>"><b><?= $data['pum']?></b></a></td></tr>
   <tr><td align=center>￦ <?=$data['danjia']?>원/개</td></tr>
   <tr><td align=center>
   <a href="diary.php?no=<?= $data['no']?>&cata=<?=$cata?>"><img src="img/jumun.gif" border="0"></a></td></tr>
 </table>
-<? } else if($cata == 'ja') { ?>
+<?php } else if($cata == 'ja') { ?>
 <table WIDTH="<?=$t_width?>" BORDER="0" align="center" CELLPADDING=2 CELLSPACING=2 valign="top">
   <tr><td align=center><a href="ja.php?no=<?= $data['no']?>&cata=<?=$cata?>"><b><?= $data['pum']?></b></a></td></tr>
   <tr><td align=center>￦ <?=$data['danjia']?>원/개</td></tr>
   <tr><td align=center>
   <a href="ja.php?no=<?= $data['no']?>&cata=<?=$cata?>"><img src="img/jumun.gif" border="0"></a></td></tr>
 </table>
-<? } else if($cata == 'tissue') { ?>
+<?php } else if($cata == 'tissue') { ?>
 <table WIDTH="<?=$t_width?>" BORDER="0" align="center" CELLPADDING=2 CELLSPACING=2 valign="top">
   <tr><td align=center><a href="tissue.php?no=<?= $data['no']?>&cata=<?=$cata?>"><b><?= $data['pum']?></b></a></td></tr>
   <tr><td align=center>￦ <?=$data['danjia']?>원/개</td></tr>
   <tr><td align=center>
   <a href="tissue.php?no=<?= $data['no']?>&cata=<?=$cata?>"><img src="img/jumun.gif" border="0"></a></td></tr>
 </table>
-<? } else if($cata == 'tissue_gak') { ?>
+<?php } else if($cata == 'tissue_gak') { ?>
 <table WIDTH="<?=$t_width?>" BORDER="0" align="center" CELLPADDING=2 CELLSPACING=2 valign="top">
   <tr><td align=center><a href="tissue_gak.php?no=<?= $data['no']?>&cata=<?=$cata?>"><b><?= $data['pum']?></b></a></td></tr>
   <tr><td align=center>￦ <?=$data['danjia']?>원/개</td></tr>
   <tr><td align=center>
   <a href="tissue_gak.php?no=<?= $data['no']?>&cata=<?=$cata?>"><img src="img/jumun.gif" border="0"></a></td></tr>
 </table>
-<? } else {?>
+<?php } else {?>
 <table WIDTH="<?=$t_width?>" BORDER="0" align="center" CELLPADDING=2 CELLSPACING=2 valign="top">
   <tr><td align=center><a href="gift_view.php?no=<?= $data['no']?>&cata=<?=$cata?>"><b><?= $data['pum']?></b></a></td></tr>
   <tr><td align=center>￦ <?=$data['danjia']?>원/개</td></tr>
   <tr><td align=center>
   <a href="gift_view.php?no=<?= $data['no']?>&cata=<?=$cata?>"><img src="img/jumun.gif" border="0"></a></td></tr>
 </table>
-<? } ?>
+<?php } ?>
 
 
 
@@ -249,7 +249,7 @@
   </td>
   </TR> <!-- 내용삭제하면 안됨 -->
 
-<? } else { ?>
+<?php } else { ?>
 
 <!---------  이미지크기만큼 새창열기 --------->
 
@@ -259,70 +259,70 @@
      <TD background="img/sp_middle.gif">
 
          <center>
-     <? $__local = sample_local_src($data, 'upfile_gift');
+     <?php $__local = sample_local_src($data, 'upfile_gift');
         if ($__local !== '') {
            echo ("<a href='$__local' rel='lightbox' title='{$data['pum']}'><img src='$__local' border='0' width='$width' height='$height'></a>");
         } else {
            echo ("<div style='width:{$width}px;height:{$height}px;line-height:{$height}px;background:#f2f2f2;color:#888;font-size:12px;border:1px solid #ddd;text-align:center;'>샘플 준비중</div>");
      } ?>
 
-<? if($cata == 'banner') { ?>
+<?php if($cata == 'banner') { ?>
 <table WIDTH="<?=$t_width?>" BORDER="0" align="center" CELLPADDING=2 CELLSPACING=2 valign="top">
   <tr><td align=center><a href="gift_view_banner.php?no=<?= $data['no']?>&cata=<?=$cata?>"><b><?= $data['pum']?></b></a></td></tr>
   <tr><td align=center>￦ <?=$data['danjia']?>원/개</td></tr>
   <tr><td align=center>
   <a href="gift_view_banner.php?no=<?= $data['no']?>&cata=<?=$cata?>"><img src="img/jumun.gif" border="0"></a></td></tr>
 </table>
-<? } else if($cata == 'postit') { ?>
+<?php } else if($cata == 'postit') { ?>
 <table WIDTH="<?=$t_width?>" BORDER="0" align="center" CELLPADDING=2 CELLSPACING=2 valign="top">
   <tr><td align=center><a href="postit.php?no=<?= $data['no']?>&cata=<?=$cata?>"><b><?= $data['pum']?></b></a></td></tr>
   <tr><td align=center>￦ <?=$data['danjia']?>원/개</td></tr>
   <tr><td align=center>
   <a href="postit.php?no=<?= $data['no']?>&cata=<?=$cata?>"><img src="img/jumun.gif" border="0"></a></td></tr>
 </table>
-<? } else if($cata == 'invitation') { ?>
+<?php } else if($cata == 'invitation') { ?>
 <table WIDTH="<?=$t_width?>" BORDER="0" align="center" CELLPADDING=2 CELLSPACING=2 valign="top">
   <tr><td align=center><a href="invitation.php?no=<?= $data['no']?>&cata=<?=$cata?>"><b><?= $data['pum']?></b></a></td></tr>
   <tr><td align=center>￦ <?=$data['danjia']?>원/개</td></tr>
   <tr><td align=center>
   <a href="invitation.php?no=<?= $data['no']?>&cata=<?=$cata?>"><img src="img/jumun.gif" border="0"></a></td></tr>
 </table>
-<? } else if($cata == 'diary') { ?>
+<?php } else if($cata == 'diary') { ?>
 <table WIDTH="<?=$t_width?>" BORDER="0" align="center" CELLPADDING=2 CELLSPACING=2 valign="top">
   <tr><td align=center><a href="diary.php?no=<?= $data['no']?>&cata=<?=$cata?>"><b><?= $data['pum']?></b></a></td></tr>
   <tr><td align=center>￦ <?=$data['danjia']?>원/개</td></tr>
   <tr><td align=center>
   <a href="diary.php?no=<?= $data['no']?>&cata=<?=$cata?>"><img src="img/jumun.gif" border="0"></a></td></tr>
 </table>
-<? } else if($cata == 'ja') { ?>
+<?php } else if($cata == 'ja') { ?>
 <table WIDTH="<?=$t_width?>" BORDER="0" align="center" CELLPADDING=2 CELLSPACING=2 valign="top">
   <tr><td align=center><a href="ja.php?no=<?= $data['no']?>&cata=<?=$cata?>"><b><?= $data['pum']?></b></a></td></tr>
   <tr><td align=center>￦ <?=$data['danjia']?>원/개</td></tr>
   <tr><td align=center>
   <a href="ja.php?no=<?= $data['no']?>&cata=<?=$cata?>"><img src="img/jumun.gif" border="0"></a></td></tr>
 </table>
-<? } else if($cata == 'tissue') { ?>
+<?php } else if($cata == 'tissue') { ?>
 <table WIDTH="<?=$t_width?>" BORDER="0" align="center" CELLPADDING=2 CELLSPACING=2 valign="top">
   <tr><td align=center><a href="tissue.php?no=<?= $data['no']?>&cata=<?=$cata?>"><b><?= $data['pum']?></b></a></td></tr>
   <tr><td align=center>￦ <?=$data['danjia']?>원/개</td></tr>
   <tr><td align=center>
   <a href="tissue.php?no=<?= $data['no']?>&cata=<?=$cata?>"><img src="img/jumun.gif" border="0"></a></td></tr>
 </table>
-<? } else if($cata == 'tissue_gak') { ?>
+<?php } else if($cata == 'tissue_gak') { ?>
 <table WIDTH="<?=$t_width?>" BORDER="0" align="center" CELLPADDING=2 CELLSPACING=2 valign="top">
   <tr><td align=center><a href="tissue_gak.php?no=<?= $data['no']?>&cata=<?=$cata?>"><b><?= $data['pum']?></b></a></td></tr>
   <tr><td align=center>￦ <?=$data['danjia']?>원/개</td></tr>
   <tr><td align=center>
   <a href="tissue_gak.php?no=<?= $data['no']?>&cata=<?=$cata?>"><img src="img/jumun.gif" border="0"></a></td></tr>
 </table>
-<? } else {?>
+<?php } else {?>
 <table WIDTH="<?=$t_width?>" BORDER="0" align="center" CELLPADDING=2 CELLSPACING=2 valign="top">
   <tr><td align=center><a href="gift_view.php?no=<?= $data['no']?>&cata=<?=$cata?>"><b><?= $data['pum']?></b></a></td></tr>
   <tr><td align=center>￦ <?=$data['danjia']?>원/개</td></tr>
   <tr><td align=center>
   <a href="gift_view.php?no=<?= $data['no']?>&cata=<?=$cata?>"><img src="img/jumun.gif" border="0"></a></td></tr>
 </table>
-<? } ?>
+<?php } ?>
 
          </center>
 
@@ -334,7 +334,7 @@
 
 <!---------//  이미지크기만큼 새창열기 --------->
 
-<?
+<?php
    }
  $i++; 
   }
@@ -346,7 +346,7 @@
 
 
 <div align="center">
-<? 
+<?php 
     $a = $start - 5; 
     $b = $start + 5; 
 
@@ -360,26 +360,26 @@
     if($next>=$pages) $next = $pages; 
 ?> 
 
-<? if($prev!=1){ ?> 
+<?php if($prev!=1){ ?> 
 <a href=<?=$PHP_SELF?>?start=1<?=$href?>>맨처음</a> 
-<? } ?> 
+<?php } ?> 
 
 <a href=<?=$PHP_SELF?>?start=<?=$prev?><?=$href?>&cata=<?=$cata?>>[이전]</a> 
 
-<? 
+<?php 
    for($i=$a; $i<=$b; $i++){ 
 
      if($start==$i) {?> 
         <b><?=$i?></b> 
-     <? } else {  ?> 
+     <?php } else {  ?> 
        <a href=<?=$PHP_SELF?>?start=<?=$i?>&cata=<?=$cata?><?=$href?>>[<?=$i?>]</a> 
-   <? } ?> 
+   <?php } ?> 
 
-<? } ?> 
+<?php } ?> 
 
-<? if($next!=$pages){ ?> 
+<?php if($next!=$pages){ ?> 
 <a href=<?=$PHP_SELF?>?start=<?=$next?><?=$href?>>[다음]</a> 
-<? } ?> 
+<?php } ?> 
 
 <a href=<?=$PHP_SELF?>?start=<?=$pages?><?=$href?>&cata=<?=$cata?>>마지막</a> 
 
@@ -408,4 +408,4 @@
          </tr>
        </table>
     </TD>              
-<? include_once "footer.php";?>
+<?php include_once "footer.php";?>

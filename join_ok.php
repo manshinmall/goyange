@@ -1,7 +1,7 @@
-<? include_once "header.php"; ?>
-<? include_once "lib/ip_block.php"; ?>
+<?php include_once "header.php"; ?>
+<?php include_once "lib/ip_block.php"; ?>
 
-<? 
+<?php 
   $member_id_e = mysql_real_escape_string($member_id);
   $query = "select * from Go_member where member_id='$member_id_e'";
   $result = mysql_query($query, $connect);
@@ -35,5 +35,5 @@
 
 <br><br>
 
-<? mysql_close($connect); ?>
-<? include_once "footer.php"; ?>
+<?php mysql_close($connect); ?>
+<?php include_once "footer.php"; ?>

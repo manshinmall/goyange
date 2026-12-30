@@ -1,6 +1,6 @@
-<? Header('P3P: CP="NOI CURa ADMa DEVa TAIa OUR DELa BUS IND PHY ONL UNI COM NAV INT DEM PRE"'); ?>
-<?
-@session_save_path('/home/bimchi/www/tmp');
+<?php Header('P3P: CP="NOI CURa ADMa DEVa TAIa OUR DELa BUS IND PHY ONL UNI COM NAV INT DEM PRE"'); ?>
+<?php
+if (is_dir('/home/bimchi/www/tmp') && is_writable('/home/bimchi/www/tmp')) @session_save_path('/home/bimchi/www/tmp');
 @session_cache_limiter('nocache, must_revalidate');
 @session_cache_expire('1440');
 @session_start();
@@ -74,13 +74,13 @@ function na_preload_img(){}
   <div class="m-head">
     <div class="m-head-in">
       <a class="m-logo" href="main.htm<?=$c?>" onfocus="this.blur()">
-<? if($site == "printmong"){ ?>
+<?php if($site == "printmong"){ ?>
         <img src="img/top_logo_printmong.gif" width="170" height="78" alt="프린트몽">
-<? } else if($site == "hunminprint"){ ?>
+<?php } else if($site == "hunminprint"){ ?>
         <img src="img/top_logo_hunminprint.gif" width="170" height="78" alt="훈민인쇄">
-<? } else { ?>
+<?php } else { ?>
         <img class="m-logo-lockup" src="img/modern/logo-lockup.png" width="205" height="58" alt="고양이인쇄소 · 인쇄의 모든 것 GOYANGE PRINT">
-<? } ?>
+<?php } ?>
       </a>
       <div class="m-head-info">
         <span class="m-head-badge">카카오톡 상담</span>
@@ -106,35 +106,35 @@ function na_preload_img(){}
               <span>명함부터 판촉물까지, 필요한 인쇄물을 한곳에서 찾아보세요.</span>
             </div>
             <div class="m-mega-cols">
-<? foreach($m_groups as $g){ ?>
+<?php foreach($m_groups as $g){ ?>
               <div class="m-mega-col">
                 <h3><?=$g['title']?></h3>
                 <ul>
-<? foreach($g['items'] as $it){ ?>
+<?php foreach($g['items'] as $it){ ?>
                   <li><a href="<?=$mk($it[1])?>"><?=$it[0]?></a></li>
-<? } ?>
+<?php } ?>
                 </ul>
               </div>
-<? } ?>
+<?php } ?>
             </div>
           </div>
         </div>
       </div>
       <ul class="m-gnb-list">
-<? foreach($m_gnb as $g){ ?>
+<?php foreach($m_gnb as $g){ ?>
         <li>
           <a href="<?=$mk($g['href'])?>"><?=$g['name']?></a>
-<? if(!empty($g['sub'])){ ?>
+<?php if(!empty($g['sub'])){ ?>
           <div class="m-drop">
             <ul>
-<? foreach($g['sub'] as $it){ ?>
+<?php foreach($g['sub'] as $it){ ?>
               <li><a href="<?=$mk($it[1])?>"><?=$it[0]?></a></li>
-<? } ?>
+<?php } ?>
             </ul>
           </div>
-<? } ?>
+<?php } ?>
         </li>
-<? } ?>
+<?php } ?>
       </ul>
       <div class="m-gnb-side">
         <a href="cscenter.php<?=$c?>">고객센터</a>
@@ -164,7 +164,7 @@ function na_preload_img(){}
   });
 })();
 </script>
-<? if($modern_main){ ?>
+<?php if($modern_main){ ?>
 <section class="m-hero">
   <div class="m-hero-in">
     <div class="m-hero-copy">
@@ -189,11 +189,11 @@ function na_preload_img(){}
     </div>
   </div>
 </section>
-<? } ?>
+<?php } ?>
 <main class="m-wrap<?= !empty($modern_wide) ? ' m-wrap-wide' : '' ?>" id="m-main">
-<? if($modern_main || !empty($modern_wide)){ ?>
+<?php if($modern_main || !empty($modern_wide)){ ?>
   <div class="m-content m-home">
-<? } else { ?>
+<?php } else { ?>
   <aside class="m-side">
     <div class="m-card m-notice">
       <p>저희 인쇄소는 개인정보보호법에 의거하여 어떠한 개인정보도 웹상에서 제공받지 않으며, 필요한 개인정보는 대표이메일로 제공받습니다.</p>
@@ -235,15 +235,15 @@ function na_preload_img(){}
       <a href="shoppingbag.php?chu1000=<?=$site?>">종이쇼핑백</a>
     </nav>
     <div class="m-card m-cs">
-<? if($site == "printmong"){ ?>
+<?php if($site == "printmong"){ ?>
       <img src="img/left_cscenter_01_printmong.gif" alt="고객센터">
-<? } else if($site == "hunminprint"){ ?>
+<?php } else if($site == "hunminprint"){ ?>
       <img src="img/left_cscenter_01_hunminprint.gif" alt="고객센터">
-<? } else { ?>
+<?php } else { ?>
       <img src="img/left_cscenter_01.gif" alt="고객센터">
-<? } ?>
+<?php } ?>
       <p><img src="img/proa_header_shinyongcard.gif" alt="신용카드 결제 가능"></p>
     </div>
   </aside>
   <section class="m-content">
-<? } ?>
+<?php } ?>

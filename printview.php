@@ -1,11 +1,11 @@
-<?
+<?php
   session_start();
   include "../lib/func.php"; 
   $connect = dbconn(); 
 
   header("Content-Type: text/html; charset=euc-kr");
 ?>
-<? if(!$_SESSION['member_id']) {  ?>
+<?php if(!$_SESSION['member_id']) {  ?>
   <script>
 //     location.href="login_sess.php";
    alert (" 로그인 후 이용하시기 바랍니다.")
@@ -13,7 +13,7 @@
    location.href="login_up.htm"
   </script>
 
-<? } else {  
+<?php } else {  
   if ($_SESSION['member_id']) {
         include "header_logged.php";
       } else {
@@ -42,11 +42,11 @@
 <!-----// 중간 상단 배너 ---->  
 
 
-<? include "print_cmenu.php"; ?>
+<?php include "print_cmenu.php"; ?>
 
 
 
-<? if ($sub == 명함) { ?>
+<?php if ($sub == 명함) { ?>
 <FORM name=print action='print_post.php' method="post" enctype="multipart/form-data">
 <TABLE border=0 bordercolor=blue align="center" width="95%" background="img/title_bg1.gif">
   <tr><td align=center><div style="font-weight:bold; font-size:12px; margin:7px 0 0 10px; ">::::: <b><?=$sub?> 주문하기</b> :::::</div></td></tr>
@@ -272,7 +272,7 @@ function CostChange()
 
 
 
-<? } else if ($sub == 계약서) { ?>
+<?php } else if ($sub == 계약서) { ?>
 <br>
 <FORM name=print action='print_post.php' method="post" enctype="multipart/form-data">
 <TABLE border=0 bordercolor=blue align="center" width="95%" background="img/title_bg1.gif">
@@ -375,7 +375,7 @@ function CostChange()
 
 
 
-<? } else if ($sub == 증빙서철) { ?>
+<?php } else if ($sub == 증빙서철) { ?>
 <FORM name=print action='print_post.php' method="post" enctype="multipart/form-data">
 <TABLE border=0 bordercolor=blue align="center" width="95%" background="img/title_bg1.gif">
   <tr><td align=center><div style="font-weight:bold; font-size:14px; margin:7px 0 0 10px; ">::::: <b><?=$sub?> 주문하기</b> :::::</div></td></tr>
@@ -501,7 +501,7 @@ function CostChange()
 
 
 
-<? } else if ($sub == 명패) { ?>
+<?php } else if ($sub == 명패) { ?>
 <br>
 <FORM name=print action='print_post.php' method="post" enctype="multipart/form-data">
 <TABLE border=0 bordercolor=blue align="center" width="95%" background="img/title_bg1.gif">
@@ -605,7 +605,7 @@ function CostChange()
 
 
 
-<? } else if ($sub == 봉투) { ?>
+<?php } else if ($sub == 봉투) { ?>
 <FORM name=print action='print_post.php' method="post" enctype="multipart/form-data">
 <TABLE border=0 bordercolor=blue align="center" width="95%" background="img/title_bg1.gif">
   <tr><td align=center><div style="font-weight:bold; font-size:12px; margin:7px 0 0 10px; ">::::: <?=$sub?> 주문하기 :::::</div></td></tr>
@@ -894,7 +894,7 @@ function CostChange() {
 
 
 
-<? } else if ($sub == 박스) { ?>
+<?php } else if ($sub == 박스) { ?>
 <TABLE border=0 bordercolor=blue align="center" width="95%" bgcolor="">
      <tr>
         <td align="" colspan=""><a href="print.php">박스</a></td>
@@ -905,7 +905,7 @@ function CostChange() {
 
 
 
-<? } else if ($sub == 메모지) { ?>
+<?php } else if ($sub == 메모지) { ?>
 <FORM name=print action='print_post.php' method="post" enctype="multipart/form-data">
 <TABLE border=0 bordercolor=blue align="center" width="95%" background="img/title_bg1.gif">
   <tr><td align=center><div style="font-weight:bold; font-size:12px; margin:7px 0 0 10px; ">::::: <?=$sub?> 주문하기 :::::</div></td></tr>
@@ -1000,9 +1000,9 @@ function CostChange()
 
 
 
-<? } ?>
+<?php } ?>
 
-<?
+<?php
     include "footer_dw.php";
   }
 ?> 

@@ -1,4 +1,4 @@
-<? 
+<?php 
 session_save_path('/home/bimchi/www/tmp');
 session_cache_limiter('nocache, must_revalidate');
 session_cache_expire('180');
@@ -21,22 +21,22 @@ session_cache_expire('180');
   alert (" 삭제권한이 없습니다.");
   location.href='javascript:history.go(-1);'
 </script>
-<?
+<?php
     }
 ?>
 
 
-<? if($del == 'sbox') { ?>
+<?php if($del == 'sbox') { ?>
 <script> 
     location.replace("msg_sent.php"); 
 </script>
-<? } ?>
-<? if($del == 'rbox') { ?>
+<?php } ?>
+<?php if($del == 'rbox') { ?>
 <script> 
     location.replace("msg_list.php"); 
 </script>
-<? } else { ?>
+<?php } else { ?>
 <script> 
     location.replace("msg_sent.php"); 
 </script>
-<? } ?>
+<?php } ?>

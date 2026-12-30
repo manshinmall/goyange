@@ -1,4 +1,4 @@
-<?
+<?php
   session_start();   // 제일 먼저 들어와야 함
 
   header("Content-Type: text/html; charset=euc-kr");
@@ -20,7 +20,7 @@
 ?>
 
 
-<?
+<?php
     mysql_close($connect);
 ?>
 

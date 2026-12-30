@@ -1,5 +1,5 @@
-<? include_once "header.php"; ?>
-<?
+<?php include_once "header.php"; ?>
+<?php
   $leftwidth=150; // 좌측여백
   $tablewidth=270; // 테이블 전체넓이
   $width=80; // 테이블 좌측 넓이
@@ -139,7 +139,7 @@ function CheckStrLen(maxlen,field)
 
 <!--- 내용시작 ------->
 
-     <? require_once __DIR__ . "/product_banner.php"; echo product_banner('shouce_member.gif'); ?>
+     <?php require_once __DIR__ . "/product_banner.php"; echo product_banner('shouce_member.gif'); ?>
 
   <TAble border=0 width=600 bordercolor=#fgfgfg cellspacing='0' cellpadding='0'>
     <tr><td align=right colspan=4 height=30><a href="main.htm">메인화면</a> >> <b>주문제작형 수첩(회원수첩/기타수첩)</b></b></td></tr>
@@ -190,11 +190,11 @@ function CheckStrLen(maxlen,field)
                         <td height=20>- <strong>배송비 무료! (* 모든 견적금액은 부가세별도금액입니다.)</strong></td>
                       </tr>
                       <tr>
-<? if($_SESSION['chu1000'] == "printmong"){ ?>
+<?php if($_SESSION['chu1000'] == "printmong"){ ?>
                         <td height=20><font color=red>- 기타 재질 및 사양은 문의주시면 바로 견적내어 드립니다. (<b>Tel. 010-4147-5796 | printmong@daum.net</b>)</font></td>
-<?}else{?>
+<?php }else{?>
                         <td height=20><font color=red>- 기타 재질 및 사양은 문의주시면 바로 견적내어 드립니다. (<b>Tel. 010-7588-1808 | 01075881808@daum.net</b>)</font></td>
-<?}?>
+<?php }?>
                       </tr>  
 <tr><td height=5></td></tr>
                       <tr>
@@ -215,7 +215,7 @@ function CheckStrLen(maxlen,field)
 <!--//가격표--->
 
 
-<? //include "sample.php"; ?>
+<?php //include "sample.php"; ?>
 
 <!--<p align=center><img src="myimg/note_price.gif"></p>-->
 
@@ -290,7 +290,7 @@ img {border:none}
 <img src="img/shouce_101.jpg" width="650">
 -->
 <br><br><br>
-<? include "select_estimate_ask_img.php";?>
+<?php include "select_estimate_ask_img.php";?>
 
 <!-------- 간편문의 내용
 <br><br>
@@ -300,7 +300,7 @@ img {border:none}
   <tr><td height="5"></td></tr>
   <tr><td>
 
-<div class="m-panel-box"><h3>간편 견적 문의</h3><? include __DIR__ . "/kakao_notice.php"; ?>
+<div class="m-panel-box"><h3>간편 견적 문의</h3><?php include __DIR__ . "/kakao_notice.php"; ?>
 
 <FORM class="m-est" name=frm action='estimate_post.php?cata=note' method='post' onsubmit="return kim();" onKeyUp="highlight(event)" onClick="highlight(event)">
  <input type="hidden" name="name" value="수첩">
@@ -366,4 +366,4 @@ function CostChange()  // ★★★★ 가격계산 ★★★★
 //-->
 </SCRIPT>
 
-<? include_once "footer.php";?>
+<?php include_once "footer.php";?>

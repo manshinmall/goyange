@@ -1,6 +1,6 @@
-<? include_once "header.php"; ?>
+<?php include_once "header.php"; ?>
 
-<?
+<?php
   $leftwidth=150; // 좌측여백
   $tablewidth=270; // 테이블 전체넓이
   $width=80; // 테이블 좌측 넓이
@@ -83,7 +83,7 @@ Parent.insertBefore(Table, objTmp);
 
 <!--- 내용시작 ------->
 
-<?
+<?php
   if(!$start) $start = 1; 
 
   // 전체 페이지 구하기 
@@ -132,11 +132,11 @@ Parent.insertBefore(Table, objTmp);
 
 
 <TABLE border=0 bordercolor=blue align="center" width="620" background="img/title_bg1.gif">
-<? if ($_SESSION['member_id'] == "bimchi" || $_SESSION['member_id'] == "chandjs") { ?>
+<?php if ($_SESSION['member_id'] == "bimchi" || $_SESSION['member_id'] == "chandjs") { ?>
      <tr>
         <td align=right colspan=6><a href="china_write.php">글쓰기</a></td>
      </tr>
-<? } else { echo "&nbsp;" ; } ?>
+<?php } else { echo "&nbsp;" ; } ?>
      <tr align="center">
           <td colspan="6" bgcolor="lightgrey"></td>
      </tr>
@@ -153,7 +153,7 @@ Parent.insertBefore(Table, objTmp);
    </tr>
   </TABLE>
 
-<?
+<?php
   $query = "select * from Go_china where 1 " ; 
 	if($Search_Text){ 
      		$query .= " and subject like '%$Search_Text%' "; 
@@ -167,7 +167,7 @@ Parent.insertBefore(Table, objTmp);
   while($data = mysql_fetch_array($result)){
 ?> 
 
-  <?
+  <?php
     if($cnt%2==0) { 
       $kk = "#ffffff" ; 
       } else { 
@@ -182,11 +182,11 @@ Parent.insertBefore(Table, objTmp);
 	      <td width="8%" align=center><?= $data['name']?></td>
 	      <td width="8%" align=center><?= $data['cata']?></td>
 	      <td width="">
-    <? for($i=1;$i<=$data['level'];$i++) echo "&nbsp; <font color=blue>[답글]</font> "; ?>
-	        <a href="china_view.php?no=<?= $data['no']?>"><?= $data['subject']?> <? if($data['comment']) { ?> <span style="font-size:8pt;">[<?= $data['comment']?>]</span> <? } ?></a></td>
+    <?php for($i=1;$i<=$data['level'];$i++) echo "&nbsp; <font color=blue>[답글]</font> "; ?>
+	        <a href="china_view.php?no=<?= $data['no']?>"><?= $data['subject']?> <?php if($data['comment']) { ?> <span style="font-size:8pt;">[<?= $data['comment']?>]</span> <?php } ?></a></td>
 	      <td width="8%" align=center><?= $data['hit']?></td>
 	      <td width="15%" align=center><?=substr($data['regdate'],0,10)?></td>
-<?
+<?php
    if ($_SESSION['member_id'] == "bimchi") {
          echo " <td width='3%' align='center'><a href='delete_china_list.php?no={$data['no']}'>D</td> ";
        }
@@ -197,7 +197,7 @@ Parent.insertBefore(Table, objTmp);
 
    </table>
 
-<? $cnt++ ;  }   ?>
+<?php $cnt++ ;  }   ?>
    <table>
      <tr align="center">
           <td width=650 height=5 bgcolor="#ffffff"></td>
@@ -212,7 +212,7 @@ Parent.insertBefore(Table, objTmp);
 
 
 <div align="center">
-<? 
+<?php 
     $a = $start - 5; 
     $b = $start + 5; 
 
@@ -226,26 +226,26 @@ Parent.insertBefore(Table, objTmp);
     if($next>=$pages) $next = $pages; 
 ?> 
 
-<? if($prev!=1){ ?> 
+<?php if($prev!=1){ ?> 
 <a href=<?=$PHP_SELF?>?start=1<?=$href?>>맨처음</a> 
-<? } ?> 
+<?php } ?> 
 
 <a href=<?=$PHP_SELF?>?start=<?=$prev?><?=$href?>>[이전]</a> 
 
-<? 
+<?php 
    for($i=$a; $i<=$b; $i++){ 
 
      if($start==$i) {?> 
         <b><?=$i?></b> 
-     <? } else {  ?> 
+     <?php } else {  ?> 
        <a href=<?=$PHP_SELF?>?start=<?=$i?><?=$href?>>[<?=$i?>]</a> 
-   <? } ?> 
+   <?php } ?> 
 
-<? } ?> 
+<?php } ?> 
 
-<? if($next!=$pages){ ?> 
+<?php if($next!=$pages){ ?> 
 <a href=<?=$PHP_SELF?>?start=<?=$next?><?=$href?>>[다음]</a> 
-<? } ?> 
+<?php } ?> 
 
 <a href=<?=$PHP_SELF?>?start=<?=$pages?><?=$href?>>마지막</a> 
 
@@ -269,7 +269,7 @@ Parent.insertBefore(Table, objTmp);
        </table>    
     </TD>
 
-<?
+<?php
     mysql_close($connect);  
     include_once "footer.php"; 
 ?> 

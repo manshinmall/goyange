@@ -1,4 +1,4 @@
-<?
+<?php
    include "lotto_header.php";
    include "lib/func.php";
    $connect = dbconn();
@@ -15,13 +15,13 @@
 <table border=0 width=500 bordercolor=lightgrey cellpadding=0 cellspacing=0 align=center>
   <tr height=30>
     <td align=center>
-<?
+<?php
    $q6 = "select distinct(code) from Go_lotto where email = '$email' and cata = '0' "; 
    $r6 = mysql_query($q6, $connect); 
    while($d6 = mysql_fetch_array($r6)){
 ?>
       ▶ <a href="<?=$PHP_SELF?>?code=<?= $d6['code']?>&email=<?=$email?>"><b><?= $d6['code']?></b></a> &nbsp;&nbsp;
-<?
+<?php
    }
 ?>
     </td>
@@ -42,7 +42,7 @@
   </tr>
 </table>
 
-<?
+<?php
   $q3 = "select * from Go_lotto where code = '$code' and email = '$email' and cata = '0' order by no desc ";
   $r3 = mysql_query($q3, $connect); 
   while($d3 = mysql_fetch_array($r3)){
@@ -63,14 +63,14 @@
      <td align=center width=60><?=$d1['code']?></td>
      <td align=center width=40><?=$d1['cishu']?></td>
      <td align=center>
-       <? if($d1['dangchum'] == "1") { ?>
+       <?php if($d1['dangchum'] == "1") { ?>
            <a href='#' title='당첨되어 재등록된 것입니다.'><b><?=$d1['lotto_num']?></b></a>
-       <? } else { ?>
+       <?php } else { ?>
            <?=$d1['lotto_num']?>
-       <? } ?>
+       <?php } ?>
      </td>
      <td width=60 align=center>
-        <? if($d1['result'] =="0"){ echo "추첨전";}
+        <?php if($d1['result'] =="0"){ echo "추첨전";}
            else if($d1['result'] =="-1"){ echo "꽝";}
            else { echo "{$d1['result']}등" ;}
         ?>
@@ -79,9 +79,9 @@
   </tr>
 </table>
 
-<? } } ?>
+<?php } } ?>
 
-<?
+<?php
    mysql_close($connect);  
    include "lotto_footer1.php";
 ?>

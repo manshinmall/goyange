@@ -1,1 +1,1 @@
-<? include "_modern_foot.php"; ?>
+<?php include "_modern_foot.php"; ?>

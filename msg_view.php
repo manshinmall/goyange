@@ -1,6 +1,6 @@
-<? include_once 'header.php'; ?>
+<?php include_once 'header.php'; ?>
 
-<?
+<?php
   $leftwidth=150; // 좌측여백
   $tablewidth=270; // 테이블 전체넓이
   $width=80; // 테이블 좌측 넓이
@@ -112,7 +112,7 @@ Parent.insertBefore(Table, objTmp);
 
 <br>
 
-<?
+<?php
   $query = "select * from Go_msg where no = '$no' " ; 
   $result = mysql_query($query, $connect); 
   $data = mysql_fetch_array($result)
@@ -123,7 +123,7 @@ Parent.insertBefore(Table, objTmp);
         <td><img src="img/zzokji81.gif"></td>
         <td align=right colspan=3 height=25>
            <a href="msg_write.php">쪽지보내기</a>&nbsp;|&nbsp;
-    <? if($_SESSION['member_id'] == "bimchi") { ?>  <a href="msg_sent.php">보낸쪽지보관함</a>&nbsp;|&nbsp; <? } ?>
+    <?php if($_SESSION['member_id'] == "bimchi") { ?>  <a href="msg_sent.php">보낸쪽지보관함</a>&nbsp;|&nbsp; <?php } ?>
            <a href="msg_list.php"><b>받은쪽지보관함</b></a>
         </td>
      </tr>
@@ -139,7 +139,7 @@ Parent.insertBefore(Table, objTmp);
    </tr>
      <tr height=30>
         <td width="10%" align=center bgcolor='#EEF2FE'><b>보낸이</b></td>     
-        <td>&nbsp;&nbsp;&nbsp;&nbsp;<? if($_SESSION['member_id'] == "bimchi") { ?><a href="msg_write.php?kjh=<?= $data['from_id']?>"><?= $data['from_id']?></a><? } else { ?>관리자<? } ?></td>	 
+        <td>&nbsp;&nbsp;&nbsp;&nbsp;<?php if($_SESSION['member_id'] == "bimchi") { ?><a href="msg_write.php?kjh=<?= $data['from_id']?>"><?= $data['from_id']?></a><?php } else { ?>관리자<?php } ?></td>	 
 	      <td width="20%" align=center bgcolor='#EEF2FE'><b>받은날짜</b></td>             
 	      <td width="30%">&nbsp;&nbsp;&nbsp;&nbsp;<?=substr($data['regdate'],0,10)?></td>
    </tr>
@@ -150,7 +150,7 @@ Parent.insertBefore(Table, objTmp);
 	      <td colspan=4>
 	      <table width=90% border=0 align=center>
           <tr>
-   <? $data['memo'] = str_replace(" ", "&nbsp;", $data['memo']); ?>
+   <?php $data['memo'] = str_replace(" ", "&nbsp;", $data['memo']); ?>
              <td height="100" valign=top><br><?=nl2br($data['memo'])?><br></td>
           </tr>
           <tr><td height=10></td></tr> 
@@ -190,7 +190,7 @@ Parent.insertBefore(Table, objTmp);
        </table>    
     </TD>
 
-<?
+<?php
   // 조회수 올리기
   $cnt = $data['count'];
   $count = $cnt + 1 ;

@@ -1,4 +1,4 @@
-<?
+<?php
 //  session_start();
   include "lib.php"; 
   $connect = dbconn(); 
@@ -7,7 +7,7 @@
 ?>
    who are you!!
 
-<?   } else { 
+<?php   } else { 
 
 
    $regdate = date("Y-m-d H:i:s");
@@ -415,4 +415,4 @@ echo "5단계 {$d4['chu1000']} $r5 원";  // bimchi
 <script>
  //   location.href='pointview.php?no=<?=$no?>' ;
 </script>
-<? } ?>
+<?php } ?>

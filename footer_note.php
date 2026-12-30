@@ -21,7 +21,7 @@ window.external.AddFavorite(favoriteurl,favoritetitle)}
   </tr>
   <tr> 
 
- <?
+ <?php
     if($chu1000 == 'pk6061') {
       $logo = "logo2_pk6061" ;
     } else if($_SESSION['chu1000'] == "printmong"){
@@ -33,7 +33,7 @@ window.external.AddFavorite(favoriteurl,favoritetitle)}
     }
  ?>
 
-<? if($_SESSION['chu1000'] == "printmong"){ 
+<?php if($_SESSION['chu1000'] == "printmong"){ 
       $sangho = '프린트몽';
    } else if($_SESSION['chu1000'] == "hunminprint"){
       $sangho = '훈민인쇄';
@@ -52,7 +52,7 @@ window.external.AddFavorite(favoriteurl,favoritetitle)}
             </font></td>
           <td width="92" valign="top">
 
-<? if($_SESSION['chu1000'] == "printmong"){ ?>
+<?php if($_SESSION['chu1000'] == "printmong"){ ?>
 <!--농협 에스크로 이체 인증마크 적용 시작-->
 <script>
 function onPopCertMar(key){
@@ -69,9 +69,9 @@ function onPopCertMar(key){
 <a href="javascript:onPopCertMar('48001cd640f7df5d9e263380ae178802')"><img src='http://escrow.nonghyup.com/imgs/escrow/sub/escrow_mark.gif' width='170' alt='에스크로이체로 결제하기' border='0'/></a>
 <!--농협 에스크로 이체 인증마크 적용 종료-->
 
-<?} else if($_SESSION['chu1000'] == "hunminprint"){ ?>
+<?php } else if($_SESSION['chu1000'] == "hunminprint"){ ?>
 <img src="http://img1.kbstar.com/img/escrow/escrowcmark.gif" border="0"/> 
-<?}else{?>
+<?php }else{?>
 
 <!-- KB에스크로이체 인증마크 적용 시작 --> 
 <script> 
@@ -92,7 +92,7 @@ document.KB_AUTHMARK_FORM.submit();
 <img src="http://img1.kbstar.com/img/escrow/escrowcmark.gif" border="0"/> 
 </a> 
 <!-- KB에스크로이체 인증마크 적용 종료 -->
-<?}?>
+<?php }?>
           
           </td>
         </tr>
@@ -105,7 +105,7 @@ document.KB_AUTHMARK_FORM.submit();
   <tr> 
     <td colspan=2> 
 
-<?
+<?php
    $connect = dbconn();
    $q1 = "select * from Go_member where member_id = '$chu1000' "; 
    $r1 = mysql_query($q1, $connect); 
@@ -116,25 +116,25 @@ document.KB_AUTHMARK_FORM.submit();
         <tr> 
           <td align="center" width=200><!---<img src="img/logo3.gif">---></td>
           <td width="625"> <span class=leading>
-<? if($_SESSION['chu1000'] == "printmong"){ ?>
+<?php if($_SESSION['chu1000'] == "printmong"){ ?>
             <b>[대표 전화]</b> 010-4147-5796 <b>[대표이메일]</b> printmong@hanmail.net<br>
             <b>[공장1]</b> 서울특별시 중구 인현동2가 풍전호텔 맞은편 <b>[공장2]</b> 대구광역시 동구 동촌로 175 1층<br>
             <b>[디자인실]</b> <?=$d1['addr']?> <?=$d1['addr2']?> <b>[담당자]</b> <?=$d1['name']?> (hp:<?=$d1['hp']?>)<br>
             <b>[상호]</b> 프린트몽 &nbsp;<b>[사업자 등록번호]</b> 502-28-79609 / 대표 : 김태호</a> &nbsp;<b>[사업장 주소]</b> 대구시 동구 동촌로 175 1층</a><br>
             <b>[통신판매업신고]</b>  제 2013-대구동구-0015호&nbsp;&nbsp;Copyright &copy; 2001~<?php echo date("Y"); ?> 프린트몽 All Rights Reserved.</span></a>
-<?} else if($_SESSION['chu1000'] == "hunminprint"){ ?>
+<?php } else if($_SESSION['chu1000'] == "hunminprint"){ ?>
             <b>[대표 전화]</b> 010-9782-2378 / 010-9979-6624 <b>[대표이메일]</b> ahn4462@naver.com<br>
             <b>[공장1]</b> 서울특별시 중구 인현동2가 풍전호텔 맞은편 <b>[공장2]</b> 대구광역시 달서구 송현동 131-7<br>
             <b>[디자인실]</b> <?=$d1['addr']?> <?=$d1['addr2']?> <b>[담당자]</b> <?=$d1['name']?> (hp:<?=$d1['hp']?>)<br>
             <b>[상호]</b> 훈민인쇄 &nbsp;<b>[대표]</b> : 안경미 / 표용주</a> &nbsp;
             Copyright &copy; 2001~<?php echo date("Y"); ?> 훈민인쇄 All Rights Reserved.</span></a>
-<?}else{?>
+<?php }else{?>
             <b>[대표 전화]</b> 010-7588-1808 <b>[대표이메일]</b> 01075881808@hanmail.net<br>
             <b>[공장1]</b> 서울특별시 중구 인현동2가 풍전호텔 맞은편 <b>[공장2]</b> 대구광역시 달서구 송현2동 131-7번지<br>
             <b>[디자인실]</b> <?=$d1['addr']?> <?=$d1['addr2']?> <b>[담당자]</b> <?=$d1['name']?> (hp:<?=$d1['hp']?>)<br>
             <b>[상호명]</b> 고양이기획 &nbsp;<b>[사업자 등록번호]</b> 514-22-12517 / 대표 : 김정호</a> &nbsp;<b>[사업장 주소]</b> 대구시 달서구 송현동 131-7</a><br>
             <b>[통신판매업신고]</b> 제2010-달서-0230호&nbsp;&nbsp;Copyright &copy; 2001~<?php echo date("Y"); ?> 고양이기획 All Rights Reserved.</span></a>
-<?}?>
+<?php }?>
           </td>
         </tr>
       </table>

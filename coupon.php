@@ -1,5 +1,5 @@
-<? include_once "header.php"; ?>
-<?
+<?php include_once "header.php"; ?>
+<?php
   $leftwidth=150; // 좌측여백
   $tablewidth=270; // 테이블 전체넓이
   $width=80; // 테이블 좌측 넓이
@@ -197,9 +197,9 @@ previous=eventobj
 
 <!--- 내용시작 ------->
 
-     <? require_once __DIR__ . "/product_banner.php"; echo product_banner('proa_main_coupon.gif'); ?>
+     <?php require_once __DIR__ . "/product_banner.php"; echo product_banner('proa_main_coupon.gif'); ?>
 
-<? include __DIR__ . "/kakao_notice.php"; ?>
+<?php include __DIR__ . "/kakao_notice.php"; ?>
 
 <FORM id="product_form" name="product_form" method="post" enctype="multipart/form-data" style='margin:0px'>
             <input type=hidden name=design value='디자인의뢰'>
@@ -428,7 +428,7 @@ previous=eventobj
 // 간편주문스크립트 ------->
 
 
-<?// include "sample.php"; ?>
+<?php // include "sample.php"; ?>
 
 <!---// 내용시작끝 ------->
 
@@ -516,4 +516,4 @@ function CostChange()  // ★★★★ 가격계산 ★★★★
 
 
 
-<? include_once "footer.php";?>
+<?php include_once "footer.php";?>

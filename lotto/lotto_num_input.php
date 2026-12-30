@@ -1,12 +1,12 @@
-<?
+<?php
    include "lotto_header.php";
    include "lib/func.php";
    $connect = dbconn();
 ?>
 
-<? if ($_SESSION['member_id'] == "bimchi") { ?>
+<?php if ($_SESSION['member_id'] == "bimchi") { ?>
 
-<?
+<?php
  if(!$start) $start = 1; 
 
   // 전체 페이지 구하기 
@@ -84,7 +84,7 @@
 
 <br>
 <p align=center><b>총 : <?=$total?>건</b></p>
-<?
+<?php
   $q3 = "select * from Go_lotto_num where 1 " ; 
 	if($Search_Text){ 
      $q3 .= " and code like '%$Search_Text%' or cishu like '%$Search_Text%' or result like '%$Search_Text%' ";
@@ -102,11 +102,11 @@
      <td width=25 align=center><a href="lotto_jiesuan.php?no=<?= $d3['no']?>&cishu=<?= $d3['cishu']?>" onclick="return confirm('정산할까요?');"><?= $d3['no']?></a></td>
      <td align=center width=40><?=$d3['cishu']?></td>
      <td align=center>
-       <? if($d3['dangchum'] == "1") { ?>
+       <?php if($d3['dangchum'] == "1") { ?>
           <font color=red><?=$d3['lotto_num']?></font>
-       <? } else { ?>
+       <?php } else { ?>
           <?=$d3['lotto_num']?>       
-       <? } ?>
+       <?php } ?>
      </td>
      <td width=75 align=center><?=$d3['gongsi']?></td>
      <td width=65 align=center><?=$d3['code']?></td>
@@ -118,14 +118,14 @@
      <td width=80 align=center><a href=lotto_num_delete.php?no=<?= $d3['no']?> onclick="return confirm('정말 삭제할까요?');"><?= $d3['regdate']?></a></td>
   </tr>
 </table>
-<? } ?>
+<?php } ?>
 
 <br>
 <table border=0 width=500 cellpadding=0 cellspacing=0 align=center>
   <tr>
      <td align=center>
 
-<? 
+<?php 
     $a = $start - 5; 
     $b = $start + 5; 
 
@@ -139,26 +139,26 @@
     if($next>=$pages) $next = $pages; 
 ?> 
 
-<? if($prev!=1){ ?> 
+<?php if($prev!=1){ ?> 
 <a href=<?=$PHP_SELF?>?start=1<?=$href?>>맨처음</a> 
-<? } ?> 
+<?php } ?> 
 
 <a href=<?=$PHP_SELF?>?start=<?=$prev?><?=$href?>>[이전]</a> 
 
-<? 
+<?php 
    for($i=$a; $i<=$b; $i++){ 
 
      if($start==$i) {?> 
         <b><?=$i?></b> 
-     <? } else {  ?> 
+     <?php } else {  ?> 
        <a href=<?=$PHP_SELF?>?start=<?=$i?><?=$href?>>[<?=$i?>]</a> 
-   <? } ?> 
+   <?php } ?> 
 
-<? } ?> 
+<?php } ?> 
 
-<? if($next!=$pages){ ?> 
+<?php if($next!=$pages){ ?> 
 <a href=<?=$PHP_SELF?>?start=<?=$next?><?=$href?>>[다음]</a> 
-<? } ?> 
+<?php } ?> 
 
 <a href=<?=$PHP_SELF?>?start=<?=$pages?><?=$href?>>마지막</a> 
 
@@ -191,7 +191,7 @@
 ※ 신규등록 : 1)<a href="lotto_input.php" target='_blank'>업체등록</a> 2)구매한 로또 신규로 등록<br>
 ※ 당첨된것 : 1)추첨번호입력 2)당첨분으로 바꾼 로또입력 3)none을 지우고 새로 입력한 로또 no 입력
 
-<?
+<?php
    mysql_close($connect);
    include "lotto_footer1.php";
   }

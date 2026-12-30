@@ -1,5 +1,5 @@
-<? header("Content-Type: text/html; charset=utf-8"); ?>
-<? include "lib/func.php"; $connect = dbconn(); mysql_select_db("bimchi",$connect); ?>
+<?php header("Content-Type: text/html; charset=utf-8"); ?>
+<?php include "lib/func.php"; $connect = dbconn(); mysql_select_db("bimchi",$connect); ?>
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -40,7 +40,7 @@ function UpdateId(v) {
 <h2>아이디 확인</h2>
 <p>사용하실 아이디를 입력해 주세요. (영문/숫자 4~12자)</p>
 
-<? 
+<?php 
 $checked = false; $available = false; $member_id = '';
 if (isset($_POST['member_id'])) { $member_id = trim($_POST['member_id']); $checked = true; }
 if ($checked) {
@@ -58,17 +58,17 @@ if ($checked) {
   </div>
 </form>
 
-<? if ($checked) { ?>
+<?php if ($checked) { ?>
   <div class="msg">
-  <? if ($available) { ?>
+  <?php if ($available) { ?>
     <p class="ok">사용 가능한 아이디입니다: <b><?=htmlspecialchars($member_id, ENT_QUOTES, 'UTF-8')?></b></p>
     <button type="button" class="m-act" onclick="UpdateId('<?=htmlspecialchars($member_id, ENT_QUOTES, 'UTF-8')?>')">이 아이디 사용하기</button>
-  <? } else { ?>
+  <?php } else { ?>
     <p class="no">이미 사용 중이거나 사용할 수 없는 아이디입니다.</p>
-  <? } ?>
+  <?php } ?>
   </div>
-<? } ?>
+<?php } ?>
 
 </body>
 </html>
-<? mysql_close($connect); ?>
+<?php mysql_close($connect); ?>

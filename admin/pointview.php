@@ -1,4 +1,4 @@
-<?
+<?php
 session_save_path('/home/bimchi/www/tmp');
 session_cache_limiter('nocache, must_revalidate');
 session_cache_expire('180');
@@ -11,7 +11,7 @@ session_cache_expire('180');
 
 <link rel='stylesheet' href='../css.css' type='text/css'>
 
-<?
+<?php
   $query = "select * from Go_member where no='$no'  " ; 
   $result = mysql_query($query, $connect); 
   $data = mysql_fetch_array($result);
@@ -67,6 +67,6 @@ session_cache_expire('180');
   </table>
 </form>
 
-<?
+<?php
     mysql_close($connect);  
 ?>

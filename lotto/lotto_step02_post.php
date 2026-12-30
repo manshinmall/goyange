@@ -1,4 +1,4 @@
-<?
+<?php
    header("Content-Type: text/html; charset=utf-8");
 
    include "lib/func.php";
@@ -14,7 +14,7 @@
      alert ("이미 응모하셨군요. 한 광고에 한번만 응모하실 수 있습니다.");
      location.replace("javascript:history.go(-1)");
   </script>
-<?
+<?php
   exit; }
 
   if(!$no3 && !$no2) {

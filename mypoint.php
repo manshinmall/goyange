@@ -1,19 +1,19 @@
-<? include_once "header.php"; ?>
+<?php include_once "header.php"; ?>
 
 
            <Td align=center valign=top>
       <!----- 중간내용  ------>       
 
-<? if(!$_SESSION['member_id']) {  ?>
+<?php if(!$_SESSION['member_id']) {  ?>
   <script>
    alert (" 로그인 후 이용하시기 바랍니다.")
    location.href="javascript:history.back()"
   </script>
 
-<? } else { ?>
+<?php } else { ?>
 
 
-<?
+<?php
   $cata = "Go_point";
 
   if(!$start) $start = 1; 
@@ -100,15 +100,15 @@
   </TABLE>
 
 
-<?
+<?php
   $query = "select * from $cata where member_id='$member_id' " ; 
   $result = mysql_query($query, $connect); 
   $data = mysql_fetch_array($result);
 ?>
 
-<? if($data[0]) { ?>
+<?php if($data[0]) { ?>
 
-<?
+<?php
   $query = "select * from $cata where member_id='$member_id' " ; 
 	if($Search_Text){ 
      		$query .= " and memo like '%$Search_Text%' or regdate like '%$Search_Text%'"; 
@@ -143,14 +143,14 @@
    </tr>
    </table>
 
-<?  } ?>
-<?  } else { ?>
+<?php  } ?>
+<?php  } else { ?>
   <table border=0 bordercolor=red width="600" align="center"> 
     <tr height=25>
       <td align=center valign=bottom><font color=gray>※ 적립내역이 없습니다.</font></td>
     </tr>
    </table>
-<? } ?>
+<?php } ?>
 
    <table>
      <tr align="center">
@@ -161,7 +161,7 @@
 <br>
 
 <div align="center">
-<? 
+<?php 
     $a = $start - 5; 
     $b = $start + 5; 
 
@@ -175,26 +175,26 @@
     if($next>=$pages) $next = $pages; 
 ?> 
 
-<? if($prev!=1){ ?> 
+<?php if($prev!=1){ ?> 
 <a href=<?=$PHP_SELF?>?start=1<?=$href?>>맨처음</a> 
-<? } ?> 
+<?php } ?> 
 
 <a href=<?=$PHP_SELF?>?start=<?=$prev?><?=$href?>&cata=<?=$cata?>>[이전]</a> 
 
-<? 
+<?php 
    for($i=$a; $i<=$b; $i++){ 
 
      if($start==$i) {?> 
         <b><?=$i?></b> 
-     <? } else {  ?> 
+     <?php } else {  ?> 
        <a href=<?=$PHP_SELF?>?start=<?=$i?><?=$href?>&cata=<?=$cata?>>[<?=$i?>]</a> 
-   <? } ?> 
+   <?php } ?> 
 
-<? } ?> 
+<?php } ?> 
 
-<? if($next!=$pages){ ?> 
+<?php if($next!=$pages){ ?> 
 <a href=<?=$PHP_SELF?>?start=<?=$next?><?=$href?>>[다음]</a> 
-<? } ?> 
+<?php } ?> 
 
 <a href=<?=$PHP_SELF?>?start=<?=$pages?><?=$href?>>마지막</a> 
 
@@ -226,4 +226,4 @@
        </table>    
     </TD>
 
-<? } include_once "footer.php";?>
+<?php } include_once "footer.php";?>

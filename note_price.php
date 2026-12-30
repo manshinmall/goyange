@@ -1,7 +1,7 @@
 
  <link rel='stylesheet' type='text/css' href='css.css'>
 
-<?
+<?php
 // bgcolor
  $b1 = "#888877";
  $b2 = "white";

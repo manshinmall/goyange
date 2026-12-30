@@ -1,6 +1,6 @@
-<? include_once "header.php"; ?>
+<?php include_once "header.php"; ?>
 
-<? if(!$member_id) { $member_id = test ; } ?>
+<?php if(!$member_id) { $member_id = test ; } ?>
 
 
 <!---------- 아코디언 ------------>
@@ -82,7 +82,7 @@ ddaccordion.init({
 <!----------// 아코디언 ------------>
 
 
-<? 
+<?php 
   $kan = 3 ;
   $width = 600 ;
 ?>
@@ -130,7 +130,7 @@ ddaccordion.init({
 <br>
 
 <a href='admin/tree_write.php'><font color=white>write</font></a>
-<?
+<?php
    $q11 = "select * from Go_member where member_id = '$member_id' "; 
    $r11 = mysql_query($q11, $connect); 
    $d11 = mysql_fetch_array($r11);
@@ -144,7 +144,7 @@ ddaccordion.init({
    $d1 = mysql_fetch_array($r1);
 ?>
 
-   <? if($d1[0]==0) { ?>
+   <?php if($d1[0]==0) { ?>
 <table border=0 width=<?=$width?> align=center>
   <tr>
      <td colspan='<?=$d1[0]?>'>※ 내 아이디 : <b><?=$member_id?></b> <font size='2pt'>[추천인 : <?=$d1[0]?>명] <img src="img/pointt3.gif" align=absmiddle> : <?=number_format($d11['point'])?></font>
@@ -163,7 +163,7 @@ ddaccordion.init({
      <td colspan='<?=$d1[0]?>' align=center><font color=gray>※ 추천하신 하부회원이 없습니다.</font>
 </table>
 
-   <? } else { ?>
+   <?php } else { ?>
 
 <table border=0 width=<?=$width?> align=center>
  <tr>
@@ -181,7 +181,7 @@ ddaccordion.init({
 <table border=0 width=<?=$width?> align=center>
  <tr>
 
-<?
+<?php
    $num_per_line = $kan ;
    $i=1; 
 
@@ -194,38 +194,38 @@ ddaccordion.init({
    $d3 = mysql_fetch_array($r3);
 ?>
 
-<?
+<?php
   $mod=($i%$num_per_line); 
   if ($mod==0){
 ?>
 
    <tr>
- <? if($d3[0] == "0") { ?>
-   <td>① <?= $d2['name']?> &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><? if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><? } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><? } ?>
- <? } else { ?>
-   <td>① <a href="<?=$PHP_SELF?>?k1=<?= $d2['member_id']?>"><b><font color=darkcyan><?= $d2['name']?></font></b></a> (<?=$d3[0]?>명) &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><? if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><? } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><? } ?>
- <? } ?>
+ <?php if($d3[0] == "0") { ?>
+   <td>① <?= $d2['name']?> &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><?php if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><?php } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><?php } ?>
+ <?php } else { ?>
+   <td>① <a href="<?=$PHP_SELF?>?k1=<?= $d2['member_id']?>"><b><font color=darkcyan><?= $d2['name']?></font></b></a> (<?=$d3[0]?>명) &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><?php if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><?php } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><?php } ?>
+ <?php } ?>
 
-<? } else { ?>
+<?php } else { ?>
 
- <? if($d3[0] == "0") { ?>
-   <td>① <?= $d2['name']?> &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><? if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><? } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><? } ?>
- <? } else { ?>
-   <td>① <a href="<?=$PHP_SELF?>?k1=<?= $d2['member_id']?>"><b><font color=darkcyan><?= $d2['name']?></font></b></a> (<?=$d3[0]?>명) &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><? if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><? } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><? } ?>
- <? } ?>
+ <?php if($d3[0] == "0") { ?>
+   <td>① <?= $d2['name']?> &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><?php if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><?php } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><?php } ?>
+ <?php } else { ?>
+   <td>① <a href="<?=$PHP_SELF?>?k1=<?= $d2['member_id']?>"><b><font color=darkcyan><?= $d2['name']?></font></b></a> (<?=$d3[0]?>명) &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><?php if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><?php } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><?php } ?>
+ <?php } ?>
 
-<? }  $i++; }  ?>
+<?php }  $i++; }  ?>
 
 </table>
 
-<? } ?>
+<?php } ?>
 
 
 
 
 <!--------------------  2단 시작 ---------------------------->
 
-<? if($k1) { 
+<?php if($k1) { 
 
    $q11 = "select * from Go_member where member_id = '$k1' "; 
    $r11 = mysql_query($q11, $connect); 
@@ -254,7 +254,7 @@ ddaccordion.init({
 
  <table border=0 width=<?=$width?> align=center>
  <tr>
-<?
+<?php
    $num_per_line = $kan ;
    $j=1; 
 
@@ -266,33 +266,33 @@ ddaccordion.init({
    $r3 = mysql_query($q3, $connect); 
    $d3 = mysql_fetch_array($r3);
 ?>
-<?
+<?php
   $mod=($j%$num_per_line); 
   if ($mod==0){
 ?>
 
    <tr>
- <? if($d3[0] == "0") { ?>
-   <td>② <?= $d2['name']?> &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><? if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><? } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><? } ?>
- <? } else { ?>
-   <td>② <a href="<?=$PHP_SELF?>?k2=<?= $d2['member_id']?>&k11=<?=$k1?>"><b><font color=darkcyan><?= $d2['name']?></font></b></a> (<?=$d3[0]?>명) &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><? if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><? } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><? } ?>
- <? } ?>
+ <?php if($d3[0] == "0") { ?>
+   <td>② <?= $d2['name']?> &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><?php if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><?php } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><?php } ?>
+ <?php } else { ?>
+   <td>② <a href="<?=$PHP_SELF?>?k2=<?= $d2['member_id']?>&k11=<?=$k1?>"><b><font color=darkcyan><?= $d2['name']?></font></b></a> (<?=$d3[0]?>명) &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><?php if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><?php } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><?php } ?>
+ <?php } ?>
 
-<? } else { ?>
+<?php } else { ?>
 
- <? if($d3[0] == "0") { ?>
-   <td>② <?= $d2['name']?> &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><? if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><? } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><? } ?>
- <? } else { ?>
-   <td>② <a href="<?=$PHP_SELF?>?k2=<?= $d2['member_id']?>&k11=<?=$k1?>"><b><font color=darkcyan><?= $d2['name']?></font></b></a> (<?=$d3[0]?>명) &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><? if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><? } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><? } ?>
- <? } ?>
+ <?php if($d3[0] == "0") { ?>
+   <td>② <?= $d2['name']?> &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><?php if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><?php } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><?php } ?>
+ <?php } else { ?>
+   <td>② <a href="<?=$PHP_SELF?>?k2=<?= $d2['member_id']?>&k11=<?=$k1?>"><b><font color=darkcyan><?= $d2['name']?></font></b></a> (<?=$d3[0]?>명) &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><?php if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><?php } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><?php } ?>
+ <?php } ?>
 
-<? }  $j++; }  ?>
+<?php }  $j++; }  ?>
 </table>
 
-<? } else if($k11) { ?>
+<?php } else if($k11) { ?>
 
 <!---------- 3단이상일때 2단내용 표시 ------------->
-<?
+<?php
    $q11 = "select * from Go_member where member_id = '$k11' "; 
    $r11 = mysql_query($q11, $connect); 
    $d11 = mysql_fetch_array($r11);
@@ -317,7 +317,7 @@ ddaccordion.init({
 <table border=0 width=<?=$width?> align=center>
  <tr>
 
-<?
+<?php
    $num_per_line = $kan ;
    $j=1; 
 
@@ -329,31 +329,31 @@ ddaccordion.init({
    $r3 = mysql_query($q3, $connect); 
    $d3 = mysql_fetch_array($r3);
 ?>
-<?
+<?php
   $mod=($j%$num_per_line); 
   if ($mod==0){
 ?>
 
    <tr>
- <? if($d3[0] == "0") { ?>
-   <td>② <?= $d2['name']?> &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><? if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><? } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><? } ?>
- <? } else { ?>
-   <td>② <?= $d2['name']?> (<?=$d3[0]?>명) &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><? if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><? } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><? } ?>
- <? } ?>
+ <?php if($d3[0] == "0") { ?>
+   <td>② <?= $d2['name']?> &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><?php if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><?php } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><?php } ?>
+ <?php } else { ?>
+   <td>② <?= $d2['name']?> (<?=$d3[0]?>명) &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><?php if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><?php } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><?php } ?>
+ <?php } ?>
 
-<? } else { ?>
+<?php } else { ?>
 
- <? if($d3[0] == "0") { ?>
-   <td>② <?= $d2['name']?> &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><? if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><? } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><? } ?>
- <? } else { ?>
-   <td>② <?= $d2['name']?> (<?=$d3[0]?>명) &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><? if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><? } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><? } ?>
- <? } ?>
+ <?php if($d3[0] == "0") { ?>
+   <td>② <?= $d2['name']?> &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><?php if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><?php } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><?php } ?>
+ <?php } else { ?>
+   <td>② <?= $d2['name']?> (<?=$d3[0]?>명) &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><?php if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><?php } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><?php } ?>
+ <?php } ?>
 
-<? }  $j++; }  ?>
+<?php }  $j++; }  ?>
 </table>
 <!----------// 3단이상일때 2단내용 표시 ------------->
 
-<? } else {  } ?>
+<?php } else {  } ?>
 
 
 
@@ -362,7 +362,7 @@ ddaccordion.init({
 
 <!--------------------  3단 시작 ---------------------------->
 
-<? if($k2) { 
+<?php if($k2) { 
 
    $q11 = "select * from Go_member where member_id = '$k2' "; 
    $r11 = mysql_query($q11, $connect); 
@@ -393,7 +393,7 @@ ddaccordion.init({
 
 <table border=0 width=<?=$width?> align=center>
  <tr>
-<?
+<?php
    $num_per_line = $kan ;
    $j=1; 
 
@@ -405,33 +405,33 @@ ddaccordion.init({
    $r3 = mysql_query($q3, $connect); 
    $d3 = mysql_fetch_array($r3);
 ?>
-<?
+<?php
   $mod=($j%$num_per_line); 
   if ($mod==0){
 ?>
 
    <tr>
- <? if($d3[0] == "0") { ?>
-   <td>③ <?= $d2['name']?> &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><? if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><? } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><? } ?>
- <? } else { ?>
-   <td>③ <a href="<?=$PHP_SELF?>?k3=<?= $d2['member_id']?>&k22=<?=$k2?>&k11=<?=$k11?>"><b><font color=darkcyan><?= $d2['name']?></font></b></a> (<?=$d3[0]?>명) &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><? if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><? } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><? } ?>
- <? } ?>
+ <?php if($d3[0] == "0") { ?>
+   <td>③ <?= $d2['name']?> &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><?php if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><?php } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><?php } ?>
+ <?php } else { ?>
+   <td>③ <a href="<?=$PHP_SELF?>?k3=<?= $d2['member_id']?>&k22=<?=$k2?>&k11=<?=$k11?>"><b><font color=darkcyan><?= $d2['name']?></font></b></a> (<?=$d3[0]?>명) &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><?php if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><?php } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><?php } ?>
+ <?php } ?>
 
-<? } else { ?>
+<?php } else { ?>
 
- <? if($d3[0] == "0") { ?>
-   <td>③ <?= $d2['name']?> &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><? if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><? } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><? } ?>
- <? } else { ?>
-   <td>③ <a href="<?=$PHP_SELF?>?k3=<?= $d2['member_id']?>&k22=<?=$k2?>&k11=<?=$k11?>"><b><font color=darkcyan><?= $d2['name']?></font></b></a> (<?=$d3[0]?>명) &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><? if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><? } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><? } ?>
- <? } ?>
+ <?php if($d3[0] == "0") { ?>
+   <td>③ <?= $d2['name']?> &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><?php if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><?php } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><?php } ?>
+ <?php } else { ?>
+   <td>③ <a href="<?=$PHP_SELF?>?k3=<?= $d2['member_id']?>&k22=<?=$k2?>&k11=<?=$k11?>"><b><font color=darkcyan><?= $d2['name']?></font></b></a> (<?=$d3[0]?>명) &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><?php if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><?php } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><?php } ?>
+ <?php } ?>
 
-<? }  $j++; }  ?>
+<?php }  $j++; }  ?>
 </table>
 
-<? } else if($k22) { ?>
+<?php } else if($k22) { ?>
 
 <!---------- 4단이상일때 3단내용 표시 ------------->
-<?
+<?php
    $q11 = "select * from Go_member where member_id = '$k22' "; 
    $r11 = mysql_query($q11, $connect); 
    $d11 = mysql_fetch_array($r11);
@@ -454,7 +454,7 @@ ddaccordion.init({
 
 <table border=0 width=<?=$width?> align=center>
  <tr>
-<?
+<?php
    $num_per_line = $kan ;
    $j=1; 
 
@@ -466,40 +466,40 @@ ddaccordion.init({
    $r3 = mysql_query($q3, $connect); 
    $d3 = mysql_fetch_array($r3);
 ?>
-<?
+<?php
   $mod=($j%$num_per_line); 
   if ($mod==0){
 ?>
 
    <tr>
- <? if($d3[0] == "0") { ?>
-   <td>③ <?= $d2['name']?> &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><? if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><? } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><? } ?>
- <? } else { ?>
-   <td>③ <?= $d2['name']?> (<?=$d3[0]?>명) &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><? if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><? } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><? } ?>
- <? } ?>
+ <?php if($d3[0] == "0") { ?>
+   <td>③ <?= $d2['name']?> &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><?php if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><?php } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><?php } ?>
+ <?php } else { ?>
+   <td>③ <?= $d2['name']?> (<?=$d3[0]?>명) &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><?php if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><?php } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><?php } ?>
+ <?php } ?>
 
-<? } else { ?>
+<?php } else { ?>
 
- <? if($d3[0] == "0") { ?>
-   <td>③ <?= $d2['name']?> &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><? if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><? } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><? } ?>
- <? } else { ?>
-   <td>③ <?= $d2['name']?> (<?=$d3[0]?>명) &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><? if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><? } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><? } ?>
- <? } ?>
+ <?php if($d3[0] == "0") { ?>
+   <td>③ <?= $d2['name']?> &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><?php if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><?php } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><?php } ?>
+ <?php } else { ?>
+   <td>③ <?= $d2['name']?> (<?=$d3[0]?>명) &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><?php if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><?php } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><?php } ?>
+ <?php } ?>
 
-<? }  $j++; }  ?>
+<?php }  $j++; }  ?>
 </table>
 <!----------// 4단이상일때 3단내용 표시 ------------->
 
-<? } else {  } ?>
+<?php } else {  } ?>
 
 
 
 
 <!--------------------  4단 시작 ---------------------------->
 
-<? if($k3) { ?>
+<?php if($k3) { ?>
 
-<?
+<?php
    $q11 = "select * from Go_member where member_id = '$k3' "; 
    $r11 = mysql_query($q11, $connect); 
    $d11 = mysql_fetch_array($r11);
@@ -526,7 +526,7 @@ ddaccordion.init({
 
 <table border=0 width=<?=$width?> align=center>
  <tr>
-<?
+<?php
    $num_per_line = $kan ;
    $j=1; 
 
@@ -538,33 +538,33 @@ ddaccordion.init({
    $r3 = mysql_query($q3, $connect); 
    $d3 = mysql_fetch_array($r3);
 ?>
-<?
+<?php
   $mod=($j%$num_per_line); 
   if ($mod==0){
 ?>
 
    <tr>
- <? if($d3[0] == "0") { ?>
-   <td>④ <?= $d2['name']?> &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><? if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><? } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><? } ?>
- <? } else { ?>
-   <td>④ <a href="<?=$PHP_SELF?>?k4=<?= $d2['member_id']?>&k33=<?=$k3?>&k22=<?=$k22?>&k11=<?=$k11?>"><b><font color=darkcyan><?= $d2['name']?></font></b></a> (<?=$d3[0]?>명) &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><? if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><? } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><? } ?>
- <? } ?>
+ <?php if($d3[0] == "0") { ?>
+   <td>④ <?= $d2['name']?> &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><?php if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><?php } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><?php } ?>
+ <?php } else { ?>
+   <td>④ <a href="<?=$PHP_SELF?>?k4=<?= $d2['member_id']?>&k33=<?=$k3?>&k22=<?=$k22?>&k11=<?=$k11?>"><b><font color=darkcyan><?= $d2['name']?></font></b></a> (<?=$d3[0]?>명) &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><?php if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><?php } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><?php } ?>
+ <?php } ?>
 
-<? } else { ?>
+<?php } else { ?>
 
- <? if($d3[0] == "0") { ?>
-   <td>④ <?= $d2['name']?> &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><? if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><? } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><? } ?>
- <? } else { ?>
-   <td>④ <a href="<?=$PHP_SELF?>?k4=<?= $d2['member_id']?>&k33=<?=$k3?>&k22=<?=$k22?>&k11=<?=$k11?>"><b><font color=darkcyan><?= $d2['name']?></font></b></a> (<?=$d3[0]?>명) &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><? if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><? } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><? } ?>
- <? } ?>
+ <?php if($d3[0] == "0") { ?>
+   <td>④ <?= $d2['name']?> &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><?php if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><?php } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><?php } ?>
+ <?php } else { ?>
+   <td>④ <a href="<?=$PHP_SELF?>?k4=<?= $d2['member_id']?>&k33=<?=$k3?>&k22=<?=$k22?>&k11=<?=$k11?>"><b><font color=darkcyan><?= $d2['name']?></font></b></a> (<?=$d3[0]?>명) &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><?php if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><?php } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><?php } ?>
+ <?php } ?>
 
-<? }  $j++; }  ?>
+<?php }  $j++; }  ?>
 </table>
 
-<? } else if($k33) { ?>
+<?php } else if($k33) { ?>
 
 <!---------- 5단이상일때 4단내용 표시 ------------->
-<?
+<?php
    $q11 = "select * from Go_member where member_id = '$k33' "; 
    $r11 = mysql_query($q11, $connect); 
    $d11 = mysql_fetch_array($r11);
@@ -589,7 +589,7 @@ ddaccordion.init({
 
 <table border=0 width=<?=$width?> align=center>
  <tr>
-<?
+<?php
    $num_per_line = $kan ;
    $j=1; 
 
@@ -601,39 +601,39 @@ ddaccordion.init({
    $r3 = mysql_query($q3, $connect); 
    $d3 = mysql_fetch_array($r3);
 ?>
-<?
+<?php
   $mod=($j%$num_per_line); 
   if ($mod==0){
 ?>
 
    <tr>
- <? if($d3[0] == "0") { ?>
-   <td>④ <?= $d2['name']?> &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><? if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><? } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><? } ?>
- <? } else { ?>
-   <td>④ <?= $d2['name']?> (<?=$d3[0]?>명) &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><? if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><? } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><? } ?>
- <? } ?>
+ <?php if($d3[0] == "0") { ?>
+   <td>④ <?= $d2['name']?> &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><?php if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><?php } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><?php } ?>
+ <?php } else { ?>
+   <td>④ <?= $d2['name']?> (<?=$d3[0]?>명) &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><?php if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><?php } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><?php } ?>
+ <?php } ?>
 
-<? } else { ?>
+<?php } else { ?>
 
- <? if($d3[0] == "0") { ?> 
-   <td>④ <?= $d2['name']?> &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><? if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><? } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><? } ?>
- <? } else { ?>
-   <td>④ <?= $d2['name']?> (<?=$d3[0]?>명) &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><? if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><? } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><? } ?>
- <? } ?>
+ <?php if($d3[0] == "0") { ?> 
+   <td>④ <?= $d2['name']?> &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><?php if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><?php } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><?php } ?>
+ <?php } else { ?>
+   <td>④ <?= $d2['name']?> (<?=$d3[0]?>명) &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><?php if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><?php } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><?php } ?>
+ <?php } ?>
 
-<? }  $j++; }  ?>
+<?php }  $j++; }  ?>
 </table>
 
 <!----------// 5단이상일때 4단내용 표시 ------------->
 
-<? } else {  } ?>
+<?php } else {  } ?>
 
 
 <!--------------------  5단 시작 ---------------------------->
 
-<? if($k4) { ?>
+<?php if($k4) { ?>
 
-<?
+<?php
    $q11 = "select * from Go_member where member_id = '$k4' "; 
    $r11 = mysql_query($q11, $connect); 
    $d11 = mysql_fetch_array($r11);
@@ -661,7 +661,7 @@ ddaccordion.init({
 
 <table border=0 width=<?=$width?> align=center>
  <tr>
-<?
+<?php
    $num_per_line = $kan ;
    $j=1; 
 
@@ -673,34 +673,34 @@ ddaccordion.init({
    $r3 = mysql_query($q3, $connect); 
    $d3 = mysql_fetch_array($r3);
 ?>
-<?
+<?php
   $mod=($j%$num_per_line); 
   if ($mod==0){
 ?>
 
    <tr>
- <? if($d3[0] == "0") { ?>
-   <td>⑤ <?= $d2['name']?> &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><? if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><? } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><? } ?>
- <? } else { ?>
-   <td>⑤ <b><font color=darkcyan><?= $d2['name']?></font></b> &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><? if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><? } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><? } ?>
- <? } ?>
+ <?php if($d3[0] == "0") { ?>
+   <td>⑤ <?= $d2['name']?> &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><?php if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><?php } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><?php } ?>
+ <?php } else { ?>
+   <td>⑤ <b><font color=darkcyan><?= $d2['name']?></font></b> &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><?php if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><?php } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><?php } ?>
+ <?php } ?>
 
-<? } else { ?>
+<?php } else { ?>
 
- <? if($d3[0] == "0") { ?>
-   <td>⑤ <?= $d2['name']?> &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><? if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><? } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><? } ?>
- <? } else { ?>
-   <td>⑤ <b><font color=darkcyan><?= $d2['name']?></font></b> &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><? if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><? } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><? } ?>
- <? } ?>
+ <?php if($d3[0] == "0") { ?>
+   <td>⑤ <?= $d2['name']?> &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><?php if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><?php } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><?php } ?>
+ <?php } else { ?>
+   <td>⑤ <b><font color=darkcyan><?= $d2['name']?></font></b> &nbsp;<a href="#" onclick="window.open('tree_orderlist.php?id=<?= $d2['member_id']?>','주문상세내역','width=690,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><?php if($d2['point'] != "500") { ?><img src="img/orlist94-1.gif" border=0 align=absmiddle><?php } else { ?><img src="img/orlist94.gif" border=0 align=absmiddle></a><?php } ?>
+ <?php } ?>
 
-<? }  $j++; }  ?>
+<?php }  $j++; }  ?>
 </table>
 
 
-<? } else if($k33) { ?>
+<?php } else if($k33) { ?>
 
 <!---------- 5단이상일때 4단내용 표시 ------------->
-<?
+<?php
    $q11 = "select * from Go_member where member_id = '$k44' "; 
    $r11 = mysql_query($q11, $connect); 
    $d11 = mysql_fetch_array($r11);
@@ -727,7 +727,7 @@ ddaccordion.init({
 
 <!----------// 5단이상일때 4단내용 표시 ------------->
 
-<? } else {  } ?>
+<?php } else {  } ?>
 
 
 
@@ -752,9 +752,9 @@ ddaccordion.init({
 
 <br>
 
-<p align=center><? if ($_SESSION['member_id'] == "bimchi") { ?>
+<p align=center><?php if ($_SESSION['member_id'] == "bimchi") { ?>
      <a href="gongji_write.php">글쓰기</a>
-<? } else { } ?></p>
+<?php } else { } ?></p>
 
 
 
@@ -762,7 +762,7 @@ ddaccordion.init({
 
 <div align=left>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/mmchu-09.gif"><br><br><br></div>
 
-<?
+<?php
   $q99 = "select * from Go_gongji where cata='relay' " ; 
   $r99 = mysql_query($q99, $connect); 
   while($d99 = mysql_fetch_array($r99)){
@@ -772,7 +772,7 @@ ddaccordion.init({
   <table border=0 bordercolor=red width="600" align="center"> 
     <tr height=25 onMouseOver=this.style.backgroundColor='mintcream' onMouseOut=this.style.backgroundColor='#ffffff'>
         <td width="%"><div class="" style="margin:0px;">&nbsp;&nbsp;&nbsp;<font color=#7C9755><b><?= $d99['subject']?></b></font></div></td>
-<?
+<?php
    if ($member_id == "bimchi") {
          echo " <td width='3%' align='center'><a href='delete_gongji_list.php?no={$d99['no']}'>D</td> ";
          echo " <td width='3%' align='center'><a href='gongji_edit.php?no={$d99['no']}'>E</td> ";
@@ -788,7 +788,7 @@ ddaccordion.init({
 <div class="thelanguage">
   <table border=0 bordercolor=red width="500" align="center"> 
     <tr height=25>
-          <? $d99['memo'] = str_replace(" ", "&nbsp;", $d99['memo']); ?>
+          <?php $d99['memo'] = str_replace(" ", "&nbsp;", $d99['memo']); ?>
        <td><br><font color=gray><?=nl2br($d99['memo'])?></font><br><br></td>
     </tr>
    <tr height="1">
@@ -797,7 +797,7 @@ ddaccordion.init({
   </table>
 </div>
 
-<?  }  ?>
+<?php  }  ?>
 
 
 <br>
@@ -816,8 +816,8 @@ ddaccordion.init({
        </table>    
     </TD>
 
-<?
+<?php
     mysql_close($connect); 	
 ?> 
 
-<? include_once "footer.php";?>
+<?php include_once "footer.php";?>

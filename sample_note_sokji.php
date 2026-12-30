@@ -21,7 +21,7 @@ $sokji_samples = array(
     </div>
   </div>
   <div class="m-samples">
-<? foreach($sokji_samples as $sk){ $src = 'upfile/notesokji/sokji_' . $sk[0] . '_small.gif'; ?>
+<?php foreach($sokji_samples as $sk){ $src = 'upfile/notesokji/sokji_' . $sk[0] . '_small.gif'; ?>
     <a class="m-sample" href="note_sokji_view.php?no=<?=$sk[0]?>" onclick="window.open('note_sokji_view.php?no=<?=$sk[0]?>','','scrollbars=yes,resizable=yes,width=930,height=660,top=50,left=200'); return false;">
       <span class="m-sample-thumb">
         <img src="<?=$src?>" alt="<?=$sk[1]?>" loading="lazy">
@@ -32,6 +32,6 @@ $sokji_samples = array(
         <span class="m-sample-more">크게 보기 →</span>
       </span>
     </a>
-<? } ?>
+<?php } ?>
   </div>
 </section>

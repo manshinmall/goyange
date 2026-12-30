@@ -1,4 +1,4 @@
-<?
+<?php
   session_start();   // 제일 먼저 들어와야 함
    
   include "lib.php"; 
@@ -12,7 +12,7 @@
 <link rel='stylesheet' href='../css.css' type='text/css'>
 </head>
 
-<?
+<?php
 
  include "chuli.php";
 
@@ -46,7 +46,7 @@
 ?>
 
 
-<?
+<?php
   // 총판매액 보기
 //  $query = "select SUM(price) from Go_order_list where 1 ";
 //  $result = mysql_query($query, $connect); 
@@ -73,7 +73,7 @@
    </tr>
   </TABLE>
 
-<?
+<?php
   $query = "select * from Go_order_list where 1 " ; 
 	if($Search_Text){ 
      		$query .= " and kind_code like '%$Search_Text%' or name like '%$Search_Text%' or member_id like '%$Search_Text%' "; 
@@ -93,34 +93,34 @@
     <tr height=30 onMouseOver=this.style.backgroundColor='#dcebff' onMouseOut=this.style.backgroundColor='#ffffff'>
 	      <td width="4%" align=center><a href='copy_printlist.php?no=<?= $data['no']?>&name=<?= $data['name']?>&start=<?=$start?>&Search_Text=<?=$Search_Text?>'><?= $data['no']?></a></td>
 	      <td width="13%"><a href="memberlist.php?Search_Text=<?= $data['member_id']?>">
-<?if($data['chu1000'] == "printmong"){?>
+<?php if($data['chu1000'] == "printmong"){?>
 	         <b><font color="darkblue"><?= $data['name']?></font></b>
-<?}else{?>
+<?php }else{?>
 	         <?=$data['name']?>
-<?}?>
+<?php }?>
 	      </a></td>
-        <td width=""><b><a href="#" onclick="window.open('print_orderview.php?no=<?= $data['no']?>','인쇄물주문내역','width=600,height=530,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><?= $data['kind_code']?> <? if($data['size_code']) { ?> (<?= $data['size_code']?>) <? } ?></a></td>
+        <td width=""><b><a href="#" onclick="window.open('print_orderview.php?no=<?= $data['no']?>','인쇄물주문내역','width=600,height=530,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><?= $data['kind_code']?> <?php if($data['size_code']) { ?> (<?= $data['size_code']?>) <?php } ?></a></td>
 	      <td width="13%"><?= $data['paper_code']?>
-	      <td width="10%"><?= $data['color_code']?><? if($data['design']) { ?> (<?= $data['design']?>) <? } ?>
-	      <td width="8%"><?=number_format($data['qty_code'])?><? if($data['kind_code'] == "팜플렛") {?>권<? } else { ?>매<? } ?>(<?= $data['product_num']?>명분)
+	      <td width="10%"><?= $data['color_code']?><?php if($data['design']) { ?> (<?= $data['design']?>) <?php } ?>
+	      <td width="8%"><?=number_format($data['qty_code'])?><?php if($data['kind_code'] == "팜플렛") {?>권<?php } else { ?>매<?php } ?>(<?= $data['product_num']?>명분)
 	      <td width="6%" align=center><?=number_format($data['price'])?>
 	      <td width="6%" align=center>
-	                <? if($data['upfile']) { ?>  
+	                <?php if($data['upfile']) { ?>  
 	                      <a href='download.php?filename=<?=$data['upfile2']?>'>다운</a>
-	                <?   }  ?>
+	                <?php   }  ?>
 	      <td width="8%" align=center><a href=del_print_orderlist.php?no=<?= $data['no']?> onclick="return confirm('정말 삭제할까요?');">
-<?if($data['addr'] == "11"){ // 가짜주문일 때?>
+<?php if($data['addr'] == "11"){ // 가짜주문일 때?>
 	        <b><?=substr($data['regdate'],5,16)?></a></b>
-<?}else{?>
+<?php }else{?>
 	        <?=substr($data['regdate'],5,16)?></a>
-<?}?>
+<?php }?>
 	      </td>
 
-<? if ($data['chuli'] == 1) { ?>
+<?php if ($data['chuli'] == 1) { ?>
 	      <td width="11%" align=center>&nbsp;<b><font color=red><?=$l[$data['chuli']]?></font></b></td>
-<? } else { ?>
+<?php } else { ?>
 	      <td width="11%" align=center>&nbsp;<?=$l[$data['chuli']]?></td>
-<? } ?>
+<?php } ?>
         <td width="7%" align=center><a href=step_print.php?step=-1&no=<?= $data['no']?><?=$href?>> ◀</a>&nbsp;
       		    		                  <a href=step_print.php?step=1&no=<?=$data['no']?><?=$href?>> ▶</a></td>
    </tr>
@@ -130,7 +130,7 @@
    </tr>
    </table>
 
-<?   }   ?>
+<?php   }   ?>
    <table width=98%>
      <tr align="center">
           <td height=5 bgcolor="#ffffff"></td>
@@ -143,7 +143,7 @@
 <br>
 
 <div align="center">
-<? 
+<?php 
     $a = $start - 5; 
     $b = $start + 5; 
 
@@ -157,26 +157,26 @@
     if($next>=$pages) $next = $pages; 
 ?> 
 
-<? if($prev!=1){ ?> 
+<?php if($prev!=1){ ?> 
 <a href=<?=$PHP_SELF?>?start=1<?=$href?>>맨처음</a> 
-<? } ?> 
+<?php } ?> 
 
 <a href=<?=$PHP_SELF?>?start=<?=$prev?><?=$href?>&cata=<?=Go_print?>>[이전]</a> 
 
-<? 
+<?php 
    for($i=$a; $i<=$b; $i++){ 
 
      if($start==$i) {?> 
         <b><?=$i?></b> 
-     <? } else {  ?> 
+     <?php } else {  ?> 
        <a href=<?=$PHP_SELF?>?start=<?=$i?><?=$href?>&cata=<?=Go_print?>>[<?=$i?>]</a> 
-   <? } ?> 
+   <?php } ?> 
 
-<? } ?> 
+<?php } ?> 
 
-<? if($next!=$pages){ ?> 
+<?php if($next!=$pages){ ?> 
 <a href=<?=$PHP_SELF?>?start=<?=$next?><?=$href?>>[다음]</a> 
-<? } ?> 
+<?php } ?> 
 
 <a href=<?=$PHP_SELF?>?start=<?=$pages?><?=$href?>>마지막</a> 
 
@@ -190,6 +190,6 @@
    </TR>
 </TABLE>
 
-<?
+<?php
     mysql_close($connect);  
 ?> 

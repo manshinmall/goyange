@@ -1,6 +1,6 @@
-<? include_once "header.php"; ?>
+<?php include_once "header.php"; ?>
 
-<?
+<?php
   $leftwidth=150; // 좌측여백
   $tablewidth=270; // 테이블 전체넓이
   $width=80; // 테이블 좌측 넓이
@@ -42,7 +42,7 @@
 <br>
 
 
-<?
+<?php
   $query = "select * from Go_gongji where no = '$no' " ; 
   $result = mysql_query($query, $connect); 
   $data = mysql_fetch_array($result)
@@ -85,11 +85,11 @@
 <table width=620 border=0>
  <tr>
    <td align=right width=320>&nbsp;&nbsp;&nbsp;<a href='gongji_list.php'><img src='img/list.gif' border=0></a></td>
-<? if ($member_id == "bimchi" || $member_id == "chandjs") { ?>
+<?php if ($member_id == "bimchi" || $member_id == "chandjs") { ?>
    <td align=right>&nbsp;&nbsp;&nbsp;<a href='gongji_edit.php?no=<?=$no?>'><img src='img/modify.gif' border=0></a>
    &nbsp;<a href='delete_gongji_list.php?no=<?=$no?>'><img src='img/delete.gif' border=0></a>
    &nbsp;<a href='gongji_write.php'><img src='img/write.gif' border=0></a>
-<? } else { echo "&nbsp;"; }?>
+<?php } else { echo "&nbsp;"; }?>
    </td>
  </tr>
 </table>
@@ -111,7 +111,7 @@
        </table>    
     </TD>
 
-<?
+<?php
   // 조회수 올리기
   $cnt = $data['count'];
   $count = $cnt + 5 ;

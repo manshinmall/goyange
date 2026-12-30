@@ -1,4 +1,4 @@
-<? include_once "header.php"; ?>
+<?php include_once "header.php"; ?>
 
            <Td align=center valign=top>
 
@@ -84,7 +84,7 @@
          </tr>
        </table>    
     </TD>
-<?
+<?php
     mysql_close($connect);  
     include_once "footer.php";
 ?> 

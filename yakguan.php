@@ -1,4 +1,4 @@
-<? include_once "header.php"; ?>
+<?php include_once "header.php"; ?>
 <style>
 li{font-size:12px;color:gray;}
 </style>
@@ -10,13 +10,13 @@ li{font-size:12px;color:gray;}
    <table border="0" bordercolor="#fgfgfg" width="620" bgcolor="" align="center" cellSpacing="0" cellPadding="5" >
      <tr>
        <td>
-<? if($_SESSION['chu1000'] == "printmong"){ ?>
+<?php if($_SESSION['chu1000'] == "printmong"){ ?>
        <img src="img/proa_yakguan_menutext_printmong.gif">
-<?} else if($_SESSION['chu1000'] == "hunminprint"){ ?>
+<?php } else if($_SESSION['chu1000'] == "hunminprint"){ ?>
        <img src="img/proa_yakguan_menutext_hunminprint.gif">
-<?}else{?>
+<?php }else{?>
        <img src="img/proa_yakguan_menutext.gif">
-<?}?>
+<?php }?>
      <tr><td><li>본 홈페이지에 게시된 모든 이미지의 저작권은 본사 또는 본사가 사용권을 득한 것이므로 무단 사용을 금함.
      <tr><td><li>이메일 또는 유선상으로 제공된 고객정보는 개인정보보호정책 규정에 따라 철저히 보호됨.
      <tr><td><li>디자인선수금에 대한 환불은 디자인작업에 들어간 경우 실비인 관계로 환불이 불가능함.
@@ -53,4 +53,4 @@ li{font-size:12px;color:gray;}
          </tr>
        </table>    
     </TD>
-<? include_once "footer.php";?>
+<?php include_once "footer.php";?>

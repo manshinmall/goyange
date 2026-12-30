@@ -1,5 +1,5 @@
-<? include "header.php"; ?>
-<?
+<?php include "header.php"; ?>
+<?php
   $leftwidth=50; // 좌측여백
   $tablewidth=300; // 테이블 전체넓이
   $width=100; // 테이블 좌측 넓이
@@ -31,7 +31,7 @@
   }
 </script>
 
-<?
+<?php
   $query = "select * from Go_order_temp where session_id='$session_id' " ; 
   $result = mysql_query($query, $connect); 
   $data = mysql_fetch_array($result);
@@ -79,7 +79,7 @@
           </TR>
         </TABLE><script>roundTable("ta1");</script>
 
-<?
+<?php
   if($blank == "ok") {
      echo "<br><font color=gray>장바구니가 비어있습니다.</font><br><br>" ;
    } else {
@@ -102,11 +102,9 @@
         </TABLE>
 <input type=hidden name=option1 value='<?=$data['option1']?>'>
 <input type=hidden name=suboption value='<?=$data['suboption']?>'>
-<? } // while ?>
+<?php } // while ?>
 
-<? } // 주문이 있을 경우?>
-
-
+<?php } // 주문이 있을 경우?>
 
 
 
@@ -115,7 +113,9 @@
 
 
 
-<?
+
+
+<?php
       $q = "select SUM(price) as hap from Go_order_temp where session_id='$session_id' ";
       $r = mysql_query($q, $connect); 
       $hap = mysql_fetch_array($r) ;
@@ -141,7 +141,7 @@
 
 <br>
 
-<?
+<?php
   $query = "select * from Go_member where member_id='$member_id' " ; 
   $result = mysql_query($query, $connect); 
   $data = mysql_fetch_array($result);
@@ -179,7 +179,7 @@
              <TD colspan=3><textarea class="input_login" name=memo2 rows=3 cols=65></textarea></TD>
           </TR>
 
-<?
+<?php
   $qq = "select * from Go_order_temp where session_id='$session_id' " ; 
   $rr = mysql_query($qq, $connect); 
   $dd = mysql_fetch_array($rr);
@@ -214,4 +214,4 @@
        </table>    
     </TD>
 
-<? include "footer.php";?>
+<?php include "footer.php";?>

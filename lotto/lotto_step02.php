@@ -1,4 +1,4 @@
-<?
+<?php
    include "lotto_header.php";
    include "lib/func.php";
    $connect = dbconn();
@@ -80,4 +80,4 @@ function clean_pass(){
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;경우 핸드폰문자 & 이메일로 행사내용을 발송해드립니다.</font>
 </table>
 
-<? include "lotto_footer1.php"; ?>
+<?php include "lotto_footer1.php"; ?>

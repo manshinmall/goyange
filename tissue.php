@@ -1,4 +1,4 @@
-<? include_once "header.php"; ?>
+<?php include_once "header.php"; ?>
 
 
 
@@ -6,7 +6,7 @@
    <Td align=center valign=top>
       <!----- 중간내용  ------>
 
-<?
+<?php
 	$query = "select * from Go_member ";
 	$result = mysql_query($query, $connect);
 	$data = mysql_fetch_array($result);
@@ -67,7 +67,7 @@ imgwin.document.close();
 </script>
 <!---------//  이미지크기만큼 새창열기 자스 --------->
 
-<?
+<?php
   $query = "select * from Go_gift where no=$no " ; 
   $result = mysql_query($query, $connect); 
   $data = mysql_fetch_array($result);
@@ -76,7 +76,7 @@ imgwin.document.close();
 
         <TABLE border=0 bordercolor=black cellspacing="0" cellpadding="0" width="610" border="0">
           <TR><TD height=0></TD></TR>
-<? 
+<?php 
   if ($_SESSION['member_id'] == "bimchi") {
   echo("        <TR> ");
   echo("            <TD> <p align=center><a href='gift_write.php'>제품입력</a> | <a href='gift_edit.php?no=$no'>수정하기</a> | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href='gift_delete.php?no=$no&member_id=$member_id&upfile={$data['upfile']}'><font color=red>삭제하기</font></a></p> </TD> ");
@@ -106,14 +106,14 @@ imgwin.document.close();
                      <TD background="img/sms_b_box02.gif" width=632 valign=top align=center>
 
 <br>
-<?
+<?php
   if($data['cata'] == "postit"){ 
      $enlargeimgsize = "230";
   } else {
      $enlargeimgsize = "150";  
   }
 ?>
-<? include __DIR__ . "/kakao_notice.php"; ?>
+<?php include __DIR__ . "/kakao_notice.php"; ?>
 
 <form name='product_form' action="./tissue_post.php" method="post">
    <input type='hidden' name='cata' value='tissue'>
@@ -125,8 +125,8 @@ imgwin.document.close();
               <tr height=35><TD width=200 valign=top>
            <table border=0 bordercolor='#f1f1f1' cellpadding=0 cellspacing=0 align="center" width="200">
               <tr>
-  <? if(!$data['upfile']) { ?>  <td align=center width=200><img src="http://<?= $data['link']?>" width=<?=$enlargeimgsize?>></td>  
-  <? } else { ?>              <td align=center width=200><img src="upfile_gift/<?= $data['upfile']?>" width=<?=$enlargeimgsize?>></td>  <? } ?>
+  <?php if(!$data['upfile']) { ?>  <td align=center width=200><img src="http://<?= $data['link']?>" width=<?=$enlargeimgsize?>></td>  
+  <?php } else { ?>              <td align=center width=200><img src="upfile_gift/<?= $data['upfile']?>" width=<?=$enlargeimgsize?>></td>  <?php } ?>
               </tr>
            </table>
            <table border=0 bordercolor='#f1f1f1' cellpadding=0 cellspacing=0 align="center" width="200" height=30>
@@ -148,21 +148,21 @@ imgwin.document.close();
               <tr>
                  <td width=100 align=center bgcolor='#f1f1f1'>속지매수</td>
                  <td>
-<?if($data['pum'] == "홍보용 물티슈 (별)" || $data['pum'] == "꽃무늬 향균 물티슈 그린" || $data['pum'] == "꽃무늬 향균 물티슈 파랑" 
+<?php if($data['pum'] == "홍보용 물티슈 (별)" || $data['pum'] == "꽃무늬 향균 물티슈 그린" || $data['pum'] == "꽃무늬 향균 물티슈 파랑" 
                    || $data['pum'] == "꽃무늬 향균 물티슈 노랑" || $data['pum'] == "꽃무늬 향균 물티슈 분홍"){?>
                     <select name='sokjishu' onChange="javascript:ActionChange(this.value)">
                        <option value='5'>5매</option>
                        <option value='10'>10매</option>
                     </select>
-<?}else if($data['pum'] == "전도용 물티슈+향티슈 A" || $data['pum'] == "전도용 물티슈+향티슈 B"){?>
+<?php }else if($data['pum'] == "전도용 물티슈+향티슈 A" || $data['pum'] == "전도용 물티슈+향티슈 B"){?>
                     물티슈5매 + 고급향수건티슈5매(삽지형식) 
-<?}else{?>
+<?php }else{?>
                     <select name='sokjishu' onChange="javascript:ActionChange(this.value)">
                        <option value='5'>5매</option>
                        <option value='10'>10매</option>
                        <option value='20'>20매</option>
                     </select>
-<?}?>
+<?php }?>
                  </td>
               </tr>
               <tr>
@@ -225,7 +225,7 @@ imgwin.document.close();
               </tr>
            </table>
 
-<? include "select_ask_num.php";?>
+<?php include "select_ask_num.php";?>
 
                  </TD>
               </TR>
@@ -254,14 +254,14 @@ imgwin.document.close();
   </tr>
 </table>
 </p>
-<?if($_SESSION['member_id'] == 'bimchi'){?> 제조사 : <a href="<?= $data['make']?>" target='_blank'><b><?= $data['make']?></b></a><?}?>
+<?php if($_SESSION['member_id'] == 'bimchi'){?> 제조사 : <a href="<?= $data['make']?>" target='_blank'><b><?= $data['make']?></b></a><?php }?>
            <TABLE border=0 bordercolor=lightgrey cellpadding=2 cellspacing=2 align="center" width="580" bgcolor="#ffffff">
               <TR>
                  <td valign=top>
 
 <table bordercolor="#f2f2f2" cellpadding=2 cellspacing=2 align="center" width="550" bgcolor="#ffffff">
   <tr><td>
-<?if($data['pum'] == "홍보용 물티슈 (별)"){?>
+<?php if($data['pum'] == "홍보용 물티슈 (별)"){?>
   <tr><td>* 색 상 : 파랑, 분홍, 녹색 중 선택 가능
   <tr><td>* 최소주문수량 : 1,000개(1,000개 단위로 주문가능)
   <tr><td>* 크 기 : 150*85mm (5매,10매)
@@ -269,7 +269,7 @@ imgwin.document.close();
   <tr><td>* 인 쇄 : 뚜껑부분 칼라라벨스티커 (5,000개이상 주문 시 적용)
   <tr><td>* 원산지 : 국산
   <tr><td>* 디자인 무료, 배송비 무료
-<?}else if($data['pum'] == "꽃무늬 향균 물티슈 그린" || $data['pum'] == "꽃무늬 향균 물티슈 파랑" || $data['pum'] == "꽃무늬 향균 물티슈 노랑"
+<?php }else if($data['pum'] == "꽃무늬 향균 물티슈 그린" || $data['pum'] == "꽃무늬 향균 물티슈 파랑" || $data['pum'] == "꽃무늬 향균 물티슈 노랑"
            || $data['pum'] == "꽃무늬 향균 물티슈 분홍"){?>
   <tr><td>* 최소주문수량 : 1,000개(1,000개 단위로 주문가능)
   <tr><td>* 크 기 : 150*85mm (5매,10매)
@@ -277,23 +277,23 @@ imgwin.document.close();
   <tr><td>* 인 쇄 : 뚜껑부분 칼라라벨스티커 (5,000개이상 주문 시 적용)
   <tr><td>* 원산지 : 국산
   <tr><td>* 디자인 무료, 배송비 무료
-<?}else if($data['pum'] == "전도용 물티슈+향티슈 A" || $data['pum'] == "전도용 물티슈+향티슈 B"){?>
+<?php }else if($data['pum'] == "전도용 물티슈+향티슈 A" || $data['pum'] == "전도용 물티슈+향티슈 B"){?>
   <tr><td>* 최소주문수량 : 1,000개(1,000개 단위로 주문가능)
   <tr><td>* 크 기 : 140x97mm (물티슈5매+고급향수 건티슈5매)
   <tr><td>* 재 질 : PP비닐
   <tr><td>* 인 쇄 : 삽지형식
   <tr><td>* 원산지 : 국산
   <tr><td>* 디자인 무료, 배송비 무료
-<?}else{?>
+<?php }else{?>
   <tr><td>* 최소주문수량 : 1,000개(1,000개 단위로 주문가능)
   <tr><td>* 크 기 : 150*85mm (5매,10매,20매)
   <tr><td>* 재 질 : 비닐
   <tr><td>* 인 쇄 : 뚜껑부분 칼라라벨스티커 (5,000개이상 주문 시 적용)
   <tr><td>* 원산지 : 국산
   <tr><td>* 디자인 무료, 배송비 무료
-<?}?>
+<?php }?>
   <tr><td align=center><img src="upfile_gift/<?= $data['upfile']?>">
-  <? if($data['link']){?>  <tr><td><img src="<?= $data['link']?>"><?}?>
+  <?php if($data['link']){?>  <tr><td><img src="<?= $data['link']?>"><?php }?>
 </table>
 
                  </td>
@@ -324,6 +324,6 @@ imgwin.document.close();
 
 
 
-<?
+<?php
    include_once "footer.php";
 ?> 

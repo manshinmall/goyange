@@ -1,4 +1,4 @@
-<?
+<?php
   session_start();   // 제일 먼저 들어와야 함
    
   include "lib.php"; 
@@ -13,7 +13,7 @@
 </head>
 
 <body>
-<?
+<?php
   include "chuli.php";
 
   $query = "select * from Go_order_list where no='$no'  " ; 
@@ -75,6 +75,6 @@
 </body>
 </html>
 
-<?
+<?php
     mysql_close($connect);  
 ?> 

@@ -1,4 +1,4 @@
-<?
+<?php
    header("Content-Type: text/html; charset=utf-8");
 
    include "lib/func.php";
@@ -15,7 +15,7 @@
      alert("지급등수 에러!!");
      location.replace("javascript:history.go(-1)");
   </script>
-<? exit; }
+<?php exit; }
 
 
  // lottoed에 당첨 no가 있을 경우 새로 등록된 로또 자동등록

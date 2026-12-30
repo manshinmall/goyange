@@ -1,5 +1,5 @@
-<?php require_once __DIR__ . '/sample_grid.php'; ?>
-<?
+<?php require_once __DIR__ . '/lib/compat.php'; require_once __DIR__ . '/sample_grid.php'; ?>
+<?php
   if(!isset($start) || !$start) $start = 1;
   $scata = 'note';
   $search = isset($Search_Text) ? trim($Search_Text) : '';
@@ -34,12 +34,12 @@
       <h2 class="m-sample-title">노트 표지 샘플보기 <small>실제 제작 사례 <?=number_format($total)?>건</small></h2>
     </div>
     <div class="m-sample-tools">
-<? if (isset($_SESSION['member_id']) && $_SESSION['member_id'] == "bimchi") { ?>
+<?php if (isset($_SESSION['member_id']) && $_SESSION['member_id'] == "bimchi") { ?>
       <a class="m-sample-admin" href="sample_write.php?cata=note">상품 입력</a>
-<? } ?>
-      <? sample_search_form('note', $search, array('chu1000' => $site_chu)); ?>
+<?php } ?>
+      <?php sample_search_form('note', $search, array('chu1000' => $site_chu)); ?>
     </div>
   </div>
-  <? sample_gallery_render($result, array()); ?>
-  <? sample_pager($start, $pages, array('cata' => 'note', 'Search_Text' => $search, 'chu1000' => $site_chu)); ?>
+  <?php sample_gallery_render($result, array()); ?>
+  <?php sample_pager($start, $pages, array('cata' => 'note', 'Search_Text' => $search, 'chu1000' => $site_chu)); ?>
 </section>

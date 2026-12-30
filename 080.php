@@ -1,4 +1,4 @@
-<? include "header_point.php"; ?>
+<?php include "header_point.php"; ?>
 
 <script language="javascript">
 <!--
@@ -65,7 +65,7 @@ function member_chk(){
 -->
 </script>
 
-<?
+<?php
   $leftwidth=150; // 좌측여백
   $tablewidth=270; // 테이블 전체넓이
   $width=80; // 테이블 좌측 넓이
@@ -288,6 +288,6 @@ function member_chk(){
        </table>    
     </TD>
 
-<?
+<?php
     include_once "footer.php"; 
 ?> 

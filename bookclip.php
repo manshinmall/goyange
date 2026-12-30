@@ -1,5 +1,5 @@
-<? include_once "header.php"; ?>
-<?
+<?php include_once "header.php"; ?>
+<?php
   $leftwidth=150; // 좌측여백
   $tablewidth=270; // 테이블 전체넓이
   $width=80; // 테이블 좌측 넓이
@@ -189,7 +189,7 @@ function CheckStrLen(maxlen,field)
 
 <!--- 내용시작 ------->
 
-     <? require_once __DIR__ . "/product_banner.php"; echo product_banner('proa_main_bookclip.jpg'); ?>
+     <?php require_once __DIR__ . "/product_banner.php"; echo product_banner('proa_main_bookclip.jpg'); ?>
      
 <!--가격표--->
 
@@ -215,11 +215,11 @@ function CheckStrLen(maxlen,field)
                         <td height=20><strong>- 디자인편집은 무료입니다.</strong></td>
                       </tr>
                       <tr>
-<? if($_SESSION['chu1000'] == "printmong"){ ?>
+<?php if($_SESSION['chu1000'] == "printmong"){ ?>
                         <td height=20><font color=red>- 주문상담 : <b>Tel. 010-4147-5796 | printmong@daum.net</b></font></td>
-<?}else{?>
+<?php }else{?>
                         <td height=20><font color=red>- 주문상담 : <b>Tel. 070-7676-4482 | 01075881808@daum.net</b></font></td>
-<?}?>
+<?php }?>
                       </tr>
                     </table><br></td>
                   </tr>
@@ -273,12 +273,12 @@ function CheckStrLen(maxlen,field)
 <br>
 
 
-<?// include "sample_note_springnote.php"; ?>
+<?php // include "sample_note_springnote.php"; ?>
 
 <!--<p align=center><img src="myimg/note_price.gif"></p>-->
 
 <br><br>
-<? include "select_estimate_ask_img.php";?>
+<?php include "select_estimate_ask_img.php";?>
 
 
 
@@ -290,7 +290,7 @@ function CheckStrLen(maxlen,field)
   <tr><td height="5"></td></tr>
   <tr><td>
 
-<div class="m-panel-box"><h3>간편 견적 문의</h3><? include __DIR__ . "/kakao_notice.php"; ?>
+<div class="m-panel-box"><h3>간편 견적 문의</h3><?php include __DIR__ . "/kakao_notice.php"; ?>
 
 <FORM class="m-est" name=frm action='estimate_post.php?cata=note' method='post' onsubmit="return kim();" onKeyUp="highlight(event)" onClick="highlight(event)">
  <input type="hidden" name="name" value="스프링노트">
@@ -353,4 +353,4 @@ function CostChange()  // ★★★★ 가격계산 ★★★★
 //-->
 </SCRIPT>
 
-<? include_once "footer.php";?>
+<?php include_once "footer.php";?>

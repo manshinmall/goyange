@@ -1,4 +1,4 @@
-<?
+<?php
    include "lib/func.php";
    $connect = dbconn();
 
@@ -14,7 +14,7 @@
      alert("입력내용이 틀렸거나, 등록된 정보가 없습니다.");
      location.replace("javascript:history.go(-1)");
    </script>
-<?
+<?php
   exit; } else {
 
 ?>
@@ -22,4 +22,4 @@
     location.replace("lotto_admin_list.php?code=<?= $d1['code']?>&email=<?= $d1['email']?>");
  </script>
 
-<? } ?>
+<?php } ?>

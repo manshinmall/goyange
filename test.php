@@ -1,11 +1,11 @@
-<? if ($is_category) { ?>
+<?php if ($is_category) { ?>
 <tr>
     <td class=write_head>분 류</td>
     <td><select name=ca_name id=ca_name required itemname="분류" onChange="setCate(this.value);">
           <option value="">선택하세요<?=$category_option?>
         </select></td></tr>
 <tr><td colspan=2 height=1 bgcolor=#e7e7e7></td></tr>
-<? } ?>
+<?php } ?>
 
 <tr>
     <td class=write_head>· 테스트</td>

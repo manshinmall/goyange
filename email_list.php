@@ -1,4 +1,4 @@
-<? 
+<?php 
    header("Content-Type: text/html; charset=euc-kr");
    include "../mobile/lib/func.php";
    $connect = dbconn();

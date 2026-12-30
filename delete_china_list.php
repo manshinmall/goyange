@@ -1,4 +1,4 @@
-<? 
+<?php 
   session_start(); 
 
    include "lib/func.php";
@@ -17,7 +17,7 @@
   alert (" 삭제권한이 없습니다.");
   location.href='javascript:history.go(-1);'
 </script>
-<?
+<?php
     }
 ?>
 

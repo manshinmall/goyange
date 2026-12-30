@@ -1,7 +1,7 @@
-<? include_once "header.php"; ?>
+<?php include_once "header.php"; ?>
 <div class="m-shop-head"><div><h1>일반명함</h1><p>사이즈 86×52mm · 코팅/비코팅</p></div><div class="m-crumb"><a href="main.htm?chu1000=<?=$chu1000?>">HOME</a> &gt; 일반명함</div></div>
 
-<?
+<?php
   $leftwidth=150; // 좌측여백
   $tablewidth=270; // 테이블 전체넓이
   $width=80; // 테이블 좌측 넓이
@@ -120,11 +120,11 @@ function CheckStrLen(maxlen,field)
 
 <!--- 내용시작 ------->
 
-<? include "namecard_cata.php"; ?>
+<?php include "namecard_cata.php"; ?>
 
-     <? require_once __DIR__ . "/product_banner.php"; echo product_banner('main_namecard_ilban.gif'); ?>
+     <?php require_once __DIR__ . "/product_banner.php"; echo product_banner('main_namecard_ilban.gif'); ?>
 
-<? include __DIR__ . "/kakao_notice.php"; ?>
+<?php include __DIR__ . "/kakao_notice.php"; ?>
 
 <FORM id="product_form" name="product_form" method="post" enctype="multipart/form-data" style='margin:0px'>
             <input type=hidden name=chu1000 value='<?=$chu1000?>'>
@@ -284,7 +284,7 @@ function CheckStrLen(maxlen,field)
         <td bgcolor="ffffff">&nbsp;
 	          <input type="file" class="input_login" name="upfile" size="25" maxlength='60' style="BORDER-BOTTOM: 1px solid; BORDER-LEFT: 1px solid; BORDER-RIGHT: 1px solid; BORDER-TOP: 1px solid;" ><br><br>
 		        &nbsp;<b><font color="#CC6600">용량이 큰 파일</font></b>인 경우는
-		                                       <br>&nbsp;<? include "email_attach.php";?>으로  보내주세요.
+		                                       <br>&nbsp;<?php include "email_attach.php";?>으로  보내주세요.
 		    </td>
      </tr>
 <!--------------------------------- 메모시작 ------------------------------------>
@@ -307,7 +307,7 @@ function CheckStrLen(maxlen,field)
 
 <!--------- 도움설명글 ------------>
 <br>
-<?
+<?php
 if($_SESSION['chu1000'] == "printmong"){
    $eemail = "printmong@daum.net";
 } else if($_SESSION['chu1000'] == "hunminprint"){
@@ -354,11 +354,11 @@ function CostChange()  // ★★★★ 가격계산 ★★★★
   qty_code	= document.product_form.qty_code.value;
   design	= document.product_form.design.value;
 
-  <?if($_SESSION['chu1000'] == "hunminprint"){?>
+  <?php if($_SESSION['chu1000'] == "hunminprint"){?>
      $add = 5000;
-  <?}else{?>
+  <?php }else{?>
      $add = 0;
-  <?}?>
+  <?php }?>
 
   if(paper_code == "코팅" || paper_code == "비코팅"){ 
 		if(color_code == "단면"){
@@ -408,4 +408,4 @@ function CostChange()  // ★★★★ 가격계산 ★★★★
 //-->
 </SCRIPT>
 
-<? include_once "footer.php";?>
+<?php include_once "footer.php";?>

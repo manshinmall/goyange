@@ -1,6 +1,6 @@
-<? include_once "header.php"; ?>
+<?php include_once "header.php"; ?>
 
-<?
+<?php
   $leftwidth=150; // 좌측여백
   $tablewidth=270; // 테이블 전체넓이
   $width=80; // 테이블 좌측 넓이
@@ -99,7 +99,7 @@ Parent.insertBefore(Table, objTmp);
   <Td valign="top">
 
 
-<?
+<?php
   $query = "select * from Go_msg where no = '$no' " ; 
   $result = mysql_query($query, $connect); 
   $data = mysql_fetch_array($result)
@@ -131,7 +131,7 @@ Parent.insertBefore(Table, objTmp);
 	      <td colspan=2>
 	      <table width=90% border=0 align=center>
           <tr>
-   <? $data['memo'] = str_replace(" ", "&nbsp;", $data['memo']); ?>
+   <?php $data['memo'] = str_replace(" ", "&nbsp;", $data['memo']); ?>
              <td height="100" valign=top><br><?=nl2br($data['memo'])?><br></td>
           </tr>
 	      </table>
@@ -162,7 +162,7 @@ Parent.insertBefore(Table, objTmp);
        </table>    
     </TD>
 
-<?
+<?php
   // 조회수 올리기
   $cnt = $data['count'];
   $count = $cnt + 1 ;

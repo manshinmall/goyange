@@ -1,1 +1,1 @@
-<? $modern_main = false; include "_modern_head.php"; ?>
+<?php $modern_main = false; include "_modern_head.php"; ?>

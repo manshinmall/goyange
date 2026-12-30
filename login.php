@@ -1,5 +1,5 @@
-<? include_once "header.php"; ?>
-<? include_once "lib/ip_block.php"; ?>
+<?php include_once "header.php"; ?>
+<?php include_once "lib/ip_block.php"; ?>
 <script>
   function login_check() {
 	if (form_login.member_id.value == ""){ 
@@ -31,4 +31,4 @@
   </div>
 </div>
 
-<? include_once "footer.php";?>
+<?php include_once "footer.php";?>

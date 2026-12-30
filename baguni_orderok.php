@@ -1,4 +1,4 @@
-<? include "header.php"; ?>
+<?php include "header.php"; ?>
 
            <Td align=center valign=top>
       <!----- 중간내용  ------>       
@@ -31,19 +31,19 @@
 
               <table border=0 valign=top cellpadding=0 cellspacing=0 width=550 align=center>
                  <tr>
-<? if($_SESSION['chu1000'] == "printmong"){ ?>
+<?php if($_SESSION['chu1000'] == "printmong"){ ?>
                      <td align=center><img src="img/mmbgn-ok_printmong.gif"></td>
-<?} else if($_SESSION['chu1000'] == "hunminprint"){ ?>
+<?php } else if($_SESSION['chu1000'] == "hunminprint"){ ?>
                      <td align=center><img src="img/mmbgn-ok_hunminprint.gif"></td>
-<?}else{?>
+<?php }else{?>
                      <td align=center><img src="img/mmbgn-ok.gif"></td>
-<?}?>
+<?php }?>
                  </tr>
               </table>
 
 <br><br><br>
 
-<?
+<?php
 	$query = "select * from Go_order_list where order_id='$order_id'";
 	$result = mysql_query($query, $connect);
 	while($data = mysql_fetch_array($result)) {
@@ -73,20 +73,20 @@
    <tr>  <td colspan=9 height=1 bgcolor=lightgrey></td>   </tr>
      <tr>
         <td width=100><li>첨부파일</td>
-        <td><? if($data['upfile'] == null) { ?>
+        <td><?php if($data['upfile'] == null) { ?>
                 없음
-            <? } else { ?> 
+            <?php } else { ?> 
               <?=$data['upfile']?>
-            <? } ?>
+            <?php } ?>
         </td>
      </tr>
 </TABLE>
 <hr width="90%">
-<? } ?>
+<?php } ?>
 
 <br>
 
-<?
+<?php
 	$query = "select * from Go_order_list where order_id='$order_id'";
 	$result = mysql_query($query, $connect);
 	$data = mysql_fetch_array($result);
@@ -98,13 +98,13 @@
           <TR><TD height=20></TD></TR>
 </TABLE>
 <TABLE border=0 bordercolor=lightgrey align="center" width="90%" bgcolor="">
-<? if($_SESSION['chu1000'] == "printmong"){ ?>
+<?php if($_SESSION['chu1000'] == "printmong"){ ?>
      <tr><td align="center"><b>개인정보보호법에 의거하여 번거로우더라도 개인정보에 속하는<br><br>배송주소, 시안받으실 이메일주소 등은<br><br>추후 저희 대표이메일(printmong@daum.net) 또는<br><br>핸드폰문자(010-4147-5796)로 보내주시면 감사하겠습니다.</b><br></td></tr>
-<?} else if($_SESSION['chu1000'] == "hunminprint"){ ?>
+<?php } else if($_SESSION['chu1000'] == "hunminprint"){ ?>
      <tr><td align="center"><b>개인정보보호법에 의거하여 번거로우더라도 개인정보에 속하는<br><br>배송주소, 시안받으실 이메일주소 등은<br><br>추후 저희 대표이메일(ahn4462@naver.com) 또는<br><br>핸드폰문자(010-9782-2378)로 보내주시면 감사하겠습니다.</b><br></td></tr>
-<?}else{?>
+<?php }else{?>
      <tr><td align="center"><b>개인정보보호법에 의거하여 번거로우더라도 개인정보에 속하는<br><br>배송주소, 시안받으실 이메일주소 등은<br><br>추후 저희 대표이메일(01075881808@daum.net) 또는<br><br>핸드폰문자(010-7588-1808)로 보내주시면 감사하겠습니다.</b><br></td></tr>
-<?}?>
+<?php }?>
 <!----보안서버때문에 삭제
      <tr>
         <td width=100><li>회사명(성명)</td>
@@ -166,4 +166,4 @@
        </table>    
     </TD>
 
-<? include_once "footer.php";?>
+<?php include_once "footer.php";?>

@@ -1,5 +1,5 @@
-<? include_once "header.php"; ?>
-<?
+<?php include_once "header.php"; ?>
+<?php
   $leftwidth=150; // 좌측여백
   $tablewidth=270; // 테이블 전체넓이
   $width=80; // 테이블 좌측 넓이
@@ -189,7 +189,7 @@ function CheckStrLen(maxlen,field)
 
 <!--- 내용시작 ------->
 
-     <? require_once __DIR__ . "/product_banner.php"; echo product_banner('proa_main_memoji.gif'); ?>
+     <?php require_once __DIR__ . "/product_banner.php"; echo product_banner('proa_main_memoji.gif'); ?>
      
 <!--가격표--->
 
@@ -215,11 +215,11 @@ function CheckStrLen(maxlen,field)
                         <td height=20><strong>- 내지 디자인은 원하는 내용대로 무료로 디자인해드립니다.</strong></td>
                       </tr>
                       <tr>
-<? if($_SESSION['chu1000'] == "printmong"){ ?>
+<?php if($_SESSION['chu1000'] == "printmong"){ ?>
                         <td height=20><font color=red>- 기타 재질 및 사양은 문의주시면 바로 견적내어 드립니다. (<b>Tel. 010-4147-5796 | printmong@daum.net</b>)</font></td>
-<?}else{?>
+<?php }else{?>
                         <td height=20><font color=red>- 기타 크기 및 수량은 문의바랍니다. (<b>Tel. 070-7676-4482 | 01075881808@daum.net</b>)</font></td>
-<?}?>
+<?php }?>
                       </tr>
                     </table><br></td>
                   </tr>
@@ -233,32 +233,32 @@ function CheckStrLen(maxlen,field)
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: #d1dffa 1px solid; BACKGROUND-COLOR: #d4f4fa; WIDTH: 600px; height: 30px; COLOR: #000; BORDER-TOP: #d1dffa 1px solid; BORDER-RIGHT: #d1dffa 1px solid" colspan="6" cols="1" rows="1"><span style="FONT-WEIGHT: bold">크기 : 80 x 80mm / 칼라단면인쇄 / 80모조 / 100매철</span></td></tr>
 <tr>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: #d1dffa 1px solid; BACKGROUND-COLOR: #eaeaea; WIDTH: 95px; height: 25px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;38권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;<? echo number_format(16800+12000); ?>원</td>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;<?php echo number_format(16800+12000); ?>원</td>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: #eaeaea; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;304권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><? echo number_format(84000+30000); ?>원</td>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><?php echo number_format(84000+30000); ?>원</td>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: #eaeaea; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;722권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><? echo number_format(193200+54000); ?>원&nbsp;</td></tr>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><?php echo number_format(193200+54000); ?>원&nbsp;</td></tr>
 <tr>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: #d1dffa 1px solid; BACKGROUND-COLOR: #eaeaea; WIDTH: 95px; height: 25px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;76권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;<? echo number_format(25200+13200); ?>원</td>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;<?php echo number_format(25200+13200); ?>원</td>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: #eaeaea; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;418권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><? echo number_format(112800+36000); ?>원</td>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><?php echo number_format(112800+36000); ?>원</td>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: #eaeaea; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;798권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><? echo number_format(212400+60000); ?>원</td></tr>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><?php echo number_format(212400+60000); ?>원</td></tr>
 <tr>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: #d1dffa 1px solid; BACKGROUND-COLOR: #eaeaea; WIDTH: 95px; height: 25px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;114권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;<? echo number_format(33600+14400); ?>원</td>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;<?php echo number_format(33600+14400); ?>원</td>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: #eaeaea; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;532권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><? echo number_format(142800+42000); ?>원</td>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><?php echo number_format(142800+42000); ?>원</td>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: #eaeaea; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;912권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><? echo number_format(242400+72000); ?>원&nbsp;</td></tr>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><?php echo number_format(242400+72000); ?>원&nbsp;</td></tr>
 <tr>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: #d1dffa 1px solid; BACKGROUND-COLOR: #eaeaea; COLOR: #000; BORDER-TOP: medium none; height: 25px; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;228권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: medium none; BACKGROUND-COLOR: transparent; COLOR: #000; BORDER-TOP: medium none; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;<? echo number_format(63600+19200); ?>원</td>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: medium none; BACKGROUND-COLOR: transparent; COLOR: #000; BORDER-TOP: medium none; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;<?php echo number_format(63600+19200); ?>원</td>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: medium none; BACKGROUND-COLOR: #eaeaea; COLOR: #000; BORDER-TOP: medium none; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;608권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: medium none; BACKGROUND-COLOR: transparent; COLOR: #000; BORDER-TOP: medium none; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><? echo number_format(163200+48000); ?>원</td>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: medium none; BACKGROUND-COLOR: transparent; COLOR: #000; BORDER-TOP: medium none; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><?php echo number_format(163200+48000); ?>원</td>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: medium none; BACKGROUND-COLOR: #eaeaea; COLOR: #000; BORDER-TOP: medium none; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;1026권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: medium none; BACKGROUND-COLOR: transparent; COLOR: #000; BORDER-TOP: medium none; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><? echo number_format(272400+78000); ?>원</td></tr></tbody></table></p>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: medium none; BACKGROUND-COLOR: transparent; COLOR: #000; BORDER-TOP: medium none; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><?php echo number_format(272400+78000); ?>원</td></tr></tbody></table></p>
 <p>
 <table style="BORDER-BOTTOM: medium none; BORDER-LEFT: medium none; BORDER-COLLAPSE: collapse; FONT-FAMILY: ; FONT-SIZE: 10pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none" class="txc-table" border="0" cellspacing="0" cellpadding="0" width="600">
 <tbody>
@@ -266,32 +266,32 @@ function CheckStrLen(maxlen,field)
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: #d1dffa 1px solid; BACKGROUND-COLOR: #d4f4fa; WIDTH: 600px; height: 30px; COLOR: #000; BORDER-TOP: #d1dffa 1px solid; BORDER-RIGHT: #d1dffa 1px solid" colspan="6" cols="1" rows="1"><span style="FONT-WEIGHT: bold">크기 : 86 x 95mm, 90 x 90mm, 100 x 90mm&nbsp;&nbsp;/ 칼라단면인쇄 / 80모조 / 100매철</span></td></tr>
 <tr>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: #d1dffa 1px solid; BACKGROUND-COLOR: #eaeaea; WIDTH: 95px; height: 25px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;38권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;<? echo number_format(18000+12000); ?>원</td>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;<?php echo number_format(18000+12000); ?>원</td>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: #eaeaea; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;304권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><? echo number_format(110400+32400); ?>원</td>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><?php echo number_format(110400+32400); ?>원</td>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: #eaeaea; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;722권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><? echo number_format(255600+76800); ?>원&nbsp;</td></tr>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><?php echo number_format(255600+76800); ?>원&nbsp;</td></tr>
 <tr>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: #d1dffa 1px solid; BACKGROUND-COLOR: #eaeaea; WIDTH: 95px; height: 25px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;76권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;<? echo number_format(31200+12000); ?>원</td>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;<?php echo number_format(31200+12000); ?>원</td>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: #eaeaea; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;418권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><? echo number_format(148800+44400); ?>원</td>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><?php echo number_format(148800+44400); ?>원</td>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: #eaeaea; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;798권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><? echo number_format(280800+84000); ?>원&nbsp;</td></tr>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><?php echo number_format(280800+84000); ?>원&nbsp;</td></tr>
 <tr>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: #d1dffa 1px solid; BACKGROUND-COLOR: #eaeaea; WIDTH: 95px; height: 25px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;114권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;<? echo number_format(44400+13200); ?>원</td>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;<?php echo number_format(44400+13200); ?>원</td>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: #eaeaea; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;532권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><? echo number_format(188400+56400); ?>원</td>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><?php echo number_format(188400+56400); ?>원</td>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: #eaeaea; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;912권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><? echo number_format(321600+96000); ?>원&nbsp;</td></tr>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><?php echo number_format(321600+96000); ?>원&nbsp;</td></tr>
 <tr>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: #d1dffa 1px solid; BACKGROUND-COLOR: #eaeaea; COLOR: #000; height: 25px; BORDER-TOP: medium none; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;228권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: medium none; BACKGROUND-COLOR: transparent; COLOR: #000; BORDER-TOP: medium none; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;<? echo number_format(82800+24000); ?>원</td>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: medium none; BACKGROUND-COLOR: transparent; COLOR: #000; BORDER-TOP: medium none; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;<?php echo number_format(82800+24000); ?>원</td>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: medium none; BACKGROUND-COLOR: #eaeaea; COLOR: #000; BORDER-TOP: medium none; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;608권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: medium none; BACKGROUND-COLOR: transparent; COLOR: #000; BORDER-TOP: medium none; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><? echo number_format(216000+64800); ?>원</td>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: medium none; BACKGROUND-COLOR: transparent; COLOR: #000; BORDER-TOP: medium none; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><?php echo number_format(216000+64800); ?>원</td>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: medium none; BACKGROUND-COLOR: #eaeaea; COLOR: #000; BORDER-TOP: medium none; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;1026권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: medium none; BACKGROUND-COLOR: transparent; COLOR: #000; BORDER-TOP: medium none; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><? echo number_format(358800+106800); ?>원</td></tr></tbody></table></p>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: medium none; BACKGROUND-COLOR: transparent; COLOR: #000; BORDER-TOP: medium none; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><?php echo number_format(358800+106800); ?>원</td></tr></tbody></table></p>
 <p>
 <table style="BORDER-BOTTOM: medium none; BORDER-LEFT: medium none; BORDER-COLLAPSE: collapse; FONT-FAMILY: ; FONT-SIZE: 10pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none" class="txc-table" border="0" cellspacing="0" cellpadding="0" width="600">
 <tbody>
@@ -299,32 +299,32 @@ function CheckStrLen(maxlen,field)
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: #d1dffa 1px solid; BACKGROUND-COLOR: #d4f4fa; WIDTH: 600px; height: 30px; COLOR: #000; BORDER-TOP: #d1dffa 1px solid; BORDER-RIGHT: #d1dffa 1px solid" colspan="6" cols="1" rows="1"><span style="FONT-WEIGHT: bold">크기 :&nbsp;106 x 80mm / 칼라단면인쇄 / 80모조 / 100매철</span></td></tr>
 <tr>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: #d1dffa 1px solid; BACKGROUND-COLOR: #eaeaea; WIDTH: 95px; height: 25px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;38권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;<? echo number_format(19200+12000); ?>원</td>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;<?php echo number_format(19200+12000); ?>원</td>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: #eaeaea; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;304권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><? echo number_format(105600+31200); ?>원</td>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><?php echo number_format(105600+31200); ?>원</td>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: #eaeaea; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;722권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><? echo number_format(243600+72000); ?>원&nbsp;</td></tr>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><?php echo number_format(243600+72000); ?>원&nbsp;</td></tr>
 <tr>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: #d1dffa 1px solid; BACKGROUND-COLOR: #eaeaea; WIDTH: 95px; height: 25px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;76권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;<? echo number_format(30000+14400); ?>원</td>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;<?php echo number_format(30000+14400); ?>원</td>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: #eaeaea; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;418권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><? echo number_format(142800+42000); ?>원</td>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><?php echo number_format(142800+42000); ?>원</td>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: #eaeaea; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;798권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><? echo number_format(268800+80400); ?>원&nbsp;</td></tr>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><?php echo number_format(268800+80400); ?>원&nbsp;</td></tr>
 <tr>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: #d1dffa 1px solid; BACKGROUND-COLOR: #eaeaea; WIDTH: 95px; height: 25px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;114권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;<? echo number_format(42000+14400); ?>원</td>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;<?php echo number_format(42000+14400); ?>원</td>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: #eaeaea; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;532권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><? echo number_format(180000+54000); ?>원</td>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><?php echo number_format(180000+54000); ?>원</td>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: #eaeaea; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;912권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><? echo number_format(306000+91200); ?>원&nbsp;</td></tr>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><?php echo number_format(306000+91200); ?>원&nbsp;</td></tr>
 <tr>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: #d1dffa 1px solid; BACKGROUND-COLOR: #eaeaea; COLOR: #000; height: 25px; BORDER-TOP: medium none; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;228권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: medium none; BACKGROUND-COLOR: transparent; COLOR: #000; BORDER-TOP: medium none; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;<? echo number_format(79200+22800); ?>원</td>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: medium none; BACKGROUND-COLOR: transparent; COLOR: #000; BORDER-TOP: medium none; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;<?php echo number_format(79200+22800); ?>원</td>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: medium none; BACKGROUND-COLOR: #eaeaea; COLOR: #000; BORDER-TOP: medium none; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;608권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: medium none; BACKGROUND-COLOR: transparent; COLOR: #000; BORDER-TOP: medium none; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><? echo number_format(206400+60000); ?>원</td>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: medium none; BACKGROUND-COLOR: transparent; COLOR: #000; BORDER-TOP: medium none; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><?php echo number_format(206400+60000); ?>원</td>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: medium none; BACKGROUND-COLOR: #eaeaea; COLOR: #000; BORDER-TOP: medium none; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;1026권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: medium none; BACKGROUND-COLOR: transparent; COLOR: #000; BORDER-TOP: medium none; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><? echo number_format(344400+103200); ?>원</td></tr></tbody></table></p>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: medium none; BACKGROUND-COLOR: transparent; COLOR: #000; BORDER-TOP: medium none; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><?php echo number_format(344400+103200); ?>원</td></tr></tbody></table></p>
 <p>
 <table style="BORDER-BOTTOM: medium none; BORDER-LEFT: medium none; BORDER-COLLAPSE: collapse; FONT-FAMILY: ; FONT-SIZE: 10pt; BORDER-TOP: medium none; BORDER-RIGHT: medium none" class="txc-table" border="0" cellspacing="0" cellpadding="0" width="600">
 <tbody>
@@ -332,32 +332,32 @@ function CheckStrLen(maxlen,field)
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: #d1dffa 1px solid; BACKGROUND-COLOR: #d4f4fa; WIDTH: 600px; height: 30px; COLOR: #000; BORDER-TOP: #d1dffa 1px solid; BORDER-RIGHT: #d1dffa 1px solid" colspan="6" cols="1" rows="1"><span style="FONT-WEIGHT: bold">크기 :&nbsp;100 x 100mm, 100&nbsp;x 140mm&nbsp;/ 칼라단면인쇄 / 80모조 / 100매철</span></td></tr>
 <tr>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: #d1dffa 1px solid; BACKGROUND-COLOR: #eaeaea; WIDTH: 95px; height: 25px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;38권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;<? echo number_format(24000+12000); ?>원</td>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;<?php echo number_format(24000+12000); ?>원</td>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: #eaeaea; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;304권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><? echo number_format(157200+46800); ?>원</td>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><?php echo number_format(157200+46800); ?>원</td>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: #eaeaea; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;722권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><? echo number_format(368400+108000); ?>원&nbsp;</td></tr>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><?php echo number_format(368400+108000); ?>원&nbsp;</td></tr>
 <tr>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: #d1dffa 1px solid; BACKGROUND-COLOR: #eaeaea; WIDTH: 95px; height: 25px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;76권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;<? echo number_format(43200+14400); ?>원</td>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;<?php echo number_format(43200+14400); ?>원</td>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: #eaeaea; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;418권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><? echo number_format(216000+64800); ?>원</td>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><?php echo number_format(216000+64800); ?>원</td>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: #eaeaea; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;798권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><? echo number_format(408000+120000); ?>원&nbsp;</td></tr>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><?php echo number_format(408000+120000); ?>원&nbsp;</td></tr>
 <tr>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: #d1dffa 1px solid; BACKGROUND-COLOR: #eaeaea; WIDTH: 95px; height: 25px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;114권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;<? echo number_format(61200+19200); ?>원</td>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;<?php echo number_format(61200+19200); ?>원</td>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: #eaeaea; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;532권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><? echo number_format(272400+78000); ?>원</td>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><?php echo number_format(272400+78000); ?>원</td>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: #eaeaea; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;912권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><? echo number_format(464400+13200); ?>원&nbsp;</td></tr>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BACKGROUND-COLOR: transparent; WIDTH: 95px; COLOR: #000; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><?php echo number_format(464400+13200); ?>원&nbsp;</td></tr>
 <tr>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: #d1dffa 1px solid; BACKGROUND-COLOR: #eaeaea; COLOR: #000; height: 25px; BORDER-TOP: medium none; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;228권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: medium none; BACKGROUND-COLOR: transparent; COLOR: #000; BORDER-TOP: medium none; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;<? echo number_format(120000+36000); ?>원</td>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: medium none; BACKGROUND-COLOR: transparent; COLOR: #000; BORDER-TOP: medium none; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;<?php echo number_format(120000+36000); ?>원</td>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: medium none; BACKGROUND-COLOR: #eaeaea; COLOR: #000; BORDER-TOP: medium none; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;608권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: medium none; BACKGROUND-COLOR: transparent; COLOR: #000; BORDER-TOP: medium none; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><? echo number_format(312000+93600); ?>원</td>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: medium none; BACKGROUND-COLOR: transparent; COLOR: #000; BORDER-TOP: medium none; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><?php echo number_format(312000+93600); ?>원</td>
 <td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: medium none; BACKGROUND-COLOR: #eaeaea; COLOR: #000; BORDER-TOP: medium none; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1">&nbsp;1026권</td>
-<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: medium none; BACKGROUND-COLOR: transparent; COLOR: #000; BORDER-TOP: medium none; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><? echo number_format(522000+156000); ?>원</td></tr></tbody></table>
+<td style="BORDER-BOTTOM: #d1dffa 1px solid; TEXT-ALIGN: center; BORDER-LEFT: medium none; BACKGROUND-COLOR: transparent; COLOR: #000; BORDER-TOP: medium none; BORDER-RIGHT: #d1dffa 1px solid" cols="1" rows="1"><?php echo number_format(522000+156000); ?>원</td></tr></tbody></table>
 
 
 
@@ -376,12 +376,12 @@ function CheckStrLen(maxlen,field)
 <br>
 
 
-<?// include "sample_note_springnote.php"; ?>
+<?php // include "sample_note_springnote.php"; ?>
 
 <!--<p align=center><img src="myimg/note_price.gif"></p>-->
 
 <br><br>
-<? include "select_estimate_ask_img.php";?>
+<?php include "select_estimate_ask_img.php";?>
 
 
 
@@ -393,7 +393,7 @@ function CheckStrLen(maxlen,field)
   <tr><td height="5"></td></tr>
   <tr><td>
 
-<div class="m-panel-box"><h3>간편 견적 문의</h3><? include __DIR__ . "/kakao_notice.php"; ?>
+<div class="m-panel-box"><h3>간편 견적 문의</h3><?php include __DIR__ . "/kakao_notice.php"; ?>
 
 <FORM class="m-est" name=frm action='estimate_post.php?cata=note' method='post' onsubmit="return kim();" onKeyUp="highlight(event)" onClick="highlight(event)">
  <input type="hidden" name="name" value="스프링노트">
@@ -456,4 +456,4 @@ function CostChange()  // ★★★★ 가격계산 ★★★★
 //-->
 </SCRIPT>
 
-<? include_once "footer.php";?>
+<?php include_once "footer.php";?>

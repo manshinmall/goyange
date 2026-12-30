@@ -1,4 +1,4 @@
-<?
+<?php
    include "lotto_header.php";
 ?>
 
@@ -57,6 +57,6 @@ function kim(){
 </form>
 </div>
 
-<?
+<?php
    include "lotto_footer.php";
 ?>

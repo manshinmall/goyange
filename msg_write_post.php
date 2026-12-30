@@ -1,4 +1,4 @@
-<? 
+<?php 
 session_save_path('/home/bimchi/www/tmp');
 session_cache_limiter('nocache, must_revalidate');
 session_cache_expire('180');
@@ -14,20 +14,20 @@ session_cache_expire('180');
   $data = mysql_fetch_array($result);
 ?>
 
-<?
+<?php
 //  if(!$subject) Error('제목을 입력하세요.');
 //  if(!$memo) Error('내용을 입력하세요.');
 ?>
 
 
-<? if(!$data[0]) { ?>
+<?php if(!$data[0]) { ?>
     <script> 
         alert ("입력하신 아이디는 없습니다.");
         location.replace("javascript:history.back(-1)");
     </script>
-<? exit; } ?>
+<?php exit; } ?>
 
-<?
+<?php
 //  move_uploaded_file($upfile,"./upfile/".$upfile_name);
 //  $upfile = $upfile_name;
 

@@ -1,19 +1,19 @@
-<? include_once "header.php"; ?>
+<?php include_once "header.php"; ?>
 
 
            <Td align=center valign=top>
       <!----- 중간내용  ------>       
 
-<? if(!$_SESSION['member_id']) {  ?>
+<?php if(!$_SESSION['member_id']) {  ?>
   <script>
    alert (" 로그인 후 이용하시기 바랍니다.")
      location.replace("login.php");
 //   location.href="javascript:history.back()"
   </script>
 
-<? } else { ?>
+<?php } else { ?>
 
-<?
+<?php
   $width = 600;
   $cata = "Go_order_list";
   
@@ -132,7 +132,7 @@
    <tr><td height=10></td></tr>
   </TABLE>
 
-<?
+<?php
   if($total != 0) { // 내용없음
 
   $query = "select * from $cata where member_id='$member_id' " ; 
@@ -168,19 +168,19 @@
         <td width=5>&nbsp;</td>
 	      <td width="8%" align=center><?=number_format($data['price'])?>
         <td width=5>&nbsp;</td>
- <? if($data['chuli'] == "1") { ?>
+ <?php if($data['chuli'] == "1") { ?>
 	      <td width="12%" align=center><a href="delete_ownorder.php?no=<?= $data['no']?>&start=<?=$start?>" onclick="return confirm('정말 주문을 취소할까요?');"><font color=red><b>[주문취소]</b></font></a>
- <? } else { ?>
+ <?php } else { ?>
 	      <td width="12%" align=center><?=substr($data['regdate'],0,10)?>
- <? } ?>
+ <?php } ?>
         <td width=5>&nbsp;</td>
- <? if($data['chuli'] == "1") { ?>
+ <?php if($data['chuli'] == "1") { ?>
 	      <td width="11%" align=center><b><?=$l[$data['chuli']]?></b>
- <? } else if($data['chuli'] == "2") { ?>
+ <?php } else if($data['chuli'] == "2") { ?>
 	      <td width="11%" align=center><font color='red'><b><span title="입금확인 후 작업진행됩니다."><?=$l[$data['chuli']]?></span></b></font>
- <? } else { ?>
+ <?php } else { ?>
 	      <td width="11%" align=center><?=$l[$data['chuli']]?>
- <? } ?>
+ <?php } ?>
    </tr>
 
    <tr height="1">
@@ -188,12 +188,12 @@
    </tr>
    </table>
 
-<?  
+<?php  
   $cnt++ ;
   }   
 ?>
 
-<? } else { ?>
+<?php } else { ?>
   <table border=0 bordercolor=red width="550" align="center"> 
     <tr><td height=5></td></tr>
     <tr><td align=center> <font color=gray>주문내역이 없습니다.</font></td></tr>
@@ -202,13 +202,13 @@
        <td colspan="4" height=1 bgcolor="lightgrey"></td>
    </tr>
   </table>
-<? } ?>
+<?php } ?>
 
 
 <br>
 
 <div align="center">
-<? 
+<?php 
     $a = $start - 5; 
     $b = $start + 5; 
 
@@ -222,26 +222,26 @@
     if($next>=$pages) $next = $pages; 
 ?> 
 
-<? if($prev!=1){ ?> 
+<?php if($prev!=1){ ?> 
 <a href=<?=$PHP_SELF?>?start=1<?=$href?>>맨처음</a> 
-<? } ?> 
+<?php } ?> 
 
 <a href=<?=$PHP_SELF?>?start=<?=$prev?><?=$href?>&cata=<?=$cata?>&Search_mode=<?=$Search_mode?>><img src="img/bt_pre1.gif" border=0 align=absmiddle></a> &nbsp;
 
-<? 
+<?php 
    for($i=$a; $i<=$b; $i++){ 
 
      if($start==$i) {?> 
         <b><?=$i?></b> 
-     <? } else {  ?> 
+     <?php } else {  ?> 
        <a href=<?=$PHP_SELF?>?start=<?=$i?><?=$href?>&cata=<?=$cata?>&Search_mode=<?=$Search_mode?>>[<?=$i?>]</a> 
-   <? } ?> 
+   <?php } ?> 
 
-<? } ?> 
+<?php } ?> 
 
-<? if($next!=$pages){ ?> 
+<?php if($next!=$pages){ ?> 
 <a href=<?=$PHP_SELF?>?start=<?=$next?><?=$href?>&Search_mode=<?=$Search_mode?>>[다음]</a> 
-<? } ?> 
+<?php } ?> 
 
 &nbsp;&nbsp;<a href=<?=$PHP_SELF?>?start=<?=$pages?><?=$href?>&Search_mode=<?=$Search_mode?>><img src="img/bt_next1.gif" border=0 align=absmiddle></a> 
 
@@ -262,4 +262,4 @@
        </table>    
     </TD>
 
-<? } include_once "footer.php";?>
+<?php } include_once "footer.php";?>

@@ -1,4 +1,4 @@
-<?
+<?php
    include "lotto_header1.php";
    include "lib/func.php";
    $connect = dbconn();
@@ -142,7 +142,7 @@ Parent.insertBefore(Table, objTmp);
 <table id="ta1" width=300 cellpadding=0 cellspacing=0 align=center radius="3" rborder="#ffffff" rbgcolor="#E6E6E6">
   <tr>
     <TD align=center>
-<?
+<?php
    $q2 = "select * from Go_lotto_num where cishu = '{$d3['cishu']}' "; 
    $r2 = mysql_query($q2, $connect); 
    while($d2 = mysql_fetch_array($r2)) {
@@ -152,7 +152,7 @@ Parent.insertBefore(Table, objTmp);
   <tr>
      <td align=center>
         <input type="checkbox" name="no[]" value="<?= $d2['no']?>" onClick="CountChecked(this)">
-          <? $num = explode(",",$d2['lotto_num']); ?>
+          <?php $num = explode(",",$d2['lotto_num']); ?>
              <img src="img/ball<?=$num[0]?>.gif">
              <img src="img/ball<?=$num[1]?>.gif">
              <img src="img/ball<?=$num[2]?>.gif">
@@ -163,7 +163,7 @@ Parent.insertBefore(Table, objTmp);
   </tr>
 </table>
 
-<? } ?>
+<?php } ?>
 
   </TD>
  </tr>
@@ -174,7 +174,7 @@ Parent.insertBefore(Table, objTmp);
  </table>
 <br><br>
 
-<?
+<?php
    $q1 = "select * from Go_lotto where code = '$code' and cata = '1' "; 
    $r1 = mysql_query($q1, $connect); 
    $d1 = mysql_fetch_array($r1);
@@ -189,7 +189,7 @@ Parent.insertBefore(Table, objTmp);
    <TD valign=top>
 <br><br><br><br><br>
 <table border=0 width=450 cellpadding=0 cellspacing=0 align=center>
- <? if($d1['ask3']) { ?>
+ <?php if($d1['ask3']) { ?>
   <tr>
      <td colspan=2><img src="img/01.gif" align="absmiddle"> <b><?= $d1['ask3']?></b></td>
   </tr>
@@ -197,8 +197,8 @@ Parent.insertBefore(Table, objTmp);
      <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;정답</td>
      <td><input type=text name=select3 size=20 class="input_login"></td>
   </tr>
- <? } ?>
- <? if($d1['ask1']) { ?>
+ <?php } ?>
+ <?php if($d1['ask1']) { ?>
   <tr><td height=20></td></tr>
   <tr height=30>
      <td colspan=2><img src="img/02.gif" align="absmiddle"> <b><?= $d1['ask1']?></b></td>
@@ -212,8 +212,8 @@ Parent.insertBefore(Table, objTmp);
         <input type=radio name=select1 value="4"><?= $d1['answer14']?>
      </td>
   </tr>
- <? } ?>
- <? if($d1['ask2']) { ?>
+ <?php } ?>
+ <?php if($d1['ask2']) { ?>
   <tr><td height=20></td></tr>
   <tr>
      <td colspan=2><img src="img/03.gif" align="absmiddle"> <b><?= $d1['ask2']?></b></td>
@@ -227,7 +227,7 @@ Parent.insertBefore(Table, objTmp);
         <input type=radio name=select2 value="4"><?= $d1['answer24']?>
      </td>
   </tr>
- <? } ?>
+ <?php } ?>
   <tr><td height=20></td></tr>
   <tr>
      <td colspan=2 align=center><input type=submit value=' 확인 '></td>
@@ -240,4 +240,4 @@ Parent.insertBefore(Table, objTmp);
 
 </form>
 
-<? include "lotto_footer1.php"; ?>
+<?php include "lotto_footer1.php"; ?>

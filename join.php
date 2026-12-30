@@ -1,15 +1,15 @@
-<? include_once "header.php"; ?>
+<?php include_once "header.php"; ?>
 
-<? include_once "lib/ip_block.php"; ?>
+<?php include_once "lib/ip_block.php"; ?>
 
-<? if ($_SESSION['member_id']) { ?>
+<?php if ($_SESSION['member_id']) { ?>
   <script>
     alert ("이미 가입된 회원입니다.");
     location.href='javascript:history.go(-1)';
   </script>
-<? } else { ?>
+<?php } else { ?>
 
-<? if ($_POST['isPostBack'] == true) {
+<?php if ($_POST['isPostBack'] == true) {
 
  $regdate = date("Y-m-d H:i:s");
  $member_id_e = mysql_real_escape_string($member_id);
@@ -49,7 +49,7 @@ mail($_to,$title,$message,$mailheader);
  location.href = "join_ok.php?member_id=<?=$member_id?>";
 </script>
 
-<? } else { ?>
+<?php } else { ?>
 
 <script type="text/javascript">
 function validate() {
@@ -256,10 +256,10 @@ function togglePw(id, btn) {
   </ul>
 </div>
 
-<? } ?>
+<?php } ?>
 
-<? mysql_close($connect); ?>
+<?php mysql_close($connect); ?>
 
-<? include_once "footer.php"; ?>
+<?php include_once "footer.php"; ?>
 
-<? } ?>
+<?php } ?>

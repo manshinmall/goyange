@@ -1,5 +1,5 @@
-<? include_once "header_note.php"; ?>
-<?
+<?php include_once "header_note.php"; ?>
+<?php
   $leftwidth=150; // 좌측여백
   $tablewidth=420; // 테이블 전체넓이
   $width=150; // 테이블 좌측 넓이
@@ -228,7 +228,7 @@ cur.filters.alpha.opacity=strength*100
 
 
 <!--테이블2-->
-<? include __DIR__ . "/kakao_notice.php"; ?>
+<?php include __DIR__ . "/kakao_notice.php"; ?>
 
 <FORM id="product_form" name="product_form" method="post" enctype="multipart/form-data" style='margin:0px'>
             <input type=hidden name=product_num value='1'>
@@ -583,7 +583,7 @@ cur.filters.alpha.opacity=strength*100
 
 <!--테이블5-->
 <table><tr><td>
-<? include "sample_note.php"; ?>
+<?php include "sample_note.php"; ?>
 </table>
 <!--//테이블5-->
 
@@ -670,4 +670,4 @@ function CostChange()  // ★★★★ 가격계산 ★★★★
 //-->
 </SCRIPT>
 
-<? include_once "footer.php";?>
+<?php include_once "footer.php";?>

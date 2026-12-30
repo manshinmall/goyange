@@ -1,4 +1,4 @@
-<?
+<?php
 session_save_path('/home/dallant/www/tmp');
 session_cache_limiter('nocache, must_revalidate');
 session_cache_expire('180');
@@ -30,7 +30,7 @@ session_cache_expire('180');
 ?>
 
 
-<?
+<?php
     mysql_close($connect);
 ?>
 

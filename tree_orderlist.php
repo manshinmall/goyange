@@ -1,4 +1,4 @@
-<?
+<?php
 session_save_path('/home/bimchi/www/tmp');
 session_cache_limiter('nocache, must_revalidate');
 session_cache_expire('180');
@@ -12,16 +12,16 @@ session_cache_expire('180');
 
 <body bgcolor="ffffff">
 
-<? if(!$_SESSION['member_id']) {  ?>
+<?php if(!$_SESSION['member_id']) {  ?>
   <script>
 //     location.href="join.php";
    alert (" 로그인 후 이용하시기 바랍니다.")
    window.close();
   </script>
 
-<? } else { ?>
+<?php } else { ?>
 
-<?
+<?php
   $width = 620;
   $cata = "Go_order_list";
   
@@ -102,7 +102,7 @@ session_cache_expire('180');
    </tr>
   </TABLE>
 
- <? if($total == 0) { ?>
+ <?php if($total == 0) { ?>
   <table border=0 bordercolor=red width="<?=$width?>" align="center"> 
      <tr><td height=5></td></tr>
      <tr>
@@ -110,9 +110,9 @@ session_cache_expire('180');
      </tr>
      <tr><td height=5></td></tr>
    </table>
- <? } else { ?>
+ <?php } else { ?>
 
-<?
+<?php
   $query = "select * from $cata where member_id='$id' " ; 
 	if($Search_Text){ 
      		$query .= " and kind_code like '%$Search_Text%' "; 
@@ -137,13 +137,13 @@ session_cache_expire('180');
 	      <td width="15%" align=center><?=number_format($data['qty_code'])?>매 (<?= $data['product_num']?>명분)
 	      <td width="8%" align=center><?=number_format($data['price'])?>
 	      <td width="12%" align=center><?=substr($data['regdate'],0,10)?>
- <? if($data['chuli'] == "1") { ?>
+ <?php if($data['chuli'] == "1") { ?>
 	      <td width="11%" align=center><b><?=$l[$data['chuli']]?></b>
- <? } else if($data['chuli'] == "2") { ?>
+ <?php } else if($data['chuli'] == "2") { ?>
 	      <td width="11%" align=center><font color='red'><b><span title="입금확인 후 작업진행됩니다."><?=$l[$data['chuli']]?></span></b></font>
- <? } else { ?>
+ <?php } else { ?>
 	      <td width="11%" align=center><?=$l[$data['chuli']]?>
- <? } ?>
+ <?php } ?>
    </tr>
 
 
@@ -153,7 +153,7 @@ session_cache_expire('180');
    </tr>
    </table>
 
-<?
+<?php
   $cnt++ ;
   } }
 ?>
@@ -167,7 +167,7 @@ session_cache_expire('180');
 <br>
 
 <div align="center">
-<? 
+<?php 
     $a = $start - 5; 
     $b = $start + 5; 
 
@@ -181,26 +181,26 @@ session_cache_expire('180');
     if($next>=$pages) $next = $pages; 
 ?> 
 
-<? if($prev!=1){ ?> 
+<?php if($prev!=1){ ?> 
 <a href=<?=$PHP_SELF?>?start=1<?=$href?>>맨처음</a> 
-<? } ?> 
+<?php } ?> 
 
 <a href=<?=$PHP_SELF?>?start=<?=$prev?><?=$href?>&cata=<?=$cata?>>[이전]</a> 
 
-<? 
+<?php 
    for($i=$a; $i<=$b; $i++){ 
 
      if($start==$i) {?> 
         <b><?=$i?></b> 
-     <? } else {  ?> 
+     <?php } else {  ?> 
        <a href=<?=$PHP_SELF?>?start=<?=$i?><?=$href?>&cata=<?=$cata?>>[<?=$i?>]</a> 
-   <? } ?> 
+   <?php } ?> 
 
-<? } ?> 
+<?php } ?> 
 
-<? if($next!=$pages){ ?> 
+<?php if($next!=$pages){ ?> 
 <a href=<?=$PHP_SELF?>?start=<?=$next?><?=$href?>>[다음]</a> 
-<? } ?> 
+<?php } ?> 
 
 <a href=<?=$PHP_SELF?>?start=<?=$pages?><?=$href?>>마지막</a> 
 <br><br>
@@ -214,5 +214,5 @@ session_cache_expire('180');
    </TR>
 </TABLE>
 
-<? } ?>
+<?php } ?>
 </body>

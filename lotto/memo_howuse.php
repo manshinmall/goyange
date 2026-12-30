@@ -1,4 +1,4 @@
-<?
+<?php
    header("Content-Type: text/html; charset=utf-8");
 ?>
 
@@ -25,6 +25,6 @@
   <tr><td height=25>[8] 쿠폰코드가 다르더라도 같은 번호에 2번이상 응모하셨을 경우 당첨금지급은 1회만 인정합니다.
 </table>
   
-<?
+<?php
    mysql_close($connect);  
 ?>

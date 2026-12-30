@@ -1,4 +1,4 @@
-<?
+<?php
   $__tel = (isset($site_tel) && $site_tel) ? $site_tel : '010-7588-1808';
   $__tel_href = preg_replace('/[^0-9+]/', '', $__tel);
 ?>

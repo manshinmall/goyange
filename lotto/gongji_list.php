@@ -1,4 +1,4 @@
-<?
+<?php
    include "lotto_header.php";
    include "lib/func.php";
    $connect = dbconn();
@@ -25,7 +25,7 @@
 
 <!--- 내용시작 ------->
 
-<?
+<?php
   if(!$start) $start = 1; 
 
   // 전체 페이지 구하기 
@@ -64,11 +64,11 @@
 
 
 <TABLE border=0 align="center" width="500" cellpadding=0 cellspacing=0>
-<? if ($_SESSION['member_id'] == "bimchi") { ?>
+<?php if ($_SESSION['member_id'] == "bimchi") { ?>
      <tr>
         <td align=right colspan=5 height=30><a href="../gongji_write.php">글쓰기</a></td>
      </tr>
-<? } else { echo "&nbsp;" ; } ?>
+<?php } else { echo "&nbsp;" ; } ?>
 
     <tr><td colspan=8><a href="gongji_list.php">전체보기</a></td></tr>
 		<tr> 
@@ -83,7 +83,7 @@
 	 </tr> 
   </TABLE>
 
-<?
+<?php
   $query = "select * from Go_gongji where cata = 'lotto' " ; 
 	if($Search_Text){ 
      		$query .= " and subject like '%$Search_Text%' "; 
@@ -104,7 +104,7 @@
         <td width="%"><div class="technology" style="margin:0px;">&nbsp;&nbsp;&nbsp;<a href="gongji_view.php?no=<?= $data['no']?>" rel='facebox' onfocus='this.blur()'><font color=gray><?= $data['subject']?></font></a></div></td>
 <!--	      <td width="8%" align=center><?= $data['count']?></td>  -->
 	      <td width="15%" align=center><?=substr($data['regdate'],0,10)?></td>
-<?
+<?php
    if ($_SESSION['member_id'] == "bimchi" || $_SESSION['member_id'] == "chandjs") {
          echo " <td width='3%' align='center'><a href='../delete_gongji_list.php?no={$data['no']}&where=lotto'>D</a></td> ";
          echo " <td width='3%' align='center'><a href='../gongji_edit.php?no={$data['no']}'>E</a></td> ";
@@ -116,7 +116,7 @@
    </tr>
  </table>
 
-<? $cnt++ ;  }   ?>
+<?php $cnt++ ;  }   ?>
    <table>
 
      <tr align="center">
@@ -129,7 +129,7 @@
 
 
 <div align="center">
-<? 
+<?php 
     $a = $start - 5; 
     $b = $start + 5; 
 
@@ -143,26 +143,26 @@
     if($next>=$pages) $next = $pages; 
 ?> 
 
-<? if($prev!=1){ ?> 
+<?php if($prev!=1){ ?> 
 <a href=<?=$PHP_SELF?>?start=1<?=$href?>>맨처음</a> 
-<? } ?> 
+<?php } ?> 
 
 <a href=<?=$PHP_SELF?>?start=<?=$prev?><?=$href?>>[이전]</a> 
 
-<? 
+<?php 
    for($i=$a; $i<=$b; $i++){ 
 
      if($start==$i) {?> 
         <b><?=$i?></b> 
-     <? } else {  ?> 
+     <?php } else {  ?> 
        <a href=<?=$PHP_SELF?>?start=<?=$i?><?=$href?>>[<?=$i?>]</a> 
-   <? } ?> 
+   <?php } ?> 
 
-<? } ?> 
+<?php } ?> 
 
-<? if($next!=$pages){ ?> 
+<?php if($next!=$pages){ ?> 
 <a href=<?=$PHP_SELF?>?start=<?=$next?><?=$href?>>[다음]</a> 
-<? } ?> 
+<?php } ?> 
 
 <a href=<?=$PHP_SELF?>?start=<?=$pages?><?=$href?>>마지막</a> 
 
@@ -182,7 +182,7 @@
 <!---// 내용시작끝 ------->
 
 
-<?
+<?php
     mysql_close($connect);  
     include_once "lotto_footer.php"; 
 ?> 

@@ -1,6 +1,6 @@
-<? include_once "header.php"; ?>
+<?php include_once "header.php"; ?>
 
-<?
+<?php
   $leftwidth=150; // 좌측여백
   $tablewidth=270; // 테이블 전체넓이
   $width=80; // 테이블 좌측 넓이
@@ -23,7 +23,7 @@
 <!-----// 중간 상단 배너 ---->
 
 
-<?
+<?php
   $query = "select * from Go_gongji where no = '$no' " ; 
   $result = mysql_query($query, $connect); 
   $data = mysql_fetch_array($result);
@@ -67,7 +67,7 @@
        </table>    
     </TD>
 
-<?
+<?php
     mysql_close($connect);
     include_once "footer.php"; 
 ?> 

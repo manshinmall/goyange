@@ -1,6 +1,6 @@
-<? include_once "header.php"; ?>
+<?php include_once "header.php"; ?>
 
-<?
+<?php
   $leftwidth=150; // 좌측여백
   $tablewidth=270; // 테이블 전체넓이
   $width=80; // 테이블 좌측 넓이
@@ -57,4 +57,4 @@
        </table>    
     </TD>
 
-<?  include_once "footer.php";  ?>
+<?php  include_once "footer.php";  ?>

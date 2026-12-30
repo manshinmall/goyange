@@ -1,5 +1,5 @@
-<? include_once "header.php"; ?>
-<?
+<?php include_once "header.php"; ?>
+<?php
   $leftwidth=50; // 좌측여백
   $tablewidth=300; // 테이블 전체넓이
   $width=90; // 테이블 좌측 넓이
@@ -118,7 +118,7 @@ function CheckStrLen(maxlen,field)
 
 <br>
 
-<? include __DIR__ . "/kakao_notice.php"; ?>
+<?php include __DIR__ . "/kakao_notice.php"; ?>
 
 <FORM id="product_form" name="product_form" method="post" enctype="multipart/form-data">
             <input type=hidden name=chu1000 value='<?=$chu1000?>'>
@@ -217,7 +217,7 @@ function CheckStrLen(maxlen,field)
         <td bgcolor="ffffff">&nbsp;
 	          <input type="file" name="upfile" size="29" maxlength='60' style="BORDER-BOTTOM: 1px solid; BORDER-LEFT: 1px solid; BORDER-RIGHT: 1px solid; BORDER-TOP: 1px solid;" ><br><br>
 		        &nbsp;<b><font color="#CC6600">용량이 큰 파일</font></b>인 경우는
-		                                       <br>&nbsp;<? include "email_attach.php";?>으로  보내주세요.
+		                                       <br>&nbsp;<?php include "email_attach.php";?>으로  보내주세요.
 		    </td>
      </tr>
 <!--------------------------------- 메모시작 ------------------------------------>
@@ -277,4 +277,4 @@ function CostChange()  // ★★★★ 가격계산 ★★★★
 //-->
 </SCRIPT>
 
-<? include_once "footer.php";?>
+<?php include_once "footer.php";?>

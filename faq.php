@@ -1,6 +1,6 @@
-<? include "header.php"; ?>
+<?php include "header.php"; ?>
 
-<?
+<?php
   $leftwidth=150; // 좌측여백
   $tablewidth=270; // 테이블 전체넓이
   $width=80; // 테이블 좌측 넓이
@@ -32,9 +32,9 @@
           </td>
         </tr>
         <tr>
-<? if($_SESSION['chu1000'] == "printmong"){ ?>
+<?php if($_SESSION['chu1000'] == "printmong"){ ?>
           <td align="center"><img src="img/cscenter_banner_printmong.gif"></td>
-<?}else{?>
+<?php }else{?>
           <td align="center">
             <div style="border:1px solid #dbe3ef; border-radius:12px; background:#fff; padding:28px 24px; display:flex; width:100%; box-sizing:border-box; align-items:center; justify-content:space-evenly; gap:16px; box-shadow:0 4px 12px rgba(10,31,78,.05);">
               <div style="display:flex; align-items:center; gap:14px; flex:1; justify-content:center;">
@@ -54,7 +54,7 @@
               </div>
             </div>
           </td>
-<?}?>
+<?php }?>
         </tr>
       </table>
 
@@ -63,7 +63,7 @@
        <tr>
          <td align="center">
 
-<?
+<?php
          $fconnect = dbconn();
          $fres = mysql_query("SELECT wr_id, wr_subject, wr_content, wr_name, wr_datetime FROM g4_write_goprint_faq ORDER BY wr_id", $fconnect);
          if ($fres) {
@@ -92,6 +92,6 @@
        </table>    
     </TD>
 
-<?
+<?php
     include_once "footer.php"; 
 ?> 

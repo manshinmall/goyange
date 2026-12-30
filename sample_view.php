@@ -1,6 +1,6 @@
-<? include_once "header.php"; ?>
+<?php include_once "header.php"; ?>
 <?php require_once __DIR__ . '/sample_grid.php'; ?>
-<?
+<?php
   $no = isset($no) ? $no : (isset($_GET['no']) ? $_GET['no'] : '');
   $no_s = addslashes($no);
   $query = "select * from Go_sample where no='$no_s' ";
@@ -40,32 +40,32 @@
     </div>
     <a class="m-sec-more" href="javascript:history.back();">← 목록으로</a>
   </div>
-<? if($data){ ?>
+<?php if($data){ ?>
   <div class="m-sample-view">
     <div class="m-sample-view-img">
-<? if($local !== ''){ ?>
+<?php if($local !== ''){ ?>
       <img src="<?=htmlspecialchars($local, ENT_QUOTES, 'UTF-8')?>" alt="<?=htmlspecialchars($pum_view, ENT_QUOTES, 'UTF-8')?>">
-<? } else { ?>
+<?php } else { ?>
       <div class="m-sample-empty m-sample-empty-lg">샘플 이미지 준비중</div>
-<? } ?>
+<?php } ?>
     </div>
     <div class="m-sample-view-info">
       <span class="m-sample-view-cat"><?=htmlspecialchars(sample_cata_label($data['cata']), ENT_QUOTES, 'UTF-8')?></span>
       <h3><?=htmlspecialchars($pum_view, ENT_QUOTES, 'UTF-8')?></h3>
-<? if($memo_view !== ''){ ?>
+<?php if($memo_view !== ''){ ?>
       <p class="m-sample-view-memo"><?=nl2br(htmlspecialchars($memo_view, ENT_QUOTES, 'UTF-8'))?></p>
-<? } ?>
+<?php } ?>
       <div class="m-sample-view-actions">
         <a class="m-btn-dark" href="javascript:history.back();">목록으로</a>
-<? if (isset($_SESSION['member_id']) && $_SESSION['member_id'] == "bimchi") { ?>
+<?php if (isset($_SESSION['member_id']) && $_SESSION['member_id'] == "bimchi") { ?>
         <a class="m-btn-outline" href="sample_edit.php?no=<?=(int)$data['no']?>">샘플 수정</a>
         <a class="m-sample-del" href="sample_delete.php?no=<?=(int)$data['no']?>&member_id=<?=htmlspecialchars(isset($member_id) ? $member_id : '', ENT_QUOTES, 'UTF-8')?>" onclick="return confirm('삭제하시겠습니까?');">삭제하기</a>
-<? } ?>
+<?php } ?>
       </div>
     </div>
   </div>
-<? } else { ?>
+<?php } else { ?>
   <p class="m-empty">샘플을 찾을 수 없습니다.</p>
-<? } ?>
+<?php } ?>
 </section>
-<? include_once "footer.php"; ?>
+<?php include_once "footer.php"; ?>

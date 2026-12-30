@@ -1,4 +1,4 @@
-<? include_once "header.php"; ?>
+<?php include_once "header.php"; ?>
 
 <!---------- 아코디언 ------------>
 <script type="text/javascript" src="lib/jquery-1.2.2.pack.js"></script>
@@ -78,7 +78,7 @@ ddaccordion.init({
 
 <!----------// 아코디언 ------------>
 
-<?
+<?php
   $leftwidth=150; // 좌측여백
   $tablewidth=270; // 테이블 전체넓이
   $width=80; // 테이블 좌측 넓이
@@ -90,7 +90,7 @@ ddaccordion.init({
 
 <!--- 내용시작 ------->
 
-<?
+<?php
   if(!$start) $start = 1; 
 
   // 전체 페이지 구하기 
@@ -143,11 +143,11 @@ ddaccordion.init({
 
 
 <TABLE border=0 bordercolor=blue align="center" width="600" cellpadding=0 cellspacing=0>
-<? if ($_SESSION['member_id'] == "bimchi") { ?>
+<?php if ($_SESSION['member_id'] == "bimchi") { ?>
      <tr>
         <td align=right colspan=5 height=30><a href="gongji_write.php">글쓰기</a></td>
      </tr>
-<? } else { echo "&nbsp;" ; } ?>
+<?php } else { echo "&nbsp;" ; } ?>
 
     <tr><td align=right colspan=20><img src="img/contents_img01.gif" align=absmiddle> <a href="main.htm">HOME</a> > 공지게시판&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
     <tr><td height=10></td></tr>
@@ -163,7 +163,7 @@ ddaccordion.init({
 	 </tr> 
   </TABLE>
 
-<?
+<?php
   $query = "select * from Go_gongji where cata != 'relay' and cata != 'lotto' " ; 
 	if($Search_Text){ 
      		$query .= " and subject like '%$Search_Text%' "; 
@@ -185,7 +185,7 @@ ddaccordion.init({
 <!--	      <td width="8%" align=center><?= $data['count']?></td>  -->
 <!--	      <td width="15%" align=center><?=substr($data['regdate'],0,10)?></td>  -->
 	      <td width="15%" align=center>관리자</td>
-<?
+<?php
    if ($_SESSION['member_id'] == "bimchi") {
          echo " <td width='3%' align='center'><a href='delete_gongji_list.php?no={$data['no']}'>D</td> ";
          echo " <td width='3%' align='center'><a href='gongji_edit.php?no={$data['no']}'>E</td> ";
@@ -203,7 +203,7 @@ ddaccordion.init({
    <tr><td>
   <table border=0 bordercolor=red width="500" align="center" bgcolor=#f9f9f9> 
     <tr height=25>
-       <? // $data['memo'] = str_replace(" ", "&nbsp;", $data['memo']); ?>
+       <?php // $data['memo'] = str_replace(" ", "&nbsp;", $data['memo']); ?>
        <td><br><font color=gray><?=nl2br($data['memo'])?></font><br><br></td>
     </tr>
    <tr height="1">
@@ -215,7 +215,7 @@ ddaccordion.init({
      </table>
 </div>
 
-<? $cnt++ ;  }   ?>
+<?php $cnt++ ;  }   ?>
    <table>
      <tr align="center">
           <td width=650 height=5 bgcolor="#ffffff"></td>
@@ -230,7 +230,7 @@ ddaccordion.init({
 
 
 <div align="center">
-<? 
+<?php 
     $a = $start - 5; 
     $b = $start + 5; 
 
@@ -244,26 +244,26 @@ ddaccordion.init({
     if($next>=$pages) $next = $pages; 
 ?> 
 
-<? if($prev!=1){ ?> 
+<?php if($prev!=1){ ?> 
 <a href=<?=$PHP_SELF?>?start=1<?=$href?>>맨처음</a> 
-<? } ?> 
+<?php } ?> 
 
 <a href=<?=$PHP_SELF?>?start=<?=$prev?><?=$href?>>[이전]</a> 
 
-<? 
+<?php 
    for($i=$a; $i<=$b; $i++){ 
 
      if($start==$i) {?> 
         <b><?=$i?></b> 
-     <? } else {  ?> 
+     <?php } else {  ?> 
        <a href=<?=$PHP_SELF?>?start=<?=$i?><?=$href?>>[<?=$i?>]</a> 
-   <? } ?> 
+   <?php } ?> 
 
-<? } ?> 
+<?php } ?> 
 
-<? if($next!=$pages){ ?> 
+<?php if($next!=$pages){ ?> 
 <a href=<?=$PHP_SELF?>?start=<?=$next?><?=$href?>>[다음]</a> 
-<? } ?> 
+<?php } ?> 
 
 <a href=<?=$PHP_SELF?>?start=<?=$pages?><?=$href?>>마지막</a> 
 
@@ -294,7 +294,7 @@ ddaccordion.init({
        </table>    
     </TD>
 
-<?
+<?php
     mysql_close($connect);  
     include_once "footer.php"; 
 ?> 

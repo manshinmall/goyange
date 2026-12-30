@@ -1,4 +1,4 @@
-<?
+<?php
 if ($mode == "mailsend") {
 
  #### 첨부파일 제한 용량 (단위:MB) ####
@@ -128,6 +128,6 @@ if ($mode == "mailsend") {
   </form>
  </body>
 </html>
-<? } ?>
+<?php } ?>
 
  

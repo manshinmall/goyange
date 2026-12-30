@@ -1,4 +1,4 @@
-<?
+<?php
    header("Content-Type: text/html; charset=utf-8");
 
    include "lib/func.php";
@@ -14,11 +14,11 @@
      location.replace("lotto_step01.php?code=<?=$code?>");
   </script>
 
-<? } else { ?>
+<?php } else { ?>
 
   <script>
      alert ("입력하신 쿠폰코드가 틀렸거나 유효하지 않습니다.");
      location.replace("javascript:history.go(-1)");
   </script>
 
-<? } ?>
+<?php } ?>

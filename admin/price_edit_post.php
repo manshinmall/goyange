@@ -1,4 +1,4 @@
-<?
+<?php
   session_start();   // 제일 먼저 들어와야 함
 
   include "lib.php"; 
@@ -27,6 +27,6 @@
 //    opener.location.reload(); // 부모창 새로고침
 </script>
 
-<?
+<?php
 mysql_close($connect);
 ?>

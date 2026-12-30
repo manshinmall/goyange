@@ -1,4 +1,4 @@
-<? include_once "header.php"; ?>
+<?php include_once "header.php"; ?>
 
 
 
@@ -6,7 +6,7 @@
    <Td align=center valign=top>
       <!----- 중간내용  ------>
 
-<?
+<?php
 	$query = "select * from Go_member ";
 	$result = mysql_query($query, $connect);
 	$data = mysql_fetch_array($result);
@@ -67,7 +67,7 @@ imgwin.document.close();
 </script>
 <!---------//  이미지크기만큼 새창열기 자스 --------->
 
-<?
+<?php
   $query = "select * from Go_gift where no=$no " ; 
   $result = mysql_query($query, $connect); 
   $data = mysql_fetch_array($result);
@@ -76,7 +76,7 @@ imgwin.document.close();
 
         <TABLE border=0 bordercolor=black cellspacing="0" cellpadding="0" width="610" border="0">
           <TR><TD height=0></TD></TR>
-<? 
+<?php 
   if ($_SESSION['member_id'] == "bimchi") {
   echo("        <TR> ");
   echo("            <TD> <p align=center><a href='gift_write.php'>제품입력</a> | <a href='gift_edit.php?no=$no'>수정하기</a> | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href='gift_delete.php?no=$no&member_id=$member_id&upfile={$data['upfile']}'><font color=red>삭제하기</font></a></p> </TD> ");
@@ -106,14 +106,14 @@ imgwin.document.close();
                      <TD background="img/sms_b_box02.gif" width=632 valign=top align=center>
 
 <br>
-<?
+<?php
   if($data['cata'] == "postit"){ 
      $enlargeimgsize = "230";
   } else {
      $enlargeimgsize = "150";  
   }
 ?>
-<? include __DIR__ . "/kakao_notice.php"; ?>
+<?php include __DIR__ . "/kakao_notice.php"; ?>
 
 <form name='product_form' action="./tissue_post.php" method="post">
    <input type='hidden' name='cata' value='tissue'>
@@ -125,8 +125,8 @@ imgwin.document.close();
               <tr height=35><TD width=200 valign=top>
            <table border=0 bordercolor='#f1f1f1' cellpadding=0 cellspacing=0 align="center" width="200">
               <tr>
-  <? if(!$data['upfile']) { ?>  <td align=center width=200><img src="http://<?= $data['link']?>" width=<?=$enlargeimgsize?>></td>  
-  <? } else { ?>              <td align=center width=200><img src="upfile_gift/<?= $data['upfile']?>" width=<?=$enlargeimgsize?>></td>  <? } ?>
+  <?php if(!$data['upfile']) { ?>  <td align=center width=200><img src="http://<?= $data['link']?>" width=<?=$enlargeimgsize?>></td>  
+  <?php } else { ?>              <td align=center width=200><img src="upfile_gift/<?= $data['upfile']?>" width=<?=$enlargeimgsize?>></td>  <?php } ?>
               </tr>
            </table>
            <table border=0 bordercolor='#f1f1f1' cellpadding=0 cellspacing=0 align="center" width="200" height=30>
@@ -210,7 +210,7 @@ imgwin.document.close();
               </tr>
            </table>
 
-<? include "select_ask_num.php";?>
+<?php include "select_ask_num.php";?>
 
                  </TD>
               </TR>
@@ -239,13 +239,13 @@ imgwin.document.close();
   </tr>
 </table>
 </p>
-<?if($_SESSION['member_id'] == 'bimchi'){?> 제조사 : <a href="<?= $data['make']?>" target='_blank'><b><?= $data['make']?></b></a><?}?>
+<?php if($_SESSION['member_id'] == 'bimchi'){?> 제조사 : <a href="<?= $data['make']?>" target='_blank'><b><?= $data['make']?></b></a><?php }?>
            <TABLE border=0 bordercolor=lightgrey cellpadding=2 cellspacing=2 align="center" width="580" bgcolor="#ffffff">
               <TR>
                  <td valign=top>
 
 <table bordercolor="#f2f2f2" cellpadding=2 cellspacing=2 align="center" width="550" bgcolor="#ffffff">
-<?if($data['pum'] == "각티슈(230매)_002"){?>
+<?php if($data['pum'] == "각티슈(230매)_002"){?>
   <tr><td>- 제품규격 :	240X115X115mm
   <tr><td>- 제품재질 :	FT원단
   <tr><td>- 제품포장 :	박스
@@ -253,10 +253,10 @@ imgwin.document.close();
   <tr><td>- 1000개 미만은 인쇄비 개당 300원 추가됩니다.(칼라인쇄)
   <tr><td>- 500개 미만은 주문 불가합니다.
   <tr><td>- opp포장은 2~3개씩 묶음으로 한 묶음에 50원씩 추가됩니다.
-<?}?>
+<?php }?>
   <tr><td>
 <!--  <tr><td align=center><img src="upfile_gift/<?= $data['upfile']?>">-->
-  <? if($data['link']){?>  <tr><td><img src="<?= $data['link']?>"><?}?>
+  <?php if($data['link']){?>  <tr><td><img src="<?= $data['link']?>"><?php }?>
 </table>
 
                  </td>
@@ -287,6 +287,6 @@ imgwin.document.close();
 
 
 
-<?
+<?php
    include_once "footer.php";
 ?> 

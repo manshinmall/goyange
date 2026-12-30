@@ -1,7 +1,7 @@
-<? include_once "header.php"; ?>
+<?php include_once "header.php"; ?>
 <div class="m-shop-head"><div><h1>전단지 주문</h1><p>합판 · 독판 · 문어발 · 문고리</p></div><div class="m-crumb"><a href="main.htm?chu1000=<?=$chu1000?>">HOME</a> &gt; 전단지 주문</div></div>
 
-<?
+<?php
   $leftwidth=150; // 좌측여백
   $tablewidth=270; // 테이블 전체넓이
   $width=80; // 테이블 좌측 넓이
@@ -94,9 +94,9 @@ previous=eventobj
 
 <!--- 내용시작 ------->
 
-<? include "jundan_cata.php"; ?>
+<?php include "jundan_cata.php"; ?>
 
-<? include "select_estimate_ask_img.php";?>
+<?php include "select_estimate_ask_img.php";?>
 
 <!------ 간편문의
 <table width="650" style="border:5px solid #CCFF00" cellspacing="1" cellpadding="1" onMouseOver="this.style.backgroundColor=''" onMouseOut="this.style.backgroundColor='#EEF6DD'">
@@ -105,7 +105,7 @@ previous=eventobj
   <tr><td height="5"></td></tr>
   <tr><td>
 
-<div class="m-panel-box"><h3>간편 견적 문의</h3><? include __DIR__ . "/kakao_notice.php"; ?>
+<div class="m-panel-box"><h3>간편 견적 문의</h3><?php include __DIR__ . "/kakao_notice.php"; ?>
 
 <FORM class="m-est" name=frm action='estimate_post.php?cata=jundan' method='post' onsubmit="return kim();" onKeyUp="highlight(event)" onClick="highlight(event)">
  <input type="hidden" name="name" value="전단지">
@@ -137,7 +137,7 @@ previous=eventobj
 
 
 
-<? include "sample.php"; ?>
+<?php include "sample.php"; ?>
 
 <!---// 내용시작끝 ------->
 
@@ -147,4 +147,4 @@ previous=eventobj
     </TD>
 
 
-<? include_once "footer.php";?>
+<?php include_once "footer.php";?>

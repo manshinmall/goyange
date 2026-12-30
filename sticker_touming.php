@@ -1,5 +1,5 @@
-<? include_once "header.php"; ?>
-<?
+<?php include_once "header.php"; ?>
+<?php
   $leftwidth=150; // 좌측여백
   $tablewidth=270; // 테이블 전체넓이
   $width=80; // 테이블 좌측 넓이
@@ -108,12 +108,12 @@ function CheckStrLen(maxlen,field)
 
 <!--- 내용시작 ------->
 
-<? include "sticker_cata.php"; ?>
+<?php include "sticker_cata.php"; ?>
 
 
-     <? require_once __DIR__ . "/product_banner.php"; echo product_banner('sticker_touming.gif'); ?>
+     <?php require_once __DIR__ . "/product_banner.php"; echo product_banner('sticker_touming.gif'); ?>
 
-<? include __DIR__ . "/kakao_notice.php"; ?>
+<?php include __DIR__ . "/kakao_notice.php"; ?>
 
 <FORM id="product_form" name="product_form" method="post" enctype="multipart/form-data" style='margin:0px'>
             <input type=hidden name=paper_code value='투명데드롱'>
@@ -198,7 +198,7 @@ function CheckStrLen(maxlen,field)
         <td bgcolor="ffffff">&nbsp;
 	          <input type="file" name="upfile" size="25" maxlength='60' style="BORDER-BOTTOM: 1px solid; BORDER-LEFT: 1px solid; BORDER-RIGHT: 1px solid; BORDER-TOP: 1px solid;" ><br><br>
 		        &nbsp;<b><font color="#CC6600">용량이 큰 파일</font></b>인 경우는
-		                                       <br>&nbsp;<? include "email_attach.php";?>으로  보내주세요.
+		                                       <br>&nbsp;<?php include "email_attach.php";?>으로  보내주세요.
 		    </td>
      </tr>
 <!--------------------------------- 메모시작 ------------------------------------>
@@ -241,11 +241,11 @@ function CostChange()  // ★★★★ 가격계산 ★★★★
   size_code	= document.product_form.size_code.value;
   qty_code	= document.product_form.qty_code.value;
 
-  <?if($_SESSION['chu1000'] == "printmong" || $_SESSION['chu1000'] == "hunminprint"){?>
+  <?php if($_SESSION['chu1000'] == "printmong" || $_SESSION['chu1000'] == "hunminprint"){?>
      $add = 7000;
-  <?}else{?>
+  <?php }else{?>
      $add = 0;
-  <?}?>
+  <?php }?>
 
      if(size_code == "50x50") {
 		   if(qty_code == 1000){document.product_form.price.value = 21600+20000 + $add}
@@ -317,4 +317,4 @@ function CostChange()  // ★★★★ 가격계산 ★★★★
 //-->
 </SCRIPT>
 
-<? include_once "footer.php";?>
+<?php include_once "footer.php";?>

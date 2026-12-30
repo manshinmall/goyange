@@ -1,4 +1,4 @@
-<? include_once "header.php"; ?>
+<?php include_once "header.php"; ?>
 
 
 <SCRIPT language="javascript">
@@ -37,7 +37,7 @@ function ShowProgress()
    <Td align=center valign=top>
       <!----- 중간내용  ------>
 
-<?
+<?php
 	$query = "select * from Go_member ";
 	$result = mysql_query($query, $connect);
 	$data = mysql_fetch_array($result);
@@ -98,7 +98,7 @@ imgwin.document.close();
 </script>
 <!---------//  이미지크기만큼 새창열기 자스 --------->
 
-<?
+<?php
   $query = "select * from Go_gift where no=$no " ; 
   $result = mysql_query($query, $connect); 
   $data = mysql_fetch_array($result);
@@ -107,7 +107,7 @@ imgwin.document.close();
 
         <TABLE border=0 bordercolor=black cellspacing="0" cellpadding="0" width="610" border="0">
           <TR><TD height=0></TD></TR>
-<? 
+<?php 
   if ($_SESSION['member_id'] == "bimchi") {
   echo("        <TR> ");
   echo("            <TD> <p align=center><a href='gift_write.php'>제품입력</a> | <a href='gift_edit.php?no=$no'>수정하기</a> | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href='gift_delete.php?no=$no&member_id=$member_id&upfile={$data['upfile']}'><font color=red>삭제하기</font></a></p> </TD> ");
@@ -118,7 +118,7 @@ imgwin.document.close();
 
 
 <!----- 중간 상단 배너 ------->        
-<?
+<?php
   if($data['cata'] == "banner") { $name = '배너';}
 ?>
         <TABLE border=0 bordercolor=black cellspacing="0" cellpadding="0" width="650" border="0">
@@ -131,7 +131,7 @@ imgwin.document.close();
 
 <br>
 
-<? include __DIR__ . "/kakao_notice.php"; ?>
+<?php include __DIR__ . "/kakao_notice.php"; ?>
 
 <FORM id="product_form" name="product_form" method="post" enctype="multipart/form-data" style='margin:0px'>
   <input type=hidden name=kind_code value='<?=$data['cata']?>'>
@@ -152,8 +152,8 @@ imgwin.document.close();
               <tr height=35><TD width=200>
            <table border=1 bordercolor='#f1f1f1' cellpadding=0 cellspacing=0 align="center" width="200">
               <tr>
-  <? if(!$data['upfile']) { ?>  <td align=center width=200><img src="http://<?= $data['link']?>" width=150></td>  
-  <? } else { ?>              <td align=center width=200><img src="upfile_gift/<?= $data['upfile']?>" width=150></td>  <? } ?>
+  <?php if(!$data['upfile']) { ?>  <td align=center width=200><img src="http://<?= $data['link']?>" width=150></td>  
+  <?php } else { ?>              <td align=center width=200><img src="upfile_gift/<?= $data['upfile']?>" width=150></td>  <?php } ?>
               </tr>
            </table>
            <table border=0 bordercolor='#f1f1f1' cellpadding=0 cellspacing=0 align="center" width="200" height=30>
@@ -215,12 +215,12 @@ imgwin.document.close();
 
 <p align=center><input type="image" src="img/jumun.gif" onClick="return ShowProgress();"></p>
 
-<? if($_SESSION['member_id'] == "bimchi") { ?>
+<?php if($_SESSION['member_id'] == "bimchi") { ?>
 * 상호명 : 바람난현수막<br>
 * 이메일접수 : skad1992@hanmail.net<br>
 * 웹하드 : skad2000 / 1234<br>
 * 전화 : 1688-3220
-<? } ?>
+<?php } ?>
                  </TD>
               </TR>
            </TABLE>
@@ -251,12 +251,12 @@ imgwin.document.close();
 
            <TABLE border=0 bordercolor=lightgrey cellpadding=2 cellspacing=2 align="center" width="580" bgcolor="#ffffff">
               <TR>
-         <? $data['memo'] = str_replace(" ", "&nbsp;", $data['memo']); ?>
+         <?php $data['memo'] = str_replace(" ", "&nbsp;", $data['memo']); ?>
                  <td valign=top><br><?=nl2br($data['memo'])?></td>
               </TR>
               <TR>
                  <td valign=top>
-<? if($data['cata'] == "lighter") { ?>
+<?php if($data['cata'] == "lighter") { ?>
 <table bordercolor=lightgrey cellpadding=2 cellspacing=2 align="center" width="550" bgcolor="#ffffff">
   <tr><td>※ 기본수량 1,000개
   <tr><td>※ 기본수량 1,000개 미만 개당 10원 추가
@@ -267,8 +267,8 @@ imgwin.document.close();
   <tr><td>※ 대량주문은 문의바랍니다.
   <tr><td>※ 사진으로 보시는것과 실제 색상이 다를 수 있습니다.
 </table>
-<? } ?>
-<? if($data['cata'] == "ballpen") { ?>
+<?php } ?>
+<?php if($data['cata'] == "ballpen") { ?>
 <table bordercolor=lightgrey cellpadding=2 cellspacing=2 align="center" width="550" bgcolor="#ffffff">
   <tr><td>※ 기본수량 1,000개
   <tr><td>※ 기본수량 1,000개 미만 기본인쇄비 5,000원 추가
@@ -277,7 +277,7 @@ imgwin.document.close();
   <tr><td>※ 2도인쇄부터 인쇄비 도당 30원 추가
   <tr><td>※ 납기일 2~3일 (일부 후가공제품 제외)
 </table>
-<? } ?>
+<?php } ?>
                  </td>
               </TR>
 
@@ -324,6 +324,6 @@ function CostChange()  // ★★★★ 가격계산 ★★★★
 </SCRIPT>
 
 
-<?
+<?php
    include_once "footer.php";
 ?> 

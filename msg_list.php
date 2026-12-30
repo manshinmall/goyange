@@ -1,6 +1,6 @@
-<? include "header.php"; ?>
+<?php include "header.php"; ?>
 
-<?
+<?php
   $leftwidth=150; // 좌측여백
   $tablewidth=270; // 테이블 전체넓이
   $width=80; // 테이블 좌측 넓이
@@ -11,7 +11,7 @@
 
 <!--- 내용시작 ------->
 
-<?
+<?php
   if(!$start) $start = 1; 
 
   // 전체 페이지 구하기 
@@ -80,7 +80,7 @@
 <!---
         <td align=right colspan=20 height=25>
            <a href="msg_write.php">쪽지보내기</a>&nbsp;|&nbsp; 
-    <? if($_SESSION['member_id'] == "bimchi") { ?>  <a href="msg_sent.php">보낸쪽지보관함</a>&nbsp;|&nbsp; <? } ?>
+    <?php if($_SESSION['member_id'] == "bimchi") { ?>  <a href="msg_sent.php">보낸쪽지보관함</a>&nbsp;|&nbsp; <?php } ?>
            <a href="msg_list.php"><b>받은쪽지보관함</b></a>
         </td>
 --->
@@ -99,7 +99,7 @@
    </tr>
   </TABLE>
 
-<?
+<?php
 
   if($total != 0) { // 내용없음
 
@@ -119,16 +119,16 @@
   <table border=0 bordercolor=red width="550" align="center""> 
           <tr><td height=5></td></tr>
    <tr>
-  <? if($_SESSION['member_id'] == "bimchi") { ?>
+  <?php if($_SESSION['member_id'] == "bimchi") { ?>
 	      <td width="15%" align=center><?= $data['from_id']?></td>
-  <? } else { ?>
+  <?php } else { ?>
 	      <td width="15%" align=center>관리자</td>
-  <? } ?>
-  <? if($data['count'] == "0") { ?>
+  <?php } ?>
+  <?php if($data['count'] == "0") { ?>
         <td width="%">&nbsp;&nbsp;&nbsp;<a href="msg_view.php?no=<?= $data['no']?>"><b><?= $data['subject']?></b></a> <img src="img/new.gif"></td>
-  <? } else { ?>
+  <?php } else { ?>
         <td width="%">&nbsp;&nbsp;&nbsp;<a href="msg_view.php?no=<?= $data['no']?>"><?= $data['subject']?></a></td>
-  <? } ?>
+  <?php } ?>
 	      <td width="20%" align=center><?=substr($data['regdate'],0,10)?></td>
         <td width='10%' align='center'><a href='delete_msg_list.php?no=<?= $data['no']?>&del=rbox' onclick="return confirm('정말 삭제할까요?');"><img src="img/btn_delete.gif" border=0></td>
    </tr>
@@ -139,8 +139,8 @@
 
    </table>
 
-<?   }   ?>
-<? } else { ?>
+<?php   }   ?>
+<?php } else { ?>
   <table border=0 bordercolor=red width="550" align="center"> 
     <tr><td height=5></td></tr>
     <tr><td align=center> <font color=gray>쪽지가 없습니다.</font></td></tr>
@@ -148,7 +148,7 @@
        <td colspan="4" height="1" background="img/dotline.gif"></td>
    </tr>
   </table>
-<? } ?>
+<?php } ?>
    <table>
      <tr align="center">
           <td width=550 height=5 bgcolor="#ffffff"></td>
@@ -163,7 +163,7 @@
 
 
 <div align="center">
-<? 
+<?php 
     $a = $start - 5; 
     $b = $start + 5; 
 
@@ -177,26 +177,26 @@
     if($next>=$pages) $next = $pages; 
 ?> 
 
-<? if($prev!=1){ ?> 
+<?php if($prev!=1){ ?> 
 <a href=<?=$PHP_SELF?>?start=1<?=$href?>>맨처음</a> 
-<? } ?> 
+<?php } ?> 
 
 <a href=<?=$PHP_SELF?>?start=<?=$prev?><?=$href?>>[이전]</a> 
 
-<? 
+<?php 
    for($i=$a; $i<=$b; $i++){ 
 
      if($start==$i) {?> 
         <b><?=$i?></b> 
-     <? } else {  ?> 
+     <?php } else {  ?> 
        <a href=<?=$PHP_SELF?>?start=<?=$i?><?=$href?>>[<?=$i?>]</a> 
-   <? } ?> 
+   <?php } ?> 
 
-<? } ?> 
+<?php } ?> 
 
-<? if($next!=$pages){ ?> 
+<?php if($next!=$pages){ ?> 
 <a href=<?=$PHP_SELF?>?start=<?=$next?><?=$href?>>[다음]</a> 
-<? } ?> 
+<?php } ?> 
 
 <a href=<?=$PHP_SELF?>?start=<?=$pages?><?=$href?>>마지막</a> 
 
@@ -226,7 +226,7 @@
        </table>    
     </TD>
 
-<?
+<?php
     mysql_close($connect);  
     include_once "footer.php"; 
 ?> 

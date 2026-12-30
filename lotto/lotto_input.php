@@ -1,4 +1,4 @@
-<?
+<?php
 @session_save_path('/home/bimchi/www/tmp');
 @session_cache_limiter('nocache, must_revalidate');
 @session_cache_expire('180');
@@ -122,4 +122,4 @@ function clean_pass(){
 
 </form>
 
-<? include "lotto_footer.php"; ?>
+<?php include "lotto_footer.php"; ?>

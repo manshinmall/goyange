@@ -1,4 +1,4 @@
-<? include_once "header.php"; ?>
+<?php include_once "header.php"; ?>
 
 <script type="text/javascript">
 function validate() {
@@ -82,19 +82,19 @@ function idCheckClick() {
 </script>
 
 
-<? if ($_SESSION['member_id'] != $u_id ) { ?>
+<?php if ($_SESSION['member_id'] != $u_id ) { ?>
   <script>
     alert ("비정상적인 접근입니다.");
     location.href='javascript:history.go(-1)';
   </script>
-<?  } else {   ?>
+<?php  } else {   ?>
 
 
            <Td align=center valign=top>
       <!----- 중간내용  ------>       
 
 
-<?
+<?php
 if ($_POST['isPostBack'] == true) {
 
  $query = "update Go_member set
@@ -111,13 +111,13 @@ if ($_POST['isPostBack'] == true) {
 </script>
 
 
-<?
+<?php
 } else {
 ?>
 
 </head>
 
-<?
+<?php
 	$query = "select * from Go_member where member_id='$member_id'";
 	$result = mysql_query($query, $connect);
 	$data = mysql_fetch_array($result);
@@ -230,10 +230,10 @@ if ($_POST['isPostBack'] == true) {
               </table>
 
 
-<?
+<?php
   }
 ?>
-<?
+<?php
    mysql_close($connect);
 ?>
       <!-----// 중간내용  ------>
@@ -242,5 +242,5 @@ if ($_POST['isPostBack'] == true) {
        </table>    
     </TD>
 
-<? include_once "footer.php";?>
-<? } ?>
+<?php include_once "footer.php";?>
+<?php } ?>

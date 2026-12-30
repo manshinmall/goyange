@@ -1,5 +1,5 @@
-<? include_once "header.php"; ?>
-<? include_once "lib/ip_block.php"; ?>
+<?php include_once "header.php"; ?>
+<?php include_once "lib/ip_block.php"; ?>
 
 <div class="m-shop-head">
   <div>
@@ -35,5 +35,5 @@ function validate() {
 }
 </script>
 
-<? mysql_close($connect); ?>
-<? include_once "footer.php"; ?>
+<?php mysql_close($connect); ?>
+<?php include_once "footer.php"; ?>

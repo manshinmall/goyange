@@ -1,5 +1,5 @@
-<? include_once "header.php"; ?>
-<?
+<?php include_once "header.php"; ?>
+<?php
   $leftwidth=150; // 좌측여백
   $tablewidth=270; // 테이블 전체넓이
   $width=80; // 테이블 좌측 넓이
@@ -189,7 +189,7 @@ function CheckStrLen(maxlen,field)
 
 <!--- 내용시작 ------->
 
-     <? require_once __DIR__ . "/product_banner.php"; echo product_banner('sketchbook.gif'); ?>
+     <?php require_once __DIR__ . "/product_banner.php"; echo product_banner('sketchbook.gif'); ?>
      
   <TAble border=0 width=600 bordercolor=#fgfgfg cellspacing='0' cellpadding='0'>
     <tr><td align=right colspan=4 height=30><a href="main.htm">메인화면</a> >> <b>스케치북</b></b></td></tr>
@@ -228,11 +228,11 @@ function CheckStrLen(maxlen,field)
                         <td height=20>- <strong>표지 디자인비 무료 / 배송비 무료!</strong></td>
                       </tr>
                       <tr>
-<? if($_SESSION['chu1000'] == "printmong"){ ?>
+<?php if($_SESSION['chu1000'] == "printmong"){ ?>
                         <td height=20><font color=red>- 기타 사양은 문의주시면 바로 견적내어 드립니다. (<b>Tel. 010-4147-5796 | printmong@daum.net</b>)</font></td>
-<?}else{?>
+<?php }else{?>
                         <td height=20><font color=red>- 기타 사양은 문의주시면 바로 견적내어 드립니다. <br>&nbsp;&nbsp;(<b>Tel. 010-7588-1808 / 01075881808@daum.net</b>)</font></td>
-<?}?>
+<?php }?>
                       </tr>  
 <tr><td height=5></td></tr>
 
@@ -302,12 +302,12 @@ function CheckStrLen(maxlen,field)
                 </TAble>
 <!--//가격표--->
 
-<? //include "sample.php"; ?>
+<?php //include "sample.php"; ?>
 
 <!--<p align=center><img src="myimg/note_price.gif"></p>-->
 
 <br><br>
-<? include "select_estimate_ask_img.php";?>
+<?php include "select_estimate_ask_img.php";?>
 
 
 
@@ -322,7 +322,7 @@ function CheckStrLen(maxlen,field)
   <tr><td height="5"></td></tr>
   <tr><td>
 
-<div class="m-panel-box"><h3>간편 견적 문의</h3><? include __DIR__ . "/kakao_notice.php"; ?>
+<div class="m-panel-box"><h3>간편 견적 문의</h3><?php include __DIR__ . "/kakao_notice.php"; ?>
 
 <FORM class="m-est" name=frm action='estimate_post.php?cata=note' method='post' onsubmit="return kim();" onKeyUp="highlight(event)" onClick="highlight(event)">
  <input type="hidden" name="name" value="스케치북">
@@ -388,4 +388,4 @@ function CostChange()  // ★★★★ 가격계산 ★★★★
 //-->
 </SCRIPT>
 
-<? include_once "footer.php";?>
+<?php include_once "footer.php";?>

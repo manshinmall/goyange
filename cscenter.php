@@ -1,4 +1,4 @@
-<? include_once "header.php"; ?>
+<?php include_once "header.php"; ?>
 
 
 
@@ -115,4 +115,4 @@
     </TD>
 
 
-<? include_once "footer.php";?>
+<?php include_once "footer.php";?>

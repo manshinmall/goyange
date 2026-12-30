@@ -1,4 +1,4 @@
-<? 
+<?php 
    include "lib/func.php";
    $connect = dbconn();
    mysql_select_db("bimchi", $connect);
@@ -105,11 +105,11 @@
       <p class="hint">검색 결과를 클릭하면 주소가 자동으로 입력됩니다.</p>
 
       <div class="box" style="border:1px solid #dbe3ef; border-radius:12px; overflow:hidden;">
-        <? if ($searched) { ?>
+        <?php if ($searched) { ?>
           <div class="count">검색어 "<?=htmlspecialchars($q, ENT_QUOTES, 'UTF-8')?>" 결과 <?=count($results)?>건<?=count($results) >= 200 ? ' (상위 200건만 표시)' : ''?></div>
-          <? if (count($results) > 0) { ?>
+          <?php if (count($results) > 0) { ?>
             <ul class="list">
-            <? foreach ($results as $r) {
+            <?php foreach ($results as $r) {
                  $full_js = htmlspecialchars($r['full'], ENT_QUOTES, 'UTF-8');
                  $zip = htmlspecialchars($r['zip'], ENT_QUOTES, 'UTF-8');
                  $kindCls = ($r['kind'] === '도로명') ? 'road' : '';
@@ -118,18 +118,18 @@
                 <button type="button" class="addr-btn" onclick="pick('<?=$full_js?>','<?=$zip?>')">
                   <span class="zip"><?=$zip?></span>
                   <span class="addr"><?=htmlspecialchars($r['full'], ENT_QUOTES, 'UTF-8')?></span>
-                  <? if (!empty($r['sub'])) { ?><span class="sub"><?=htmlspecialchars($r['sub'], ENT_QUOTES, 'UTF-8')?></span><? } ?>
+                  <?php if (!empty($r['sub'])) { ?><span class="sub"><?=htmlspecialchars($r['sub'], ENT_QUOTES, 'UTF-8')?></span><?php } ?>
                   <span class="kind <?=$kindCls?>"><?=htmlspecialchars($r['kind'], ENT_QUOTES, 'UTF-8')?></span>
                 </button>
               </li>
-            <? } ?>
+            <?php } ?>
             </ul>
-          <? } else { ?>
+          <?php } else { ?>
             <div class="empty">검색 결과가 없습니다.<br>다른 검색어로 다시 시도해 주세요.<br><span style="font-size:12px;">도로명/신주소는 위의 Daum 검색을 이용해 주세요.</span></div>
-          <? } ?>
-        <? } else { ?>
+          <?php } ?>
+        <?php } else { ?>
           <div class="empty">주소를 검색해 주세요.<br><span style="font-size:12px;">동/읍/면 이름을 입력하면 빠르게 찾을 수 있습니다.</span></div>
-        <? } ?>
+        <?php } ?>
       </div>
     </div>
   </details>
@@ -189,4 +189,4 @@ if (document.readyState === 'loading') {
 </script>
 </body>
 </html>
-<? mysql_close($connect); ?>
+<?php mysql_close($connect); ?>

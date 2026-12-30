@@ -1,4 +1,4 @@
-<? 
+<?php 
    session_start();
    $session_id = session_id(); 
 
@@ -14,7 +14,7 @@
 
 <body>
 
-<? 
+<?php 
 //  move_uploaded_file($upfile,"./upfile/".$upfile_name);
 
 //  $upfile = $upfile_name;

@@ -1,4 +1,4 @@
-<?
+<?php
   session_start();   // 제일 먼저 들어와야 함
    
   include "lib.php"; 
@@ -12,7 +12,7 @@
 <link rel='stylesheet' href='../../css/css.css' type='text/css'>
 </head>
 
-<?
+<?php
  if(!$start) $start = 1; 
 
   // 전체 페이지 구하기 
@@ -60,7 +60,7 @@
      </tr>
   </TABLE>
 
-<?
+<?php
   $query = "select * from Go_point where 1 " ; 
 	if($Search_Text){ 
      		$query .= " and name like '%$Search_Text%' or member_id like '%$Search_Text%' "; 
@@ -88,10 +88,10 @@
      </tr>
    </table>
 
-<?   }   ?>
+<?php   }   ?>
 
 <hr width=98%>
-<? 
+<?php 
     $a = $start - 5; 
     $b = $start + 5; 
 
@@ -105,26 +105,26 @@
     if($next>=$pages) $next = $pages; 
 ?> 
 
-<? if($prev!=1){ ?> 
+<?php if($prev!=1){ ?> 
 <a href=<?=$PHP_SELF?>?start=1<?=$href?>>맨처음</a> 
-<? } ?> 
+<?php } ?> 
 
 <a href=<?=$PHP_SELF?>?start=<?=$prev?><?=$href?>>[이전]</a> 
 
-<? 
+<?php 
    for($i=$a; $i<=$b; $i++){ 
 
      if($start==$i) {?> 
         <b><?=$i?></b> 
-     <? } else {  ?> 
+     <?php } else {  ?> 
        <a href=<?=$PHP_SELF?>?start=<?=$i?><?=$href?>>[<?=$i?>]</a> 
-   <? } ?> 
+   <?php } ?> 
 
-<? } ?> 
+<?php } ?> 
 
-<? if($next!=$pages){ ?> 
+<?php if($next!=$pages){ ?> 
 <a href=<?=$PHP_SELF?>?start=<?=$next?><?=$href?>>[다음]</a> 
-<? } ?> 
+<?php } ?> 
 
 <a href=<?=$PHP_SELF?>?start=<?=$pages?><?=$href?>>마지막</a> 
 
@@ -136,7 +136,7 @@
 </body>
 </html>
 
-<?
+<?php
     mysql_close($connect);  
 ?>
 </html>

@@ -1,11 +1,11 @@
-<? include_once "header.php"; ?>
+<?php include_once "header.php"; ?>
 
 
            <Td align=center valign=top>
 
 <!--- 내용시작 ------->
 
-     <? require_once __DIR__ . "/product_banner.php"; echo product_banner('proa_main_magnet_car.gif'); ?>
+     <?php require_once __DIR__ . "/product_banner.php"; echo product_banner('proa_main_magnet_car.gif'); ?>
 <div style="height:5px;"></div>
 <div style="float:right;"><a href="main.htm">메인화면</a> >> <b>차량자석</div>
 <div style="height:35px;"></div>
@@ -13,7 +13,7 @@
 
 
 <br><br>
-<? include "select_estimate_ask_img.php";?>
+<?php include "select_estimate_ask_img.php";?>
 
 <!-------- 간편문의 내용
 <br><br>
@@ -23,7 +23,7 @@
   <tr><td height="5"></td></tr>
   <tr><td>
 
-<div class="m-panel-box"><h3>간편 견적 문의</h3><? include __DIR__ . "/kakao_notice.php"; ?>
+<div class="m-panel-box"><h3>간편 견적 문의</h3><?php include __DIR__ . "/kakao_notice.php"; ?>
 
 <FORM class="m-est" name=frm action='estimate_post.php?cata=magnet' method='post' onsubmit="return kim();" onKeyUp="highlight(event)" onClick="highlight(event)">
  <input type="hidden" name="name" value="자석스티커">
@@ -61,4 +61,4 @@
     </TD>
 
 
-<? include_once "footer.php";?>
+<?php include_once "footer.php";?>

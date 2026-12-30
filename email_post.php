@@ -1,4 +1,4 @@
-<? 
+<?php 
   header("Content-Type: text/html; charset=utf-8");
    include "lib/func.php";
    $connect = dbconn();
@@ -37,7 +37,7 @@
     alert ("<?=$alert?>중복입니다.");
     location.replace("javascript:history.back(-1)");
 </script>
-<?   
+<?php   
    } else {
 
  $query = "insert into Go_email(cata,email1,email2,hp) 
@@ -49,4 +49,4 @@
 //    location.replace("javascript:history.back(-1)"); 
   location.href='email.php';   
 </script>
-<? } ?>
+<?php } ?>

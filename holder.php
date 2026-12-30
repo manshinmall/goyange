@@ -1,5 +1,5 @@
-<? include_once "header.php"; ?>
-<?
+<?php include_once "header.php"; ?>
+<?php
   $leftwidth=150; // 좌측여백
   $tablewidth=270; // 테이블 전체넓이
   $width=80; // 테이블 좌측 넓이
@@ -118,12 +118,12 @@ function CheckStrLen(maxlen,field)
 
 <!--- 내용시작 ------->
 
-<?// include "sticker_cata.php"; ?>
+<?php // include "sticker_cata.php"; ?>
 
 
-     <? require_once __DIR__ . "/product_banner.php"; echo product_banner('proa_main_holder.gif'); ?>
+     <?php require_once __DIR__ . "/product_banner.php"; echo product_banner('proa_main_holder.gif'); ?>
 
-<? include __DIR__ . "/kakao_notice.php"; ?>
+<?php include __DIR__ . "/kakao_notice.php"; ?>
 
 <FORM id="product_form" name="product_form" method="post" enctype="multipart/form-data" style='margin:0px'>
             <input type=hidden name=paper_code value='PP'>
@@ -304,7 +304,7 @@ function CheckStrLen(maxlen,field)
         <td bgcolor="ffffff">&nbsp;
 	          <input type="file" name="upfile" size="25" maxlength='60' style="BORDER-BOTTOM: 1px solid; BORDER-LEFT: 1px solid; BORDER-RIGHT: 1px solid; BORDER-TOP: 1px solid;" ><br><br>
 		        &nbsp;<b><font color="#CC6600">용량이 큰 파일</font></b>인 경우는
-		                                       <br>&nbsp;<? include "email_attach.php";?>으로  보내주세요.
+		                                       <br>&nbsp;<?php include "email_attach.php";?>으로  보내주세요.
 		    </td>
      </tr>
 <!--------------------------------- 메모시작 ------------------------------------>
@@ -353,11 +353,11 @@ function CheckStrLen(maxlen,field)
                         <td height=20>- <strong>디자인 편집비 무료!</strong></td>
                       </tr>
                       <tr>
-<? if($_SESSION['chu1000'] == "printmong"){ ?>
+<?php if($_SESSION['chu1000'] == "printmong"){ ?>
                         <td height=20><font color=red>- 기타 사양은 문의주시면 바로 견적내어 드립니다. (<b>Tel. 010-4147-5796 | printmong@daum.net</b>)</font></td>
-<?}else{?>
+<?php }else{?>
                         <td height=20><font color=red>- 기타 사양은 문의주시면 바로 견적내어 드립니다. (<b>Tel. 070-7676-4482 | 01075881808@daum.net</b>)</font></td>
-<?}?>
+<?php }?>
                       </tr>                         
                     </table><br></td>
                   </tr>
@@ -521,7 +521,7 @@ function CheckStrLen(maxlen,field)
 <!--//가격표--->
 
 <br><br>
-<? include "select_estimate_ask_img.php";?>
+<?php include "select_estimate_ask_img.php";?>
 
 <!-------- 간편문의 내용
 <br><br>
@@ -631,4 +631,4 @@ function CostChange()  // ★★★★ 가격계산 ★★★★
 //-->
 </SCRIPT>
 
-<? include_once "footer.php";?>
+<?php include_once "footer.php";?>

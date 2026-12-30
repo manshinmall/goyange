@@ -1,4 +1,4 @@
-<? 
+<?php 
 session_save_path('/home/bimchi/www/tmp');
 session_cache_limiter('nocache, must_revalidate');
 session_cache_expire('180');
@@ -19,7 +19,7 @@ session_cache_expire('180');
 
 <body>
 
-<? 
+<?php 
   if($kind_code == "팜플렛") {
      $size_code = "$size_code / $page p";
      $paper_code = "표지($paper) 속지($paper2)" ;
@@ -45,7 +45,7 @@ session_cache_expire('180');
   }
 ?>
 
-<? 
+<?php 
   // upfile 확장자구하기
   $filename = substr($upfile_name,-5); // 뒤에서 5개 문자 뽑아옵니다.
   $fn = explode(".",$filename); // .(dot)으로 구분합니다.
@@ -59,7 +59,7 @@ session_cache_expire('180');
      location.replace("javascript:history.back(1)");
   </script>
 
-<? exit; }
+<?php exit; }
   $reg = time();
   $regdate = date("Y-m-d H:i:s");
   move_uploaded_file($upfile,"./attach/"."$reg.$upfile_ext");
@@ -82,6 +82,6 @@ session_cache_expire('180');
 </html>
 
 
-<? 
+<?php 
     mysql_close($connect);
 ?>

@@ -1,5 +1,5 @@
-<? include_once "header.php"; ?>
-<?
+<?php include_once "header.php"; ?>
+<?php
   $leftwidth=150; // 좌측여백
   $tablewidth=270; // 테이블 전체넓이
   $width=80; // 테이블 좌측 넓이
@@ -18,7 +18,7 @@
 
 <!--- 내용시작 ------->
 
-     <? require_once __DIR__ . "/product_banner.php"; echo product_banner('proa_main_childrennote.gif'); ?>
+     <?php require_once __DIR__ . "/product_banner.php"; echo product_banner('proa_main_childrennote.gif'); ?>
 
   <TAble border=0 width=600 bordercolor=#fgfgfg cellspacing='0' cellpadding='0'>
     <tr><td align=right colspan=4 height=30><a href="main.htm">메인화면</a> >> <b>원아수첩</b></b></td></tr>
@@ -71,11 +71,11 @@
                         <td height=20>- <strong>소량제작 가능합니다.</strong></td>
                       </tr>
                       <tr>
-<? if($_SESSION['chu1000'] == "printmong"){ ?>
+<?php if($_SESSION['chu1000'] == "printmong"){ ?>
                         <td height=20><font color=red>- 가격은 제작수량과 속지구성에 따라 달라지니 문의바랍니다. (<b>Tel. 010-4147-5796 | printmong@daum.net</b>)</font></td>
-<?}else{?>
+<?php }else{?>
                         <td height=20><font color=red>- 가격은 제작수량과 속지구성에 따라 달라지니 문의바랍니다. <br>&nbsp;&nbsp;( Tel. 010-7588-1808 / 01075881808@daum.net | 카톡아이디: bimchi )</font><br>&nbsp;&nbsp;&nbsp;* 카톡문의주시면 더욱 편리합니다.</td>
-<?}?>
+<?php }?>
                       </tr>  
                       <tr>
                         <td height=20>- <strong>배송비 무료! (* 모든 견적금액은 부가세별도금액입니다.)</strong></td>
@@ -183,7 +183,7 @@ img {border:none}
 <!--<p align=center><img src="myimg/note_price.gif"></p>-->
 
 
-<? include "select_estimate_ask_img.php";?>
+<?php include "select_estimate_ask_img.php";?>
 
 
 
@@ -197,4 +197,4 @@ img {border:none}
     </TD>
 
 
-<? include_once "footer.php";?>
+<?php include_once "footer.php";?>

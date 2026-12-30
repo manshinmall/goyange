@@ -1,10 +1,10 @@
-<?if($cata == "diary"){
+<?php if($cata == "diary"){
 echo"<script>
 window.location.href='diary_write.php?cata=diary';
 </script>";  
 }?>
 
-<? include_once "header.php"; ?>
+<?php include_once "header.php"; ?>
 
            <Td align=center valign=top>
 
@@ -92,7 +92,7 @@ window.location.href='diary_write.php?cata=diary';
          </tr>
        </table>    
     </TD>
-<?
+<?php
     mysql_close($connect);  
     include_once "footer.php";
 ?> 

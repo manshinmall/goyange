@@ -1,4 +1,4 @@
-<? 
+<?php 
 //   session_start();
 //   include "lib/func.php";
 //   $connect = dbconn();
@@ -14,7 +14,7 @@
    <tr><td height=5></td></tr>
    <tr align="center">
       <td>
-<?
+<?php
   if(!$start) $start = 1; 
 
   // 전체 페이지 구하기 
@@ -33,7 +33,7 @@
   $ss = $pagenumber * ($start-1); 
 ?>
 
-<?
+<?php
   $q = "select * from Go_gongji where cata != 'relay' and cata != 'lotto' order by no desc" ; 
   $q .= " limit $ss, $pagenumber"; 
   $r = mysql_query($q, $connect); 
@@ -56,7 +56,7 @@
 
   </TABLE>  
   
-<?  }  ?>  
+<?php  }  ?>  
 
 	   </td>
    </tr>

@@ -1,4 +1,4 @@
-<? 
+<?php 
 session_save_path('/home/bimchi/www/tmp');
 session_cache_limiter('nocache, must_revalidate');
 session_cache_expire('180');
@@ -19,7 +19,7 @@ session_cache_expire('180');
 
 <body>
 
-<? 
+<?php 
   $regdate = date("Y-m-d H:i:s");
   $jumin = "$jumin1-$jumin2";
   $hp = "$hp1-$hp2-$hp3";
@@ -58,6 +58,6 @@ mail($_to,$title,$message,$mailheader);
 </html>
 
 
-<? 
+<?php 
     mysql_close($connect);
 ?>

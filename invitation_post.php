@@ -1,4 +1,4 @@
-<? 
+<?php 
 session_save_path('/home/bimchi/www/tmp');
 session_cache_limiter('nocache, must_revalidate');
 session_cache_expire('180');
@@ -19,7 +19,7 @@ session_cache_expire('180');
 
 <body>
 
-<? 
+<?php 
   if($cata == "postit") {
      if($qty_code < 1000){Error("최소주문수량은 1,000개이상입니다.");}
      $paper_code = '300SW/모조';
@@ -73,7 +73,7 @@ session_cache_expire('180');
   }
 ?>
 
-<? 
+<?php 
   // upfile 확장자구하기
   $filename = substr($upfile_name,-5); // 뒤에서 5개 문자 뽑아옵니다.
   $fn = explode(".",$filename); // .(dot)으로 구분합니다.
@@ -87,7 +87,7 @@ session_cache_expire('180');
      location.replace("javascript:history.back(1)");
   </script>
 
-<? exit; }
+<?php exit; }
   $reg = time();
   $regdate = date("Y-m-d H:i:s");
   move_uploaded_file($upfile,"./attach/"."$reg.$upfile_ext");
@@ -111,6 +111,6 @@ session_cache_expire('180');
 </html>
 
 
-<? 
+<?php 
     mysql_close($connect);
 ?>

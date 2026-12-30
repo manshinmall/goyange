@@ -1,5 +1,5 @@
-<? include_once "header_note.php"; ?>
-<?
+<?php include_once "header_note.php"; ?>
+<?php
   if($_SESSION['chu1000'] == "printmong"){
       $ttel = "010-4147-5796";
       $eemail = "printmong@hanmail.net";
@@ -65,30 +65,30 @@
       <thead>
         <tr>
           <th rowspan="2">수량</th>
-<? foreach($groups as $g){ ?>
+<?php foreach($groups as $g){ ?>
           <th colspan="2">속지 <?=$g?></th>
-<? } ?>
+<?php } ?>
         </tr>
         <tr>
-<? foreach($groups as $g){ ?>
+<?php foreach($groups as $g){ ?>
           <th>무지노트</th>
           <th>속지흑백인쇄</th>
-<? } ?>
+<?php } ?>
         </tr>
       </thead>
       <tbody>
-<? foreach($rows as $qty => $prices){ ?>
+<?php foreach($rows as $qty => $prices){ ?>
         <tr>
           <th scope="row"><?=$qty?></th>
-<? foreach($prices as $p){ ?>
+<?php foreach($prices as $p){ ?>
           <td><?=number_format($p)?></td>
-<? } ?>
+<?php } ?>
         </tr>
-<? } ?>
+<?php } ?>
       </tbody>
     </table>
   </div>
-<? } ?>
+<?php } ?>
 
 <div class="m-note">
   <section class="m-note-hero">
@@ -114,9 +114,9 @@
   </section>
 
   <section class="m-note-gallery" aria-label="홍보용 노트 제작 사례">
-<? for($i = 1; $i <= 5; $i++){ $n = sprintf('%02d', $i); ?>
+<?php for($i = 1; $i <= 5; $i++){ $n = sprintf('%02d', $i); ?>
     <span class="m-note-shot"><img src="myimg/proa_note_samplebanner_<?=$n?>.jpg" alt="홍보용 노트 제작 사례 <?=$i?>" loading="lazy"></span>
-<? } ?>
+<?php } ?>
   </section>
 
   <section class="m-note-info">
@@ -160,7 +160,7 @@
     <div class="m-note-price-grid">
       <div class="m-note-price-card">
         <h3>속지 32 · 40 · 48페이지</h3>
-<? if($_SESSION['chu1000'] == "printmong" || $_SESSION['chu1000'] == "hunminprint"){
+<?php if($_SESSION['chu1000'] == "printmong" || $_SESSION['chu1000'] == "hunminprint"){
         note_price_table($note_price_32_pm, array('32페이지', '40페이지', '48페이지'));
       } else {
         note_price_table($note_price_32, array('32페이지', '40페이지', '48페이지'));
@@ -168,7 +168,7 @@
       </div>
       <div class="m-note-price-card">
         <h3>속지 64 · 80 · 100페이지</h3>
-<? if($_SESSION['chu1000'] == "printmong" || $_SESSION['chu1000'] == "hunminprint"){
+<?php if($_SESSION['chu1000'] == "printmong" || $_SESSION['chu1000'] == "hunminprint"){
         note_price_table($note_price_64_pm, array('64페이지', '80페이지', '100페이지'));
       } else {
         note_price_table($note_price_64, array('64페이지', '80페이지', '100페이지'));
@@ -188,8 +188,8 @@
     </div>
   </section>
 
-<? include "sample_note.php"; ?>
-<? include "sample_note_sokji.php"; ?>
+<?php include "sample_note.php"; ?>
+<?php include "sample_note_sokji.php"; ?>
 </div>
 
-<? include_once "footer.php"; ?>
+<?php include_once "footer.php"; ?>

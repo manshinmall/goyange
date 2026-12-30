@@ -1,4 +1,4 @@
-<?
+<?php
   $l[0] = "<img src='/img/order_boryu.gif'>";
   $l[1] = "<img src='/img/order_ready.gif'>";
   $l[2] = "<img src='/img/order_checkok.gif'>";

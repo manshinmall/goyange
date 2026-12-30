@@ -1,6 +1,6 @@
 <?php require_once __DIR__ . '/sample_grid.php'; ?>
-<? include_once "header.php"; ?>
-<?
+<?php include_once "header.php"; ?>
+<?php
   if(!isset($start) || !$start) $start = 1;
   $search = isset($Search_Text) ? trim($Search_Text) : '';
   $site_chu = isset($chu1000) ? $chu1000 : '';
@@ -42,13 +42,13 @@
       <h2 class="m-sample-title">샘플 갤러리 <small>전체 <?=number_format($total)?>건</small></h2>
     </div>
     <div class="m-sample-tools">
-<? if (isset($_SESSION['member_id']) && ($_SESSION['member_id'] == "bimchi" || $_SESSION['member_id'] == "chandjs")) { ?>
+<?php if (isset($_SESSION['member_id']) && ($_SESSION['member_id'] == "bimchi" || $_SESSION['member_id'] == "chandjs")) { ?>
       <a class="m-sample-admin" href="sample_write.php">상품 입력</a>
-<? } ?>
-      <? sample_search_form('', $search, array('chu1000' => $site_chu)); ?>
+<?php } ?>
+      <?php sample_search_form('', $search, array('chu1000' => $site_chu)); ?>
     </div>
   </div>
-  <? sample_gallery_render($result, array()); ?>
-  <? sample_pager($start, $pages, array('Search_Text' => $search, 'chu1000' => $site_chu)); ?>
+  <?php sample_gallery_render($result, array()); ?>
+  <?php sample_pager($start, $pages, array('Search_Text' => $search, 'chu1000' => $site_chu)); ?>
 </section>
-<? include_once "footer.php"; ?>
+<?php include_once "footer.php"; ?>

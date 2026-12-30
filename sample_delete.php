@@ -1,4 +1,4 @@
-<? 
+<?php 
   session_start(); 
 
    include "lib/func.php";
@@ -17,18 +17,18 @@
   alert (" 삭제권한이 없습니다.");
   location.href='javascript:history.go(-1);'
 </script>
-<?
+<?php
     }
 ?>
 
-<? if($cata == "hyunsoo") { ?>
+<?php if($cata == "hyunsoo") { ?>
   <script> 
       	location.href='hyunsoo.php?cata=hyunsoo'; 
   </script>
-<? } else { ?>
+<?php } else { ?>
   <script> 
       	location.href='jundan.php?cata=전단지'; 
   </script>
 
-<? } ?>
+<?php } ?>
 

@@ -1,5 +1,5 @@
-<? include "header.php"; ?>
-<?
+<?php include "header.php"; ?>
+<?php
   $leftwidth=50; // 좌측여백
   $tablewidth=300; // 테이블 전체넓이
   $width=100; // 테이블 좌측 넓이
@@ -31,7 +31,7 @@
   }
 </script>
 
-<?
+<?php
   $query = "select * from Go_order_temp where session_id='$session_id' " ; 
   $result = mysql_query($query, $connect); 
   $data = mysql_fetch_array($result);
@@ -66,7 +66,7 @@
 <br>
 
 
-<? if($kind_code == '팜플렛') { ?>
+<?php if($kind_code == '팜플렛') { ?>
 
 <FORM name=memberForm action='baguni_post.php' method='post' onsubmit="return kim();">
 <input type=hidden name=chu1000 value="<?= $_SESSION['chu1000']?>">
@@ -86,7 +86,7 @@
           </TR>
         </TABLE><script>roundTable("ta1");</script>
 
-<?
+<?php
   if($blank == "ok") {
      echo "<br><font color=gray>장바구니가 비어있습니다.</font><br><br>" ;
    } else {
@@ -112,14 +112,14 @@
         </TABLE>
 <input type=hidden name=option1 value='<?=$data['option1']?>'>
 <input type=hidden name=suboption value='<?=$data['suboption']?>'>
-<? } // while ?>
-<? } ?>
+<?php } // while ?>
+<?php } ?>
 
 
 
 
 
-<? } else if($kind_code == 'ballpen' || $kind_code == 'opener' || $kind_code == 'lighter' || $kind_code == 'banner') { ?>
+<?php } else if($kind_code == 'ballpen' || $kind_code == 'opener' || $kind_code == 'lighter' || $kind_code == 'banner') { ?>
 
 <FORM name=memberForm action='baguni_post.php' method='post' onsubmit="return kim();">
 <input type=hidden name=chu1000 value="<?= $_SESSION['chu1000']?>">
@@ -137,7 +137,7 @@
           </TR>
         </TABLE><script>roundTable("ta1");</script>
 
-<?
+<?php
   if($blank == "ok") {
      echo "<br><font color=gray>장바구니가 비어있습니다.</font><br><br>" ;
    } else {
@@ -153,7 +153,7 @@
            <tr><td height=5></td></tr>
            <TR height=30>
             <TD width="" align=center>
-   <?
+   <?php
      if($data['kind_code'] == "lighter") {echo "라이타";}
      if($data['kind_code'] == "ballpen") {echo "볼펜";}
      if($data['kind_code'] == "opener") {echo "오프너";}
@@ -168,11 +168,11 @@
         </TABLE>
 <input type=hidden name=option1 value='<?=$data['option1']?>'>
 <input type=hidden name=suboption value='<?=$data['suboption']?>'>
-<? } // while ?>
-<? } // 주문이 있을 경우?>
+<?php } // while ?>
+<?php } // 주문이 있을 경우?>
 
 
-<? } else { // 팜플렛,판촉물이 아닐때 ?>
+<?php } else { // 팜플렛,판촉물이 아닐때 ?>
 
 <FORM name=memberForm action='baguni_post.php' method='post' onsubmit="return kim();">
 <input type=hidden name=chu1000 value="<?= $_SESSION['chu1000']?>">
@@ -184,11 +184,11 @@
           <TR height=20>
             <TD width="" align=center class="boardtop_green"><b>제품명</b></TD>
             <TD width="10%" align=center class="boardtop_green"><b>재질</b></TD>
- <? if ($kind_code == "현수막") {?>
+ <?php if ($kind_code == "현수막") {?>
             <TD width="10%" align=center class="boardtop_green"><b>마감처리</b></TD>
-<? } else { ?>
+<?php } else { ?>
             <TD width="10%" align=center class="boardtop_green"><b>인쇄면</b></TD>
-<? } ?>
+<?php } ?>
             <TD width="10%" align=center class="boardtop_green"><b>수량</b></TD>
             <TD width="10%" align=center class="boardtop_green"><b>건수</b></TD>
             <TD width="12%" align=center class="boardtop_green"><b>디자인</b></TD>
@@ -197,7 +197,7 @@
           </TR>
         </TABLE><script>roundTable("ta1");</script>
 
-<?
+<?php
   if($blank == "ok") {
      echo "<br><font color=gray>장바구니가 비어있습니다.</font><br><br>" ;
    } else {
@@ -224,12 +224,10 @@
         </TABLE>
 <input type=hidden name=option1 value='<?=$data['option1']?>'>
 <input type=hidden name=suboption value='<?=$data['suboption']?>'>
-<? } // while ?>
+<?php } // while ?>
 
-<? } // 주문이 있을 경우?>
-<? } ?>
-
-
+<?php } // 주문이 있을 경우?>
+<?php } ?>
 
 
 
@@ -237,7 +235,9 @@
 
 
 
-<?
+
+
+<?php
       $q = "select SUM(price) as hap from Go_order_temp where session_id='$session_id' ";
       $r = mysql_query($q, $connect); 
       $hap = mysql_fetch_array($r) ;
@@ -270,13 +270,13 @@
              <td align="center">
               <table bgcolor="white"><tr><td>
                               <b><font color="darkblue">
-<? if($_SESSION['chu1000'] == "printmong"){ ?>
+<?php if($_SESSION['chu1000'] == "printmong"){ ?>
 &nbsp;&nbsp;※ 이메일주소: printmong@hanmail.net&nbsp;&nbsp;&nbsp;핸드폰문자: 010-4147-5796
-<?} else if($_SESSION['chu1000'] == "hunminprint"){ ?>
+<?php } else if($_SESSION['chu1000'] == "hunminprint"){ ?>
 &nbsp;&nbsp;※ 이메일주소: ahn4462@naver.com&nbsp;&nbsp;&nbsp;핸드폰문자: 010-9782-2378 / 010-9979-6624
-<?}else{?>
+<?php }else{?>
 &nbsp;&nbsp;※ 이메일주소: 01075881808@hanmail.net&nbsp;&nbsp;&nbsp;핸드폰문자: 010-7588-1808&nbsp;&nbsp;
-<?}?>
+<?php }?>
                </font></b>
                </td></tr>
               </table>
@@ -290,7 +290,7 @@
 
 <br>
 
-<?
+<?php
   $query = "select * from Go_member where member_id='$member_id' " ; 
   $result = mysql_query($query, $connect); 
   $data = mysql_fetch_array($result);
@@ -328,7 +328,7 @@
              <TD colspan=3><textarea class="input_login" name=memo2 rows=3 cols=65></textarea></TD>
           </TR>
 
-<?
+<?php
   $qq = "select * from Go_order_temp where session_id='$session_id' " ; 
   $rr = mysql_query($qq, $connect); 
   $dd = mysql_fetch_array($rr);
@@ -363,4 +363,4 @@
        </table>    
     </TD>
 
-<? include "footer.php";?>
+<?php include "footer.php";?>

@@ -1,6 +1,6 @@
-<? include_once "header.php"; ?>
+<?php include_once "header.php"; ?>
 
-<?
+<?php
   $leftwidth=150; // 좌측여백
   $tablewidth=270; // 테이블 전체넓이
   $width=80; // 테이블 좌측 넓이
@@ -53,12 +53,12 @@
   </TABLE>
 <TABLE border=0 bordercolor=lightgrey align="center" width="500" bgcolor="">
  <tr height=100>
-<? if($cata == 'kim') { ?>
+<?php if($cata == 'kim') { ?>
      <td align=center colspan="2"><form><INPUT TYPE="button" VALUE="메인화면" style="width:110px;height:35px;" onClick="window.location='main.htm'"></form>
-<? } else { ?>
+<?php } else { ?>
      <td align=right><form><INPUT TYPE="button" VALUE="메인화면" style="width:110px;height:35px;" onClick="window.location='main.htm'"></form>
      <td align=left><form><INPUT TYPE="button" VALUE="이전페이지" style="width:110px;height:35px;" onClick="window.location='<?=$cata?>.php?cata=<?=$cata?>'"></form>
-<? } ?>
+<?php } ?>
 </TABLE>
 
 
@@ -73,7 +73,7 @@
        </table>    
     </TD>
 
-<?
+<?php
     mysql_close($connect);
     include_once "footer.php";
 ?> 

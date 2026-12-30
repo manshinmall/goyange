@@ -1,10 +1,10 @@
-<? include_once "header.php"; ?>
+<?php include_once "header.php"; ?>
 
 
     <Td align=center valign=top>
       <!----- 중간내용  ------>
 
-<?
+<?php
   $query = "select * from Go_sample where no=$no " ; 
   $result = mysql_query($query, $connect); 
   $data = mysql_fetch_array($result);
@@ -69,7 +69,7 @@
 
 </td>
 
-<?
+<?php
     mysql_close($connect);  
     include_once "footer.php";
 ?> 

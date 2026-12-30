@@ -1,7 +1,7 @@
 <?php require_once __DIR__ . '/sample_img.php'; ?>
-<? include_once "header.php"; ?>
+<?php include_once "header.php"; ?>
 
-<?if($cata != 'calendar'){?>
+<?php if($cata != 'calendar'){?>
 <SCRIPT language="javascript">
 <!--
 function ShowProgress()
@@ -32,9 +32,9 @@ function ShowProgress()
 
 //-->
 </SCRIPT>
-<?}?>
+<?php }?>
 
-<?if($cata == 'calendar'){?>
+<?php if($cata == 'calendar'){?>
 <SCRIPT language="javascript">
 <!--
 function ShowProgress_calendar()
@@ -60,13 +60,13 @@ function ShowProgress_calendar()
 
 //-->
 </SCRIPT>
-<?}?>
+<?php }?>
 
 
    <Td align=center valign=top>
       <!----- 중간내용  ------>
 
-<?
+<?php
 	$query = "select * from Go_member ";
 	$result = mysql_query($query, $connect);
 	$data = mysql_fetch_array($result);
@@ -127,7 +127,7 @@ imgwin.document.close();
 </script>
 <!---------//  이미지크기만큼 새창열기 자스 --------->
 
-<?
+<?php
   $query = "select * from Go_gift where no=$no " ; 
   $result = mysql_query($query, $connect); 
   $data = mysql_fetch_array($result);
@@ -136,7 +136,7 @@ imgwin.document.close();
 
         <TABLE border=0 bordercolor=black cellspacing="0" cellpadding="0" width="610" border="0">
           <TR><TD height=0></TD></TR>
-<? 
+<?php 
   if ($_SESSION['member_id'] == "bimchi") {
   echo("        <TR> ");
   echo("            <TD> <p align=center><a href='gift_write.php'>제품입력</a> | <a href='gift_edit.php?no=$no&cata=$cata'>수정하기</a> | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href='gift_delete.php?no=$no&member_id=$member_id&upfile={$data['upfile']}'><font color=red>삭제하기</font></a></p> </TD> ");
@@ -147,7 +147,7 @@ imgwin.document.close();
 
 
 <!----- 중간 상단 배너 ------->        
-<?
+<?php
   if($data['cata'] == "lighter") { $name = '라이타';}
   if($data['cata'] == "ballpen") { $name = '볼펜';}
   if($data['cata'] == "opener") { $name = '오프너';}
@@ -166,14 +166,14 @@ imgwin.document.close();
 
 <br>
 
-<? include __DIR__ . "/kakao_notice.php"; ?>
+<?php include __DIR__ . "/kakao_notice.php"; ?>
 
 <FORM id="product_form" name="product_form" method="post" enctype="multipart/form-data" style='margin:0px'>
-<?if($cata == 'calendar'){?>
+<?php if($cata == 'calendar'){?>
   <input type=hidden name=kind_code value='<?=$data['pum']?>'>
-<?} else {?>
+<?php } else {?>
   <input type=hidden name=kind_code value='<?=$data['cata']?>'>
-<?}?>
+<?php }?>
               <table border=0 valign=top cellpadding=0 cellspacing=0 width=632>
                  <tr>
                      <td background="img/sms_b_box01.gif" width=632 height=11 valign=top align=center>
@@ -182,7 +182,7 @@ imgwin.document.close();
                      <TD background="img/sms_b_box02.gif" width=632 valign=top align=center>
 
 <br>
-<?
+<?php
   if($data['cata'] == "postit"){ 
      $enlargeimgsize = "230";
   } else {
@@ -196,9 +196,9 @@ imgwin.document.close();
               <tr height=35><TD width=200 valign=top>
            <table border=0 bordercolor='#f1f1f1' cellpadding=0 cellspacing=0 align="center" width="200">
               <tr>
-  <? $__local = sample_local_src($data, 'upfile_gift'); ?>
-  <? if($__local !== '') { ?>  <td align=center width=200><img src="<?= $__local ?>" width=<?=$enlargeimgsize?>></td>
-  <? } else { ?>              <td align=center width=200><div style="width:200px;height:150px;line-height:150px;background:#f2f2f2;color:#888;font-size:12px;border:1px solid #ddd;">샘플 이미지 준비중</div></td>  <? } ?>
+  <?php $__local = sample_local_src($data, 'upfile_gift'); ?>
+  <?php if($__local !== '') { ?>  <td align=center width=200><img src="<?= $__local ?>" width=<?=$enlargeimgsize?>></td>
+  <?php } else { ?>              <td align=center width=200><div style="width:200px;height:150px;line-height:150px;background:#f2f2f2;color:#888;font-size:12px;border:1px solid #ddd;">샘플 이미지 준비중</div></td>  <?php } ?>
               </tr>
            </table>
            <table border=0 bordercolor='#f1f1f1' cellpadding=0 cellspacing=0 align="center" width="200" height=30>
@@ -207,7 +207,7 @@ imgwin.document.close();
                  </TD>
                  <TD width=30>&nbsp;</TD>
                  <TD valign=top>
-<? if($data['cata'] == "buchae"){?>
+<?php if($data['cata'] == "buchae"){?>
 
            <table border=0 bordercolor=lightgrey cellpadding=5 cellspacing=5 align="center" width="350">
               <tr>
@@ -228,22 +228,22 @@ imgwin.document.close();
                  </td>
               </tr>
            </table>
-<? if($_SESSION['chu1000'] == "printmong"){ ?>
+<?php if($_SESSION['chu1000'] == "printmong"){ ?>
 <p align=center><b><font color='$99ccoo'>주문상담: 010-4147-5796 / printmong@daum.net</font></b></p>
-<?}else{?>
+<?php }else{?>
 <p align=center><b><font color='$99ccoo'>주문상담: 070-7676-4482 / 01075881808@daum.net</font></b></p>
-<?}?>
+<?php }?>
 
-<?} else if($data['cata'] == "calendar"){?>
+<?php } else if($data['cata'] == "calendar"){?>
 
            <table border=0 bordercolor=lightgrey cellpadding=5 cellspacing=5 align="center" width="350">
               <tr>
                  <td width=100 align=center bgcolor='#f1f1f1'>제품명</td>
-<?if($cata == 'calendar'){?>
+<?php if($cata == 'calendar'){?>
                  <td><b><input type=hidden name=paper_code value='스노우지'><?=$data['pum']?></b></td>
-<?}else{?>
+<?php }else{?>
                  <td><b><input type=hidden name=paper_code value='<?=$data['pum']?>'><?=$data['pum']?></b></td>
-<?}?>
+<?php }?>
               </tr>
               <tr>
                  <td width=100 align=center bgcolor='#f1f1f1'>납기일</td>
@@ -268,7 +268,7 @@ imgwin.document.close();
 <p align=center><input type="image" src="img/jumun.gif" onClick="return ShowProgress_calendar();"></p>
 
 
-<? } else if($data['cata'] == "postit"){?>
+<?php } else if($data['cata'] == "postit"){?>
 
            <table border=0 bordercolor=lightgrey cellpadding=5 cellspacing=3 align="center" width="350">
               <tr>
@@ -293,7 +293,7 @@ imgwin.document.close();
 <p align=center><b><font color='$99ccoo'>주문상담: 070-7676-4482 / smoney@paran.com</font></b></p>
 
 
-<? } else if($data['cata'] == "ja"){?>
+<?php } else if($data['cata'] == "ja"){?>
 
            <table border=0 bordercolor=lightgrey cellpadding=5 cellspacing=3 align="center" width="350">
               <tr>
@@ -317,7 +317,7 @@ imgwin.document.close();
 
 <p align=center><b><font color='$99ccoo'>주문상담: 070-7676-4482 / smoney@paran.com</font></b></p>
 
-<?}else{?>
+<?php }else{?>
            <table border=0 bordercolor=lightgrey cellpadding=5 cellspacing=5 align="center" width="350">
               <tr>
                  <td width=100 align=center bgcolor='#f1f1f1'>제품명</td>
@@ -372,7 +372,7 @@ imgwin.document.close();
 
 <p align=center><input type="image" src="img/jumun.gif" onClick="return ShowProgress();"></p>
 
-<?}?>
+<?php }?>
 
                  </TD>
               </TR>
@@ -403,15 +403,15 @@ imgwin.document.close();
 </p>
 
            <TABLE border=0 bordercolor=lightgrey cellpadding=2 cellspacing=2 align="center" width="580" bgcolor="#ffffff">
-<? if($data['cata'] != "buchae" && $data['cata'] != "calendar" && $data['cata'] != "postit"){?>
+<?php if($data['cata'] != "buchae" && $data['cata'] != "calendar" && $data['cata'] != "postit"){?>
               <TR>
-         <? $data['memo'] = str_replace(" ", "&nbsp;", $data['memo']); ?>
+         <?php $data['memo'] = str_replace(" ", "&nbsp;", $data['memo']); ?>
                  <td valign=top><br><?=nl2br($data['memo'])?></td>
               </TR>
-<?}?>
+<?php }?>
               <TR>
                  <td valign=top>
-<? if($data['cata'] == "lighter") { ?>
+<?php if($data['cata'] == "lighter") { ?>
 <table bordercolor=lightgrey cellpadding=2 cellspacing=2 align="center" width="550" bgcolor="#ffffff">
   <tr><td>※ 기본수량 1,000개
   <tr><td>※ 기본수량 1,000개 미만 개당 10원 추가
@@ -422,8 +422,8 @@ imgwin.document.close();
   <tr><td>※ 대량주문은 문의바랍니다.
   <tr><td>※ 사진으로 보시는것과 실제 색상이 다를 수 있습니다.
 </table>
-<? } ?>
-<? if($data['cata'] == "ballpen") { ?>
+<?php } ?>
+<?php if($data['cata'] == "ballpen") { ?>
 <table bordercolor=lightgrey cellpadding=2 cellspacing=2 align="center" width="550" bgcolor="#ffffff">
   <tr><td>※ 기본수량 1,000개
   <tr><td>※ 기본수량 1,000개 미만 기본인쇄비 5,000원 추가
@@ -432,8 +432,8 @@ imgwin.document.close();
   <tr><td>※ 2도인쇄부터 인쇄비 도당 30원 추가
   <tr><td>※ 납기일 2~3일 (일부 후가공제품 제외)
 </table>
-<? } ?>
-<? if($data['cata'] == "buchae") { ?>
+<?php } ?>
+<?php if($data['cata'] == "buchae") { ?>
 <table bordercolor=lightgrey cellpadding=2 cellspacing=2 align="center" width="550" bgcolor="#ffffff">
   <tr><td>* 최소주문수량 : 1,000개(1,000개 단위로 주문가능)
   <tr><td>* 재 질 : P,P
@@ -441,23 +441,23 @@ imgwin.document.close();
   <tr><td>* 원산지 : 국산
   <tr><td>* 디자인 무료, 배송비 무료
   <tr><td align=center><img src="upfile_gift/<?= $data['upfile']?>">
-  <? if($data['link']){?>  <tr><td><img src="<?= $data['link']?>"><?}?>
+  <?php if($data['link']){?>  <tr><td><img src="<?= $data['link']?>"><?php }?>
 </table>
-<? } ?>
-<? if($data['cata'] == "calendar") { ?>
+<?php } ?>
+<?php if($data['cata'] == "calendar") { ?>
 <table bordercolor=lightgrey cellpadding=2 cellspacing=2 align="center" width="550" bgcolor="#ffffff">
   <tr><td>* 원산지 : 국산
   <tr><td>* 상호인쇄비 무료, 배송비 무료
-    <?if($data['memo2']){
+    <?php if($data['memo2']){
          $data['memo2'] = str_replace(" ", "&nbsp;", $data['memo2']);
     ?>
   <tr><td><?=nl2br($data['memo2'])?>
-    <?}?>
+    <?php }?>
   <tr><td align=center><img src="upfile_gift/<?= $data['upfile']?>">
-  <? if($data['link']){?>  <tr><td><img src="<?= $data['link']?>"><?}?>
+  <?php if($data['link']){?>  <tr><td><img src="<?= $data['link']?>"><?php }?>
 </table>
-<? } ?>
-<? if($data['cata'] == "postit") { ?>
+<?php } ?>
+<?php if($data['cata'] == "postit") { ?>
 <table bordercolor="#f2f2f2" cellpadding=2 cellspacing=2 align="center" width="550" bgcolor="#ffffff">
   <tr><td>
   <tr><td>* 최소주문수량 : 1,000개(1,000개 단위로 주문가능)
@@ -467,9 +467,9 @@ imgwin.document.close();
   <tr><td>* 디자인 무료, 배송비 무료
   <tr><td>* 출고기간 : 5~7일
   <tr><td align=center><img src="upfile_gift/<?= $data['upfile']?>">
-  <? if($data['link']){?>  <tr><td><img src="<?= $data['link']?>"><?}?>
+  <?php if($data['link']){?>  <tr><td><img src="<?= $data['link']?>"><?php }?>
 </table>
-<? } ?>
+<?php } ?>
                  </td>
               </TR>
 
@@ -516,6 +516,6 @@ function CostChange()  // ★★★★ 가격계산 ★★★★
 </SCRIPT>
 
 
-<?
+<?php
    include_once "footer.php";
 ?> 

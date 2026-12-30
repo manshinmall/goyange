@@ -1,5 +1,5 @@
-<? include_once "header.php"; ?>
-<?
+<?php include_once "header.php"; ?>
+<?php
   $leftwidth=150; // 좌측여백
   $tablewidth=270; // 테이블 전체넓이
   $width=80; // 테이블 좌측 넓이
@@ -123,11 +123,11 @@ function CheckStrLen(maxlen,field)
 
 <!--- 내용시작 ------->
 
-<? include "namecard_cata.php"; ?>
+<?php include "namecard_cata.php"; ?>
 
-     <? require_once __DIR__ . "/product_banner.php"; echo product_banner('main_namecard_yupo.gif'); ?>
+     <?php require_once __DIR__ . "/product_banner.php"; echo product_banner('main_namecard_yupo.gif'); ?>
 
-<? include __DIR__ . "/kakao_notice.php"; ?>
+<?php include __DIR__ . "/kakao_notice.php"; ?>
 
 <FORM id="product_form" name="product_form" method="post" enctype="multipart/form-data" style='margin:0px'>
             <input type=hidden name=chu1000 value='<?=$chu1000?>'>
@@ -147,13 +147,13 @@ function CheckStrLen(maxlen,field)
          <td bgcolor="ffffff" style="padding-left:5px">
 							<select name="color_code" class="input_login" onChange="javascript:qty_change();design_change();CostChange();cm();">
           		  <option value="null" selected>:::::선택하세요:::::</option>
-<?
+<?php
    $q10 = "select distinct yangdan from Go_price where bunru = '명함' and paper = '유포지' "; 
    $r10 = mysql_query($q10, $connect); 
    while($d10 = mysql_fetch_array($r10)){
 ?>
           			<option value="<?= $d10['yangdan']?>"><?= $d10['yangdan']?></option>
-<? } ?>
+<?php } ?>
 						  </select>
          <tr> 
            <td width=<?=$width?> height="30" bgcolor="FAFAFA" style="padding-left:10px"><li>건수 </td>
@@ -181,7 +181,7 @@ function CheckStrLen(maxlen,field)
 													  {
 														if (document.product_form.color_code.value == "단면" || document.product_form.color_code.value == "양면")
 														 {
-<?
+<?php
    // 모든 주문수량 출력
    $q11 = "select distinct(shuliang) as shuliang from Go_price where bunru = '명함' and paper = '유포지' order by shuliang "; 
    $r11 = mysql_query($q11, $connect); 
@@ -189,8 +189,8 @@ function CheckStrLen(maxlen,field)
    while($d11 = mysql_fetch_array($r11)){
 ?>
 															  document.product_form.qty_code.options[<?=$i?>].value	= "<?= $d11['shuliang']?>";			  document.product_form.qty_code.options[<?=$i?>].text	= "<?= $d11['shuliang']?>";
-<? $i++; } ?>
-<?
+<?php $i++; } ?>
+<?php
    // 최초 선택될 수량 출력
    $q12 = "select MIN(shuliang) as shuliang from Go_price where bunru = '명함' and paper = '유포지' group by shuliang "; 
    $r12 = mysql_query($q12, $connect); 
@@ -201,14 +201,14 @@ function CheckStrLen(maxlen,field)
 													   }
 													  //-->
 													  </SCRIPT>
-<?
+<?php
    // 수량나타낼 칸이 몇개인지 출력
    $q13 = "select distinct shuliang from Go_price where bunru = '명함' and paper = '유포지' "; 
    $r13 = mysql_query($q13, $connect); 
    while($d13 = mysql_fetch_array($r13)){
 ?>
 														<option value="0">----</option>
-<? } ?>
+<?php } ?>
 								</select> 매
 
                        <tr> 
@@ -280,7 +280,7 @@ function CheckStrLen(maxlen,field)
         <td bgcolor="ffffff">&nbsp;
 	          <input type="file" class="input_login" name="upfile" size="25" maxlength='60' style="BORDER-BOTTOM: 1px solid; BORDER-LEFT: 1px solid; BORDER-RIGHT: 1px solid; BORDER-TOP: 1px solid;" ><br><br>
 		        &nbsp;<b><font color="#CC6600">용량이 큰 파일</font></b>인 경우는
-		                                       <br>&nbsp;<? include "email_attach.php";?>으로  보내주세요.
+		                                       <br>&nbsp;<?php include "email_attach.php";?>으로  보내주세요.
 		    </td>
      </tr>
 <!--------------------------------- 메모시작 ------------------------------------>
@@ -323,25 +323,25 @@ function CostChange()  // ★★★★ 가격계산 ★★★★
 
 		if(color_code == "단면"){
       if(design == "원본파일접수" || design == "재주문"){
-<?
+<?php
    // 가격출력
    $q14 = "select * from Go_price where bunru = '명함' and paper = '유포지' and yangdan = '단면'"; 
    $r14 = mysql_query($q14, $connect); 
    while($d14 = mysql_fetch_array($r14)){
 ?>
 		   if(qty_code == <?=$d14['shuliang']?>){document.product_form.price.value = <?=$d14['price']?>*subtitle}
-<? } ?>
+<?php } ?>
 
      } else if (design == "디자인의뢰"){
 
-<?
+<?php
    // 가격출력
    $q15 = "select * from Go_price where bunru = '명함' and paper = '유포지' and yangdan = '단면'"; 
    $r15 = mysql_query($q15, $connect); 
    while($d15 = mysql_fetch_array($r15)){
 ?>
 		   if(qty_code == <?=$d15['shuliang']?>){document.product_form.price.value = <?=$d15['price']?>*subtitle+$design_dan}
-<? } ?>
+<?php } ?>
 
 		   }
 		} //
@@ -349,25 +349,25 @@ function CostChange()  // ★★★★ 가격계산 ★★★★
 
 		else if(color_code == "양면"){
       if(design == "원본파일접수" || design == "재주문"){
-<?
+<?php
    // 가격출력
    $q16 = "select * from Go_price where bunru = '명함' and paper = '유포지' and yangdan = '양면'"; 
    $r16 = mysql_query($q16, $connect); 
    while($d16 = mysql_fetch_array($r16)){
 ?>
 		   if(qty_code == <?=$d16['shuliang']?>){document.product_form.price.value = <?=$d16['price']?>*subtitle}
-<? } ?>
+<?php } ?>
 
      } else if (design == "디자인의뢰"){
 
-<?
+<?php
    // 가격출력
    $q17 = "select * from Go_price where bunru = '명함' and paper = '유포지' and yangdan = '양면'"; 
    $r17 = mysql_query($q17, $connect); 
    while($d17 = mysql_fetch_array($r17)){
 ?>
 		   if(qty_code == <?=$d17['shuliang']?>){document.product_form.price.value = <?=$d17['price']?>*subtitle+$design_yang}
-<? } ?>
+<?php } ?>
 
      }
 		} //   
@@ -375,4 +375,4 @@ function CostChange()  // ★★★★ 가격계산 ★★★★
 //-->
 </SCRIPT>
 
-<? include_once "footer.php";?>
+<?php include_once "footer.php";?>

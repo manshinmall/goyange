@@ -1,6 +1,6 @@
-<? include_once "header.php"; ?>
+<?php include_once "header.php"; ?>
 
-<?
+<?php
   $leftwidth=150; // 좌측여백
   $tablewidth=270; // 테이블 전체넓이
   $width=80; // 테이블 좌측 넓이
@@ -100,7 +100,7 @@ Parent.insertBefore(Table, objTmp);
   <Td valign="top">
 
 
-<?
+<?php
   $query = "select * from Go_china where no = '$no' " ; 
   $result = mysql_query($query, $connect); 
   $data = mysql_fetch_array($result)
@@ -123,7 +123,7 @@ Parent.insertBefore(Table, objTmp);
 	      <td colspan=2>
 	      <table width=90% border=0 align=center>
           <tr>
-   <? $data['memo'] = str_replace(" ", "&nbsp;", $data['memo']); ?>
+   <?php $data['memo'] = str_replace(" ", "&nbsp;", $data['memo']); ?>
              <td height="100" valign=top><br><?=nl2br($data['memo'])?><br></td>
           </tr>
           <tr><td height=20></td></tr>
@@ -135,13 +135,13 @@ Parent.insertBefore(Table, objTmp);
 <table border=0 width=620>
  <tr>
    <td align=left>&nbsp;&nbsp;&nbsp;<a href='china_list.php'><img src='img/list.gif' border=0></a></td>
-<? if ($member_id == "bimchi" || $member_id == "chandjs") { ?>
+<?php if ($member_id == "bimchi" || $member_id == "chandjs") { ?>
    <td align=right>&nbsp;&nbsp;&nbsp;<a href='china_edit.php?no=<?=$no?>'><img src='img/modify.gif' border=0></a>
    &nbsp;<a href='delete_china_list.php?no=<?=$no?>'><img src='img/delete.gif' border=0></a>
- <?if($data['level']==0) { ?>
+ <?php if($data['level']==0) { ?>
    &nbsp;<a href='china_write.php?no=<?=$no?>&top=<?=$data['top']?>&level=<?=$data['level']+1?>'><img src='img/write.gif' border=0></a>
- <? } ?>
-<? } else { echo "&nbsp;"; }?>
+ <?php } ?>
+<?php } else { echo "&nbsp;"; }?>
    </td>
  </tr>
 </table>
@@ -160,7 +160,7 @@ Parent.insertBefore(Table, objTmp);
      <td align=center><b>내 용</b>
      <td width=80 align=center><b>시간</b>
    </tr>
-<?
+<?php
   $q = "select * from Go_china_comment where parent='{$data['no']}' order by regdate asc " ;
   $r = mysql_query($q, $connect); 
   while($d = mysql_fetch_array($r)){
@@ -171,7 +171,7 @@ Parent.insertBefore(Table, objTmp);
          <a href="delete_comment.php?no=<?= $d['no']?>&parent=<?= $data['no']?>">ⓧ</a>
      <td width=80><?=substr($d['regdate'],0,10)?>
    </tr>
-<? } ?>
+<?php } ?>
 </table>
 
 
@@ -200,7 +200,7 @@ Parent.insertBefore(Table, objTmp);
        </table>    
     </TD>
 
-<?
+<?php
   // 조회수 올리기
   $cnt = $data['hit'];
   $hit = $cnt + 1 ;

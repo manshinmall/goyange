@@ -1,4 +1,4 @@
-<?
+<?php
 session_save_path('/home/bimchi/www/tmp');
 session_cache_limiter('nocache, must_revalidate');
 session_cache_expire('180');
@@ -16,7 +16,7 @@ session_cache_expire('180');
 <link rel='stylesheet' href='../../css/css.css' type='text/css'>
 </head>
 
-<?
+<?php
  if(!$start) $start = 1; 
 
   // 전체 페이지 구하기 
@@ -68,7 +68,7 @@ session_cache_expire('180');
      </tr>
   </TABLE>
 
-<?
+<?php
   $query = "select * from Go_member where 1 " ; 
 	if($Search_Text){ 
      		$query .= " and name like '%$Search_Text%' or member_id like '%$Search_Text%' or hp like '%$Search_Text%' or memo like '%$Search_Text%' or email like '%$Search_Text%' ";
@@ -99,10 +99,10 @@ session_cache_expire('180');
      </tr>
    </table>
 
-<?   }   ?>
+<?php   }   ?>
 
 <hr width=98%>
-<? 
+<?php 
     $a = $start - 5; 
     $b = $start + 5; 
 
@@ -116,26 +116,26 @@ session_cache_expire('180');
     if($next>=$pages) $next = $pages; 
 ?> 
 
-<? if($prev!=1){ ?> 
+<?php if($prev!=1){ ?> 
 <a href=<?=$PHP_SELF?>?start=1<?=$href?>>맨처음</a> 
-<? } ?> 
+<?php } ?> 
 
 <a href=<?=$PHP_SELF?>?start=<?=$prev?><?=$href?>>[이전]</a> 
 
-<? 
+<?php 
    for($i=$a; $i<=$b; $i++){ 
 
      if($start==$i) {?> 
         <b><?=$i?></b> 
-     <? } else {  ?> 
+     <?php } else {  ?> 
        <a href=<?=$PHP_SELF?>?start=<?=$i?><?=$href?>>[<?=$i?>]</a> 
-   <? } ?> 
+   <?php } ?> 
 
-<? } ?> 
+<?php } ?> 
 
-<? if($next!=$pages){ ?> 
+<?php if($next!=$pages){ ?> 
 <a href=<?=$PHP_SELF?>?start=<?=$next?><?=$href?>>[다음]</a> 
-<? } ?> 
+<?php } ?> 
 
 <a href=<?=$PHP_SELF?>?start=<?=$pages?><?=$href?>>마지막</a> 
 
@@ -147,7 +147,7 @@ session_cache_expire('180');
 </body>
 </html>
 
-<?
+<?php
     mysql_close($connect);  
 ?>
 </html>

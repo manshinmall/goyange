@@ -1,4 +1,4 @@
-<? 
+<?php 
    session_start();   // 제일 먼저 들어와야 함
    $session_id = session_id(); 
 
