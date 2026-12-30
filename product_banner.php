@@ -146,7 +146,7 @@ function product_banner_data() {
       'en' => 'ENVELOPE', 'title' => '소봉투',
       'lead' => '용도에 맞게 고르는 일반형 · 자켓형 소봉투',
       'points' => array('소봉투 (일반형)', '소봉투 (자켓형)'),
-      'img' => 'img/modern-real/bongtoo_small.jpg',
+      'img' => 'img/modern-real/bongtoo_small.jpg?v=1',
     ),
     'bongtoo_big.gif' => array(
       'en' => 'ENVELOPE', 'title' => '대봉투',
