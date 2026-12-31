@@ -43,7 +43,6 @@ session_register("chu1000");
  <link rel="stylesheet" href="modern.css?v=20261223-thangka11">
  <script defer src="modern.js?v=20261219-order"></script>
 <script src="flash.js"></script>
- <script src="editor/wysiwyg.js"></script>
  <script>
 function clean_id(){ if(document.login&&document.login.member_id) document.login.member_id.style.backgroundImage=""; }
 function clean_pass(){ if(document.login&&document.login.pw1) document.login.pw1.style.backgroundImage=""; }

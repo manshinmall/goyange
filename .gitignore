@@ -1,2 +1,7 @@
 # DB dump files must not go into the repository
 *.sql
+
+# 로컬 배포 상태(이 컴퓨터 전용)
+.deploy_state.json
+
+__pycache__/
