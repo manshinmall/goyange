@@ -6,7 +6,8 @@ Options -Indexes
 
 # 내부 설정·임시 폴더는 웹에서 직접 열 수 없게 막는다
 <IfModule mod_alias.c>
-RedirectMatch 404 ^/(db|lib)(/|$)
+RedirectMatch 404 ^/db(/|$)
+RedirectMatch 404 ^/lib/(db_config|compat|func|ip_block)\.php$
 </IfModule>
 <FilesMatch "(^\.|^auth_config\.php$|\.(sql|log|md|ini|env|bak|old|orig)$)">
   <IfModule mod_authz_core.c>
