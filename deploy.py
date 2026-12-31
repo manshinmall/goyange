@@ -59,6 +59,14 @@ def read_secrets(path):
                 continue
             k, v = line.split("=", 1)
             data[k.strip()] = v.strip()
+    # 카페24 값은 고정이므로 secrets 파일에는 비밀번호와 관리자 계정만 적어도 된다.
+    defaults = {
+        "FTP_HOST": "bimchi71.mycafe24.com", "FTP_PORT": "21", "FTP_ID": "bimchi71",
+        "DB_HOST": "localhost", "DB_NAME": "bimchi71", "DB_ID": "bimchi71", "DB_PORT": "3306",
+    }
+    for k, v in defaults.items():
+        if not data.get(k):
+            data[k] = v
     for k in ("FTP_HOST", "FTP_ID", "FTP_PASS", "DB_HOST", "DB_ID", "DB_PASS", "DB_NAME"):
         if not data.get(k):
             sys.exit("secrets 파일에 %s 값이 없습니다." % k)
