@@ -139,7 +139,7 @@
       <td><?php if($drow['chu1000'] == "printmong"){?><b><?=$drow['name']?></b><?php }else{?><?=$drow['name']?><?php }?></td>
       <td><?=$drow['kind_code']?></td>
       <td><?=$drow['paper_code']?>/<?=$drow['color_code']?></td>
-      <td><?=number_format($drow['qty_code'])?> <?php if($drow['kind_code'] == "NCR" || $drow['kind_code'] == "간이영수증" || $drow['kind_code'] == "팜플렛" || $drow['kind_code'] == "노트") {?>권<?php } else { ?>매<?php } ?> (<?=$drow['product_num']?>건)</td>
+      <td><?=number_format((float)$drow['qty_code'])?> <?php if($drow['kind_code'] == "NCR" || $drow['kind_code'] == "간이영수증" || $drow['kind_code'] == "팜플렛" || $drow['kind_code'] == "노트") {?>권<?php } else { ?>매<?php } ?> (<?=$drow['product_num']?>건)</td>
       <td><span class="m-status"><?=$l[$drow['chuli']]?></span></td>
     </tr>
 <?php }

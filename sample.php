@@ -60,7 +60,7 @@
   <div class="m-sample-head">
     <div>
       <p class="m-sec-kicker">SAMPLE GALLERY</p>
-      <h2 class="m-sample-title">샘플보기 <small>실제 제작 사례 <?=number_format($total)?>건</small></h2>
+      <h2 class="m-sample-title">샘플보기 <small>실제 제작 사례 <?=number_format((float)$total)?>건</small></h2>
     </div>
     <div class="m-sample-tools">
 <?php if (isset($_SESSION['member_id']) && $_SESSION['member_id'] == "bimchi") { ?>

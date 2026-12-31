@@ -134,8 +134,8 @@ session_cache_expire('180');
         <td width="" align=center><?= $data['kind_code']?>	 
 	      <td width="15%" align=center><?= $data['paper_code']?>
 	      <td width="10%" align=center><?= $data['color_code']?>
-	      <td width="15%" align=center><?=number_format($data['qty_code'])?>매 (<?= $data['product_num']?>명분)
-	      <td width="8%" align=center><?=number_format($data['price'])?>
+	      <td width="15%" align=center><?=number_format((float)$data['qty_code'])?>매 (<?= $data['product_num']?>명분)
+	      <td width="8%" align=center><?=number_format((float)$data['price'])?>
 	      <td width="12%" align=center><?=substr($data['regdate'],0,10)?>
  <?php if($data['chuli'] == "1") { ?>
 	      <td width="11%" align=center><b><?=$l[$data['chuli']]?></b>

@@ -109,25 +109,25 @@
  <?php if($tmp6 == "원본접수" && $tmp7 == "코팅") { 
     $pp = $data['yuanjia'] + $data['margin'] + $data['coting'];
  ?>
-   parent.product_form.price.value = "<?=number_format($pp)?>";
+   parent.product_form.price.value = "<?=number_format((float)$pp)?>";
  <?php } ?>
 
  <?php if($tmp6 == "원본접수" && $tmp7 == "비코팅") { 
     $pp = $data['yuanjia'] + $data['margin'];
  ?>
-   parent.product_form.price.value = "<?=number_format($pp)?>";
+   parent.product_form.price.value = "<?=number_format((float)$pp)?>";
  <?php } ?>
 
  <?php if($tmp6 == "디자인의뢰" && $tmp7 == "코팅") {
     $pp = $data['yuanjia'] + $data['margin'] + $data['designprice'] + $data['coting'];
  ?>
-   parent.product_form.price.value = "<?=number_format($pp)?>";
+   parent.product_form.price.value = "<?=number_format((float)$pp)?>";
  <?php } ?>
 
  <?php if($tmp6 == "디자인의뢰" && $tmp7 == "비코팅") {
     $pp = $data['yuanjia'] + $data['margin'] + $data['designprice'];
  ?>
-   parent.product_form.price.value = "<?=number_format($pp)?>";
+   parent.product_form.price.value = "<?=number_format((float)$pp)?>";
  <?php } ?>
 
  <?php if($tmp6 == "00" || $tmp6 == "" || $tmp7 == "00" || $tmp7 == "") { ?>

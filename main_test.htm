@@ -287,8 +287,8 @@
 	         <?php // if ($kimTime < 200000) { echo "<img src='img/new.gif'>"  ;} ?>
 	      <td width="15%"><?= $data['kind_code']?>
 	      <td width="30%"><?= $data['paper_code']?>/<?= $data['color_code']?>
-	      <td width="15%"><?=number_format($data['qty_code'])?> <?php if($data['kind_code'] == "NCR" || $data['kind_code'] == "간이영수증" || $data['kind_code'] == "팜플렛" || $data['kind_code'] == "노트") {?> 권 <?php } else { ?> 매 <?php } ?> (<?= $data['product_num']?>건)
-<!--	      <td width="10%"><?=number_format($data['price'])?>	      -->
+	      <td width="15%"><?=number_format((float)$data['qty_code'])?> <?php if($data['kind_code'] == "NCR" || $data['kind_code'] == "간이영수증" || $data['kind_code'] == "팜플렛" || $data['kind_code'] == "노트") {?> 권 <?php } else { ?> 매 <?php } ?> (<?= $data['product_num']?>건)
+<!--	      <td width="10%"><?=number_format((float)$data['price'])?>	      -->
         <td width="15%"><?=$l[$data['chuli']]?>
 <!--	      <td width="6%"><?=substr($data['regdate'],0,10)?>	-->
    </tr>

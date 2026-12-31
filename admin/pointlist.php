@@ -79,9 +79,9 @@
 	      <td width="5%" align=center><?= $data['no']?></td>
 	      <td width="8%" align=center><?= $data['member_id']?></td>
 	      <td width="10%" align=center><?= $data['name']?></td>
-	      <td width="8%" align=center><?=number_format($data['point_bf'])?></td>
-	      <td width="10%" align=center><?=number_format($data['point_add'])?></td>
-        <td width="8%" align=center><?=number_format($data['point_af'])?></td>
+	      <td width="8%" align=center><?=number_format((float)$data['point_bf'])?></td>
+	      <td width="10%" align=center><?=number_format((float)$data['point_add'])?></td>
+        <td width="8%" align=center><?=number_format((float)$data['point_af'])?></td>
         <td width=""><?= $data['memo']?></td>
 	      <td width="20%" align=center><a href="del_pointlist.php?no=<?= $data['no']?>&member=<?= $data['member_id']?>&point_add=<?= $data['point_add']?>" onclick="return confirm('정말 삭제할까요?');"><?= $data['regdate']?></a></td>
         </center>

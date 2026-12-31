@@ -32,7 +32,7 @@
   );
 
   function shouce_price_cell($price, $per_unit = false){
-    echo '<td>' . number_format($price);
+    echo '<td>' . number_format((float)$price);
     if($per_unit){
       $qty = (int)preg_replace('/[^0-9]/', '', $GLOBALS['shouce_qty']);
       if($qty > 0) echo '<small class="m-shouce-unit">권당 ' . number_format(round($price / $qty)) . '원</small>';

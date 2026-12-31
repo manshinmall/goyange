@@ -63,12 +63,12 @@
    <tr>  <td colspan=9 height=1 bgcolor=lightgrey></td>   </tr>
      <tr>
         <td width=100><li>수량</td>
-        <td><?=number_format($data['qty_code'])?>매 / <?=$data['product_num']?>명분</td>
+        <td><?=number_format((float)$data['qty_code'])?>매 / <?=$data['product_num']?>명분</td>
      </tr>
    <tr>  <td colspan=9 height=1 bgcolor=lightgrey></td>   </tr>
      <tr>
         <td width=100><li>가격</td>
-        <td><font color=steelblue><b><?=number_format($data['price'])?> 원</b></font></td>
+        <td><font color=steelblue><b><?=number_format((float)$data['price'])?> 원</b></font></td>
      </tr>
    <tr>  <td colspan=9 height=1 bgcolor=lightgrey></td>   </tr>
      <tr>

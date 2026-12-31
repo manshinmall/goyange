@@ -39,7 +39,7 @@ session_cache_expire('180');
      <tr>
 	<td width=""><b>상호명</b>		<td><?= $data['name']?>
      <tr>
-	<td width=""><b>포인트</b>		<td> <?=number_format($data['point'])?>
+	<td width=""><b>포인트</b>		<td> <?=number_format((float)$data['point'])?>
   </TABLE>
 
 <strong>

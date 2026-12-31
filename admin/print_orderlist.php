@@ -52,7 +52,7 @@
 //  $result = mysql_query($query, $connect); 
 //  $data = mysql_fetch_array($result);
 //  $elma = $data[0];
-//  echo number_format($elma);
+//  echo number_format((float)$elma);
 ?>
 
 
@@ -102,8 +102,8 @@
         <td width=""><b><a href="#" onclick="window.open('print_orderview.php?no=<?= $data['no']?>','인쇄물주문내역','width=600,height=530,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><?= $data['kind_code']?> <?php if($data['size_code']) { ?> (<?= $data['size_code']?>) <?php } ?></a></td>
 	      <td width="13%"><?= $data['paper_code']?>
 	      <td width="10%"><?= $data['color_code']?><?php if($data['design']) { ?> (<?= $data['design']?>) <?php } ?>
-	      <td width="8%"><?=number_format($data['qty_code'])?><?php if($data['kind_code'] == "팜플렛") {?>권<?php } else { ?>매<?php } ?>(<?= $data['product_num']?>명분)
-	      <td width="6%" align=center><?=number_format($data['price'])?>
+	      <td width="8%"><?=number_format((float)$data['qty_code'])?><?php if($data['kind_code'] == "팜플렛") {?>권<?php } else { ?>매<?php } ?>(<?= $data['product_num']?>명분)
+	      <td width="6%" align=center><?=number_format((float)$data['price'])?>
 	      <td width="6%" align=center>
 	                <?php if($data['upfile']) { ?>  
 	                      <a href='download.php?filename=<?=$data['upfile2']?>'>다운</a>

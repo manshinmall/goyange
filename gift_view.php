@@ -325,7 +325,7 @@ imgwin.document.close();
               </tr>
               <tr>
                  <td width=100 align=center bgcolor='#f1f1f1'>단가</td>
-                 <td><input type=hidden name=danjia value='<?=$data['danjia']?>'><?=number_format($data['danjia'])?>원</td>
+                 <td><input type=hidden name=danjia value='<?=$data['danjia']?>'><?=number_format((float)$data['danjia'])?>원</td>
               </tr>
               <tr>
                  <td width=100 align=center bgcolor='#f1f1f1'>주문수량</td>

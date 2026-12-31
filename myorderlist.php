@@ -164,9 +164,9 @@
         <td width=5>&nbsp;</td>
 	      <td width="50"><?= $data['color_code']?>
         <td width=5>&nbsp;</td>
-	      <td width="100"><?=number_format($data['qty_code'])?>매 (<?= $data['product_num']?>건)
+	      <td width="100"><?=number_format((float)$data['qty_code'])?>매 (<?= $data['product_num']?>건)
         <td width=5>&nbsp;</td>
-	      <td width="8%" align=center><?=number_format($data['price'])?>
+	      <td width="8%" align=center><?=number_format((float)$data['price'])?>
         <td width=5>&nbsp;</td>
  <?php if($data['chuli'] == "1") { ?>
 	      <td width="12%" align=center><a href="delete_ownorder.php?no=<?= $data['no']?>&start=<?=$start?>" onclick="return confirm('정말 주문을 취소할까요?');"><font color=red><b>[주문취소]</b></font></a>

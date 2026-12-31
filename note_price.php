@@ -26,32 +26,32 @@
     <TD align=center>속지48페이지
  <TR bgcolor="<?=$b2?>" height=32>
     <TD align=center>500 권
-    <TD align=center><?=number_format($p16_32_500)?>
+    <TD align=center><?=number_format((float)$p16_32_500)?>
     <TD align=center>
     <TD align=center>
  <TR bgcolor="<?=$b2?>" height=32>
     <TD align=center>1000 권
-    <TD align=center><?=number_format($p16_32_1000)?>
+    <TD align=center><?=number_format((float)$p16_32_1000)?>
     <TD align=center>
     <TD align=center>
  <TR bgcolor="<?=$b2?>" height=32>
     <TD align=center>2000 권
-    <TD align=center><?=number_format($p16_32_1000)?>
+    <TD align=center><?=number_format((float)$p16_32_1000)?>
     <TD align=center>
     <TD align=center>
  <TR bgcolor="<?=$b2?>" height=32>
     <TD align=center>3000 권
-    <TD align=center><?=number_format($p16_32_3000)?>
+    <TD align=center><?=number_format((float)$p16_32_3000)?>
     <TD align=center>
     <TD align=center>
  <TR bgcolor="<?=$b2?>" height=32>
     <TD align=center>4000 권
-    <TD align=center><?=number_format($p16_32_4000)?>
+    <TD align=center><?=number_format((float)$p16_32_4000)?>
     <TD align=center>
     <TD align=center>
  <TR bgcolor="<?=$b2?>" height=32>
     <TD align=center>5000 권
-    <TD align=center><?=number_format($p16_32_5000)?>
+    <TD align=center><?=number_format((float)$p16_32_5000)?>
     <TD align=center>
     <TD align=center>
 </TABLE>

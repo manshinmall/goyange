@@ -81,7 +81,7 @@
         <tr>
           <th scope="row"><?=$qty?></th>
 <?php foreach($prices as $p){ ?>
-          <td><?=number_format($p)?></td>
+          <td><?=number_format((float)$p)?></td>
 <?php } ?>
         </tr>
 <?php } ?>

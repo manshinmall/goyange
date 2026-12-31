@@ -129,11 +129,11 @@
         <td width="5">
         <td width="43%" align=left>&nbsp;&nbsp;&nbsp;&nbsp;<?= $data['memo']?>	 
         <td width="5">
-	      <td width="10%" align=center><?=number_format($data['point_bf'])?>
+	      <td width="10%" align=center><?=number_format((float)$data['point_bf'])?>
         <td width="5">
-	      <td width="12%" align=center><?=number_format($data['point_add'])?>
+	      <td width="12%" align=center><?=number_format((float)$data['point_add'])?>
         <td width="5">
-	      <td width="10%" align=center><?=number_format($data['point_af'])?>
+	      <td width="10%" align=center><?=number_format((float)$data['point_af'])?>
         <td width="5">
 	      <td width="12%" align=center><?=substr($data['regdate'],0,10)?>
    </tr>

@@ -147,7 +147,7 @@ ddaccordion.init({
    <?php if($d1[0]==0) { ?>
 <table border=0 width=<?=$width?> align=center>
   <tr>
-     <td colspan='<?=$d1[0]?>'>※ 내 아이디 : <b><?=$member_id?></b> <font size='2pt'>[추천인 : <?=$d1[0]?>명] <img src="img/pointt3.gif" align=absmiddle> : <?=number_format($d11['point'])?></font>
+     <td colspan='<?=$d1[0]?>'>※ 내 아이디 : <b><?=$member_id?></b> <font size='2pt'>[추천인 : <?=$d1[0]?>명] <img src="img/pointt3.gif" align=absmiddle> : <?=number_format((float)$d11['point'])?></font>
 </table>
 
  <table border=0 width=<?=$width?> align=center>
@@ -167,7 +167,7 @@ ddaccordion.init({
 
 <table border=0 width=<?=$width?> align=center>
  <tr>
-   <td colspan='<?=$d1[0]?>'>※ 아이디 : <b><?=$member_id?></b> <font size='2pt'>[하부회원수 : <?=$d1[0]?>명] <img src="img/pointt3.gif" align=absmiddle> : <?=number_format($d11['point'])?></font>
+   <td colspan='<?=$d1[0]?>'>※ 아이디 : <b><?=$member_id?></b> <font size='2pt'>[하부회원수 : <?=$d1[0]?>명] <img src="img/pointt3.gif" align=absmiddle> : <?=number_format((float)$d11['point'])?></font>
 </table>
 
 
@@ -247,7 +247,7 @@ ddaccordion.init({
  <table border=0 width=<?=$width?> align=center>
    <tr><td background="img/dot.gif" width=<?=$width?>></td></tr>
    <tr>
-    <td colspan='<?=$d1[0]?>' bgcolor=eeeeee height=30>※ <b>2단계</b> : ① <b><a href="javascript:history.go(-1);"><?= $data['chu1000']?></a></b> <font size='2pt'>[하부회원수 : <?=$d1[0]?>명] [Point : <?=number_format($d11['point'])?>]</font>
+    <td colspan='<?=$d1[0]?>' bgcolor=eeeeee height=30>※ <b>2단계</b> : ① <b><a href="javascript:history.go(-1);"><?= $data['chu1000']?></a></b> <font size='2pt'>[하부회원수 : <?=$d1[0]?>명] [Point : <?=number_format((float)$d11['point'])?>]</font>
    <tr><td background="img/dot.gif" width=<?=$width?>></td></tr>
  </table>
 
@@ -310,7 +310,7 @@ ddaccordion.init({
  <table border=0 width=<?=$width?> align=center>
    <tr><td background="img/dot.gif" width=<?=$width?>></td></tr>
    <tr>
-     <td colspan='<?=$d1[0]?>' bgcolor=eeeeee height=30>※ <b>2단계</b> : ① <b><a href="javascript:history.go(-1);"><?= $data['chu1000']?></a></b> <font size='2pt'>[하부회원수 : <?=$d1[0]?>명] [Point : <?=number_format($d11['point'])?>]</font>
+     <td colspan='<?=$d1[0]?>' bgcolor=eeeeee height=30>※ <b>2단계</b> : ① <b><a href="javascript:history.go(-1);"><?= $data['chu1000']?></a></b> <font size='2pt'>[하부회원수 : <?=$d1[0]?>명] [Point : <?=number_format((float)$d11['point'])?>]</font>
    <tr><td background="img/dot.gif" width=<?=$width?>></td></tr>
  </table>
 
@@ -384,7 +384,7 @@ ddaccordion.init({
  <table border=0 width=<?=$width?> align=center>
    <tr><td background="img/dot.gif" width=<?=$width?>></td></tr>
    <tr>
-    <td colspan='<?=$d1[0]?>' bgcolor=eeeeee height=30>※ <b>3단계</b> : ② <b><a href="javascript:history.go(-1);"><?= $data['chu1000']?></a></b> <font size='2pt'>[하부회원수 : <?=$d1[0]?>명] [Point : <?=number_format($d11['point'])?>]</font>
+    <td colspan='<?=$d1[0]?>' bgcolor=eeeeee height=30>※ <b>3단계</b> : ② <b><a href="javascript:history.go(-1);"><?= $data['chu1000']?></a></b> <font size='2pt'>[하부회원수 : <?=$d1[0]?>명] [Point : <?=number_format((float)$d11['point'])?>]</font>
    <tr><td background="img/dot.gif" width=<?=$width?>></td></tr>
  </table>
 
@@ -448,7 +448,7 @@ ddaccordion.init({
  <table border=0 width=<?=$width?> align=center>
    <tr><td background="img/dot.gif" width=<?=$width?>></td></tr>
    <tr>
-    <td colspan='<?=$d1[0]?>' bgcolor=eeeeee height=30>※ <b>3단계</b> : ② <b><a href="javascript:history.go(-1);"><?= $data['chu1000']?></a></b> <font size='2pt'>[하부회원수 : <?=$d1[0]?>명] [Point : <?=number_format($d11['point'])?>]</font>
+    <td colspan='<?=$d1[0]?>' bgcolor=eeeeee height=30>※ <b>3단계</b> : ② <b><a href="javascript:history.go(-1);"><?= $data['chu1000']?></a></b> <font size='2pt'>[하부회원수 : <?=$d1[0]?>명] [Point : <?=number_format((float)$d11['point'])?>]</font>
    <tr><td background="img/dot.gif" width=<?=$width?>></td></tr>
  </table>
 
@@ -520,7 +520,7 @@ ddaccordion.init({
  <table border=0 width=<?=$width?> align=center>
    <tr><td background="img/dot.gif" width=<?=$width?>></td></tr>
    <tr>
-    <td colspan='<?=$d1[0]?>' bgcolor=eeeeee height=30>※ <b>4단계</b> : ③ <b><a href="javascript:history.go(-1);"><?= $data['chu1000']?></a></b> <font size='2pt'>[하부회원수 : <?=$d1[0]?>명] [Point : <?=number_format($d11['point'])?>]</font>
+    <td colspan='<?=$d1[0]?>' bgcolor=eeeeee height=30>※ <b>4단계</b> : ③ <b><a href="javascript:history.go(-1);"><?= $data['chu1000']?></a></b> <font size='2pt'>[하부회원수 : <?=$d1[0]?>명] [Point : <?=number_format((float)$d11['point'])?>]</font>
    <tr><td background="img/dot.gif" width=<?=$width?>></td></tr>
  </table>
 
@@ -582,7 +582,7 @@ ddaccordion.init({
  <table border=0 width=<?=$width?> align=center>
    <tr><td background="img/dot.gif" width=<?=$width?>></td></tr>
    <tr>
-    <td colspan='<?=$d1[0]?>' bgcolor=eeeeee height=30>※ <b>4단계</b> : ③ <b><a href="javascript:history.go(-1);"><?= $data['chu1000']?></a></b> <font size='2pt'>[하부회원수 : <?=$d1[0]?>명] [Point : <?=number_format($d11['point'])?>]</font>
+    <td colspan='<?=$d1[0]?>' bgcolor=eeeeee height=30>※ <b>4단계</b> : ③ <b><a href="javascript:history.go(-1);"><?= $data['chu1000']?></a></b> <font size='2pt'>[하부회원수 : <?=$d1[0]?>명] [Point : <?=number_format((float)$d11['point'])?>]</font>
    <tr><td background="img/dot.gif" width=<?=$width?>></td></tr>
  </table>
 
@@ -654,7 +654,7 @@ ddaccordion.init({
  <table border=0 width=<?=$width?> align=center>
    <tr><td background="img/dot.gif" width=<?=$width?>></td></tr>
    <tr>
-    <td colspan='<?=$d1[0]?>' bgcolor=eeeeee height=30>※ <b>5단계</b> : ④ <b><a href="javascript:history.go(-1);"><?= $data['chu1000']?></a></b> <font size='2pt'>[하부회원수 : <?=$d1[0]?>명] [Point : <?=number_format($d11['point'])?>]</font>
+    <td colspan='<?=$d1[0]?>' bgcolor=eeeeee height=30>※ <b>5단계</b> : ④ <b><a href="javascript:history.go(-1);"><?= $data['chu1000']?></a></b> <font size='2pt'>[하부회원수 : <?=$d1[0]?>명] [Point : <?=number_format((float)$d11['point'])?>]</font>
    <tr><td background="img/dot.gif" width=<?=$width?>></td></tr>
  </table>
 
@@ -721,7 +721,7 @@ ddaccordion.init({
  <table border=0 width=<?=$width?> align=center>
    <tr><td background="img/dot.gif" width=<?=$width?>></td></tr>
    <tr>
-    <td colspan='<?=$d1[0]?>' bgcolor=eeeeee height=30>※ <b>5단계</b> : ④ <b><a href="<?=$PHP_SELF?>?k3=<?= $d2['member_id']?>"><?= $data['chu1000']?></a></b> <font size='2pt'>[하부회원수 : <?=$d1[0]?>명] [Point : <?=number_format($d11['point'])?>]</font>
+    <td colspan='<?=$d1[0]?>' bgcolor=eeeeee height=30>※ <b>5단계</b> : ④ <b><a href="<?=$PHP_SELF?>?k3=<?= $d2['member_id']?>"><?= $data['chu1000']?></a></b> <font size='2pt'>[하부회원수 : <?=$d1[0]?>명] [Point : <?=number_format((float)$d11['point'])?>]</font>
    <tr><td background="img/dot.gif" width=<?=$width?>></td></tr>
  </table>
 

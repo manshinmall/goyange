@@ -96,9 +96,9 @@
            <tr><td height=5></td></tr>
            <TR height=30>
             <TD width="" align=center><?= $data['kind_code']?></TD>
-            <TD width="15%" align=center><?=number_format($data['qty_code'])?>개</TD>
+            <TD width="15%" align=center><?=number_format((float)$data['qty_code'])?>개</TD>
             <TD width="15%" align=center>무료</TD>
-            <TD width="25%" align=center><?=number_format($data['price'])?> 원</TD>
+            <TD width="25%" align=center><?=number_format((float)$data['price'])?> 원</TD>
             <TD width="20%" align=center valign=middle><a href="baguni_delete.php?no=<?= $data['no']?>&session_id=<?=$session_id?>"><img src="img/delete1.gif" border=0></a></TD>
           </TR>
         </TABLE>

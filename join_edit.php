@@ -213,7 +213,7 @@ if ($_POST['isPostBack'] == true) {
     </tr>
     <tr>
       <td height="35" valign="middle"><li> 적립포인트</td>
-      <td colspan="3"><?=number_format($data['point'])?> P</td>
+      <td colspan="3"><?=number_format((float)$data['point'])?> P</td>
     </tr>
 </Table>
 <p align=center><input type="submit" value='수정하기' style="width:120px;height:30px;"></p>

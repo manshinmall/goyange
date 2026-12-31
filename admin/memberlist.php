@@ -90,9 +90,9 @@ session_cache_expire('180');
 <!--		      <td width="10%"><?= $data['tel']?></td> -->
 	      <td width="8%"><?= $data['hp']?></td>
         <td width="15%"><?= $data['email']?></td>
-        <td width="5%"><a href="#" onclick="window.open('pointview.php?no=<?= $data['no']?>','포인트보기','width=600,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><?=number_format($data['point'])?></a></td>
+        <td width="5%"><a href="#" onclick="window.open('pointview.php?no=<?= $data['no']?>','포인트보기','width=600,height=600,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><?=number_format((float)$data['point'])?></a></td>
 	      <td width="" align=left>&nbsp;<?= $data['addr']?></td>
-<!--	      <td width="5%" align="center"><a href="#" onclick="window.open('pointview.php?no=<?= $data['no']?>','포인트내역','width=400,height=250,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><?=number_format($data['point'])?></a> -->
+<!--	      <td width="5%" align="center"><a href="#" onclick="window.open('pointview.php?no=<?= $data['no']?>','포인트내역','width=400,height=250,toolbar=no,resizable=yes,scrollbars=yes,left=50,top=50')"><?=number_format((float)$data['point'])?></a> -->
 	      <td width="8%" align="center"><?=substr($data['last_login'],5,11)?></td>
 	      <td width="8%" align="center"><a href=del_member.php?no=<?= $data['no']?> onclick="return confirm('정말 삭제할까요?');"><?=substr($data['regdate'],5,11)?></a></td>
         <td width="4%" align=center><?= $data['open']?></td>
