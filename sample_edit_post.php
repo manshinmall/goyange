@@ -1,5 +1,5 @@
 <?php
-session_save_path('/home/dallant/www/tmp');
+if (is_dir('/home/dallant/www/tmp') && is_writable('/home/dallant/www/tmp')) @session_save_path('/home/dallant/www/tmp');
 session_cache_limiter('nocache, must_revalidate');
 session_cache_expire('180');
 

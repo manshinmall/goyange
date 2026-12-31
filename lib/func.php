@@ -43,7 +43,7 @@
 
 		if(!$type) $headers .= "Content-Type: text/plain; ";
 		else $headers .= "Content-Type: text/html; ";
-		$headers .= "charset=euc-kr\n";
+		$headers .= "charset=utf-8\n";
 
 		if($cc)  $headers .= "cc: $cc\n";
 		if($bcc)  $headers .= "bcc: $bcc";

@@ -4,4 +4,4 @@
 RewriteEngine On
 RewriteBase /
 RewriteCond %{REQUEST_URI} /([a-z0-9_-]+)$
-RewriteRule (.*) /index.html?chu1000=$1 [R,L]
+RewriteRule (.*) /index.php?chu1000=$1 [R,L]
