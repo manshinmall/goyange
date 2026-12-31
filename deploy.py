@@ -22,7 +22,7 @@ import sys
 import time
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_SECRETS = os.path.normpath(os.path.join(ROOT, "..", "goprint-secrets.txt"))
+DEFAULT_SECRETS = os.path.normpath(os.path.join(ROOT, "..", "..", "goprint-secrets.txt"))
 STATE_PATH = os.path.join(ROOT, ".deploy_state.json")
 LOG_PATH = os.path.join(os.environ.get("TEMP", ROOT), "goprint-deploy.log")
 
@@ -51,6 +51,10 @@ def log(msg):
 def read_secrets(path):
     if not os.path.isfile(path):
         sys.exit("secrets 파일이 없습니다: %s" % path)
+    if not os.path.isfile(path):
+        alt = os.path.normpath(os.path.join(ROOT, "..", "goprint-secrets.txt"))
+        if os.path.isfile(alt):
+            path = alt
     data = {}
     with open(path, encoding="utf-8-sig") as fp:
         for line in fp:
